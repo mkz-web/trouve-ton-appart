@@ -1075,7 +1075,8 @@
         "h2": "FSL et autres aides : comment les articuler",
         "paragraphs": [
           "Pour le dépôt de garantie, le FSL et l'[avance Loca-Pass](/guides/avance-loca-pass/) ne se cumulent pas sur le même objet : Loca-Pass (prêt à 0 %, sans condition de ressources strictes) est en général plus rapide si vous y êtes éligible ; le FSL prend le relais pour les ménages aux ressources modestes ou hors critères Action Logement.",
-          "Le FSL se combine en revanche très bien avec une [demande de logement social](/guides/demande-logement-social/) en cours, un [recours DALO](/guides/recours-dalo/) documenté, ou les aides au logement de la CAF. En cas de menace d'expulsion, contactez aussi l'ADIL de votre département : le conseil juridique est gratuit."
+          "Le FSL se combine en revanche très bien avec une [demande de logement social](/guides/demande-logement-social/) en cours, un [recours DALO](/guides/recours-dalo/) documenté, ou les aides au logement de la CAF. En cas de menace d'expulsion, contactez aussi l'ADIL de votre département : le conseil juridique est gratuit.",
+          "Si vous percevez une aide personnelle au logement (APL, ALF ou ALS), de nouvelles règles s'appliqueront aux impayés signalés à partir du 1er janvier 2027 (décret n° 2026-84 du 12 février 2026). Pour la CAF ou la MSA, un impayé est constitué dès que la dette dépasse 450 euros, ou lorsque le loyer et les charges restent impayés trois mois après un premier défaut de paiement, quel que soit son montant. L'aide est alors maintenue, même si le bail a été résilié, sauf si la commission de coordination des actions de prévention des expulsions locatives décide de la suspendre, notamment en cas de mauvaise foi constatée par un juge ou par la commission de surendettement. Si vous reprenez le paiement du loyer, même partiel, la CAF ou la MSA peut vous proposer un accompagnement social et vous orienter vers le FSL pour envisager l'apurement de la dette."
         ]
       }
     ],
@@ -1115,6 +1116,10 @@
       {
         "q": "Qui n'est pas protégé par la trêve hivernale ?",
         "a": "Les personnes dont le relogement est assuré dans des conditions adaptées à leurs besoins familiaux, les occupants d'un immeuble frappé d'un arrêté de mise en sécurité, les squatteurs d'un domicile, et le conjoint ou partenaire dont l'expulsion a été ordonnée par le juge aux affaires familiales, dans une procédure de divorce ou par une ordonnance de protection pour violences. Pour un garage ou un terrain occupé sans droit, le juge peut supprimer ou réduire la trêve."
+      },
+      {
+        "q": "Les aides au logement sont-elles coupées en cas de loyers impayés ?",
+        "a": "Pour les impayés signalés à partir du 1er janvier 2027, l'APL, l'ALF ou l'ALS est maintenue, même si le bail a été résilié, sauf si la commission de coordination des actions de prévention des expulsions locatives décide de la suspendre, notamment en cas de mauvaise foi. Un impayé est constitué dès que la dette dépasse 450 euros, ou lorsque le loyer et les charges restent impayés trois mois après un premier défaut de paiement."
       }
     ],
     "sourcesOfficielles": [
@@ -1149,6 +1154,14 @@
       {
         "label": "Impayés de factures d'énergie et trêve hivernale, sur Service-public.fr",
         "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F20055"
+      },
+      {
+        "label": "Décret n° 2026-84 du 12 février 2026 relatif aux impayés de dépense de logement pour les bénéficiaires des aides personnelles au logement, sur Légifrance",
+        "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053465727"
+      },
+      {
+        "label": "Loyers impayés et aides au logement : les règles vont évoluer, sur Service-public.fr (mis à jour le 8 décembre 2026)",
+        "url": "https://www.service-public.gouv.fr/particuliers/actualites/A18832"
       }
     ],
     "tldr": [
