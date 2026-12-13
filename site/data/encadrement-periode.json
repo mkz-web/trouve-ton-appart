@@ -1,0 +1,17 @@
+{
+  "_lire": "Période d'application de la grille d'encadrement des loyers servie par le vérificateur. Lue par build.js et par ingest/ingest-encadrement-arrete.js. La date de fin vit ici et nulle part ailleurs : build.js refuse de construire si le jeu de données dit autre chose.",
+  "grilleMillesime": "2026",
+  "arrete": "arrêté du 12 juin 2026",
+  "numero": "IDF-2026-06-12-00003",
+  "debut": "1er juillet 2026",
+  "fin": "30 juin 2027",
+  "arreteUrl": "https://cdn.paris.fr/paris/2026/06/17/arrete-prefectoral-encadrement-des-loyers-12-06-2026-publie-n4wk.pdf",
+  "pageUrl": "https://www.paris.fr/pages/l-encadrement-des-loyers-comprendre-le-dispositif-29091",
+  "prorogation": {
+    "nom": "arrêté du 23 novembre 2026",
+    "numero": "IDF-2026-11-23-00002",
+    "url": "https://www.drihl.ile-de-france.developpement-durable.gouv.fr/IMG/pdf/prolongation_arrete_paris.pdf",
+    "finInitiale": "24 novembre 2026",
+    "preuveFin": "https://www.drihl.ile-de-france.developpement-durable.gouv.fr/IMG/pdf/20261126_-_cp_prolongation_encadrement_loyers_paris.pdf"
+  }
+}

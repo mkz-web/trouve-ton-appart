@@ -67,14 +67,22 @@ const ENCADREMENT = readOpen('encadrement-loyers-paris');
  * echoue et force la mise a jour de ce bloc ; et la periode d'application est
  * bornee, donc la phrase servie signale d'elle-meme son echeance au premier
  * build posterieur au dernier jour d'application. */
+/* La periode elle-meme (arrete, debut, fin, prorogation) vit depuis le 14/12/2026
+ * dans data/encadrement-periode.json : ecrite en dur ici, elle est restee fausse en
+ * ligne du 25/11 au 14/12/2026, la veille n'ayant pas le droit de toucher au code
+ * (arrete du 23/11/2026 qui proroge la grille jusqu'au 30/06/2027). La forme ISO se
+ * CALCULE depuis la date ecrite, pour n'avoir qu'une date a tenir. */
+const isoDeDateFr = (d) => {
+  const mois = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  const m = /^(1er|[1-9]|[12][0-9]|3[01]) ([a-zéû]+) (20[0-9]{2})$/.exec(String(d || ''));
+  const n = m ? mois.indexOf(m[2]) + 1 : 0;
+  if (!n) throw new Error("encadrement : date illisible dans encadrement-periode.json (" + d + "), forme attendue « 30 juin 2027 ».");
+  return m[3] + '-' + String(n).padStart(2, '0') + '-' + String(parseInt(m[1], 10)).padStart(2, '0');
+};
+const ENCADREMENT_PERIODE = read('encadrement-periode.json');
 const ENCADREMENT_VIGUEUR = ENCADREMENT ? {
-  grilleMillesime: '2026',
-  arrete: "arrêté du 12 juin 2026",
-  debut: '1er juillet 2026',
-  fin: '24 novembre 2026',
-  finIso: '2026-11-24',
-  arreteUrl: 'https://cdn.paris.fr/paris/2026/06/17/arrete-prefectoral-encadrement-des-loyers-12-06-2026-publie-n4wk.pdf',
-  pageUrl: 'https://www.paris.fr/pages/l-encadrement-des-loyers-comprendre-le-dispositif-29091',
+  ...ENCADREMENT_PERIODE,
+  finIso: isoDeDateFr(ENCADREMENT_PERIODE.fin),
   /* Loi qui prolongerait l'experimentation au-dela du 24 novembre 2026 (article 140
    * de la loi ELAN : huit ans a compter de sa publication au JO du 24/11/2018).
    * null tant qu'aucune loi n'est PUBLIEE au Journal officiel : un vote ne suffit
@@ -93,7 +101,18 @@ if (ENCADREMENT_VIGUEUR && ENCADREMENT_VIGUEUR.prolongation) {
 if (ENCADREMENT && ENCADREMENT._meta.millesime !== ENCADREMENT_VIGUEUR.grilleMillesime) {
   throw new Error("encadrement : le millesime ingere (" + ENCADREMENT._meta.millesime +
     ") ne correspond plus a ENCADREMENT_VIGUEUR.grilleMillesime (" + ENCADREMENT_VIGUEUR.grilleMillesime +
-    "). Mettre a jour ce bloc : arrete, periode d'application et URL du PDF.");
+    "). Mettre a jour data/encadrement-periode.json : arrete, periode d'application et URL du PDF.");
+}
+if (ENCADREMENT) {
+  const v = ENCADREMENT_VIGUEUR, m = ENCADREMENT._meta;
+  if (isoDeDateFr(v.debut) >= v.finIso) throw new Error("encadrement : la periode d'application finit avant de commencer (" + v.debut + " au " + v.fin + ").");
+  if (m.applicableDu !== v.debut || m.applicableAu !== v.fin) {
+    throw new Error("encadrement : le jeu de donnees dit « " + m.applicableDu + " au " + m.applicableAu + " », encadrement-periode.json dit « " + v.debut + " au " + v.fin + " ». Une seule des deux periodes est juste.");
+  }
+  const p = v.prorogation;
+  if (p && (!/^arrêté du /.test(p.nom || '') || !/^https:\/\//.test(p.url || '') || isoDeDateFr(p.finInitiale) >= v.finIso)) {
+    throw new Error("encadrement : prorogation mal renseignee (nom, url et finInitiale anterieure a fin exiges).");
+  }
 }
 /* La periode d'application est-elle passee ? Compare des dates ISO, jamais des
  * objets Date : une comparaison de chaines AAAA-MM-JJ est exacte et sans fuseau. */
@@ -111,7 +130,7 @@ function encadrementEchue() {
  * prolongation encore vide, ne doit pas pouvoir servir une phrase fausse). */
 function encadrementAvertissement(echue = encadrementEchue()) {
   const v = ENCADREMENT_VIGUEUR;
-  const base = "Grille de l'" + v.arrete + ", applicable du " + v.debut + " au " + v.fin + ".";
+  const base = "Grille de l'" + v.arrete + (v.prorogation ? ", prorogé par l'" + v.prorogation.nom + " : applicable du " : ", applicable du ") + v.debut + " au " + v.fin + ".";
   if (!echue) return base;
   const p = v.prolongation;
   return p
@@ -122,7 +141,7 @@ function encadrementAvertissement(echue = encadrementEchue()) {
  * enc-periode permet au navigateur de remplacer l'un par l'autre. */
 function encadrementPeriodeHtml(echue) {
   const v = ENCADREMENT_VIGUEUR;
-  const liens = `<a href="${v.arreteUrl}" rel="noopener" target="_blank">Le texte de l'arrêté (PDF)</a> · <a href="${v.pageUrl}" rel="noopener" target="_blank">page officielle de la Ville de Paris</a>.`;
+  const liens = `<a href="${v.arreteUrl}" rel="noopener" target="_blank">Le texte de l'arrêté (PDF)</a> · ${v.prorogation ? `<a href="${v.prorogation.url}" rel="noopener" target="_blank">sa prorogation (PDF)</a> · ` : ''}<a href="${v.pageUrl}" rel="noopener" target="_blank">page officielle de la Ville de Paris</a>.`;
   return echue
     ? `<div class="rappel avert" id="enc-periode" role="note"><p><strong>${esc(encadrementAvertissement(true))}</strong> ${liens}</p></div>`
     : `<p class="maj" id="enc-periode">${esc(encadrementAvertissement(false))} ${liens}</p>`;

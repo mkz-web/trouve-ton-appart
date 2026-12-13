@@ -53,14 +53,17 @@ const { extraireTexte, lignes, mots } = require('./pdf');
 const TOL_Y = 2.0;      // tolérance de regroupement en lignes, en points PDF
 const FUSION = 0.35;    // écart max entre deux glyphes d'un même mot, en fraction de corps
 
+/* L'arrêté et sa période d'application viennent de data/encadrement-periode.json,
+ * la même source que build.js : une nouvelle grille se déclare là-bas d'abord. */
+const PERIODE = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'encadrement-periode.json'), 'utf8'));
 const ARRETE = {
-  numero: 'IDF-2026-06-12-00003',
-  nom: "arrêté du 12 juin 2026",
-  millesime: '2026',
-  debut: '1er juillet 2026',
-  fin: '24 novembre 2026',
-  url: 'https://cdn.paris.fr/paris/2026/06/17/arrete-prefectoral-encadrement-des-loyers-12-06-2026-publie-n4wk.pdf',
-  page: 'https://www.paris.fr/pages/l-encadrement-des-loyers-comprendre-le-dispositif-29091',
+  numero: PERIODE.numero,
+  nom: PERIODE.arrete,
+  millesime: PERIODE.grilleMillesime,
+  debut: PERIODE.debut,
+  fin: PERIODE.fin,
+  url: PERIODE.arreteUrl,
+  page: PERIODE.pageUrl,
 };
 /* Millésime précédent : sert de recette, sa grille est publiée en open data. */
 const RECETTE = {
