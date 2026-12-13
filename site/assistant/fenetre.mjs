@@ -288,6 +288,7 @@ function outilPlafonds(sousReponse) {
 
 // ---------- Question libre : accord d'abord
 function demanderAccord() {
+  if (!A.ia) return;
   if (accord) { champ.focus(); return; }
   const deja = fil.querySelector(".aide-accord");
   if (deja) { montrer(deja); deja.querySelector("button").focus(); return; }
@@ -402,6 +403,7 @@ function ajuster() {
 }
 const ligneUrgence = () => el("p", { class: "aide-urgences" }, LIGNE_URGENCE.map(([t, n]) => el("span", null, t + " ", appel(n))));
 function poserPied() {
+  if (!A.ia) { pied.replaceChildren(ligneUrgence()); return; } // fenêtre guidée seule : rien à envoyer
   if (!accord) {
     pied.replaceChildren(el("button", { type: "button", class: "aide-bouton aide-poser", onclick: demanderAccord }, "Poser ma question à l'IA"), ligneUrgence());
     return;

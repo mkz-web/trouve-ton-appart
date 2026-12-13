@@ -88,8 +88,10 @@ const corpus = new Set((GUIDES.map((g) => JSON.stringify(g)).join(" ") + " " + J
 for (const [usage, officiel] of Object.entries(config.communes.alias)) if (!delais.communes.some((c) => c.n === officiel)) erreurs.push(`config.communes.alias : ${usage} vise ${officiel}, commune inconnue`);
 const tous = preparerCommunes(delais, { sansDiminutif: config.communes.sansDiminutif });
 const ambigus = [...tous.noms.keys()].filter((k) => !k.includes(" ") && (corpus.has(k) || config.communes.motsCourants.includes(k)));
+const IA = !process.argv.includes("--ia=0");
 const donnees = {
   genere: dateLocale(),
+  ia: IA, // la fenêtre propose la question libre et la route appelle le modèle seulement si vrai
   situations: config.situations.map((s) => ({ id: s.id, libelle: s.libelle, guide: s.guide, aussi: s.aussi })),
   guides,
   communes: { ambigus, sansDiminutif: config.communes.sansDiminutif, alias: config.communes.alias },
@@ -104,8 +106,11 @@ for (const a of r.avertissements) console.log("assistant, attention : " + a);
 if (erreurs.length) { for (const e of erreurs) console.error("assistant, ERREUR : " + e); console.error(`assistant : ${erreurs.length} erreur(s), rien n'est écrit.`); process.exit(1); }
 if (process.argv.includes("--fiche")) { console.log(r.index.consignes + "\n\n" + r.index.connaissances); process.exit(0); }
 
-fs.mkdirSync(path.join(DIST, "_assistant"), { recursive: true });
-fs.writeFileSync(path.join(DIST, "_assistant", "index.json"), JSON.stringify(r.index));
+// Sans IA, l'index n'est pas écrit : la route n'aurait de toute façon rien à envoyer.
+if (IA) {
+  fs.mkdirSync(path.join(DIST, "_assistant"), { recursive: true });
+  fs.writeFileSync(path.join(DIST, "_assistant", "index.json"), JSON.stringify(r.index));
+}
 fs.writeFileSync(path.join(DIST, "data", "assistant.json"), JSON.stringify(donnees));
 fs.mkdirSync(path.join(DIST, "assistant"), { recursive: true });
 // Servis en .js (type MIME sûr partout) et sans leurs commentaires : le pourquoi reste dans les sources.
@@ -113,4 +118,4 @@ const sansBlocs = (t) => t.replace(/^[ \t]*\/\*[\s\S]*?\*\/[ \t]*\r?\n?/gm, "").
 for (const f of ["fenetre", "regles", "urgences"]) fs.writeFileSync(path.join(DIST, "assistant", f + ".js"), sansBlocs(fs.readFileSync(path.join(ICI, f + ".mjs"), "utf8")).split('.mjs"').join('.js"'));
 fs.writeFileSync(path.join(DIST, "assistant", "fenetre.css"), sansBlocs(fs.readFileSync(path.join(ICI, "fenetre.css"), "utf8")));
 const s = r.stats;
-console.log(`Assistant : ${s.pages} pages, ${s.blocs} blocs, préfixe ${s.prefixeCaracteres} caractères (environ ${s.jetonsPrefixe} jetons), pire requête ${s.jetonsPire} jetons, ${ambigus.length} communes au nom ambigu.`);
+console.log(`Assistant ${IA ? "avec" : "SANS"} question libre : ${s.pages} pages, ${s.blocs} blocs, préfixe ${s.prefixeCaracteres} caractères (environ ${s.jetonsPrefixe} jetons), pire requête ${s.jetonsPire} jetons, ${ambigus.length} communes au nom ambigu.`);

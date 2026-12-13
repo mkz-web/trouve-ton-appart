@@ -37,6 +37,19 @@ export function masquer(t) {
     .replace(/\d{7,}/g, "[numéro retiré]");
 }
 
+// Question libre fermée par le build (ASSISTANT_IA dans build.js) : aucun appel au modèle, même avec une clé. Fermé aussi
+// si le fichier manque ou ne se lit pas.
+let ouverte = null;
+async function iaOuverte(env, origine) {
+  if (ouverte !== null) return ouverte;
+  try {
+    const r = await env.ASSETS.fetch(new Request(origine + "/data/assistant.json"));
+    if (!r.ok) return false;
+    ouverte = (await r.json()).ia === true;
+    return ouverte;
+  } catch (e) { return false; }
+}
+
 let donnees = null;
 async function chargerDonnees(env, origine) {
   if (donnees) return donnees;
@@ -88,6 +101,7 @@ export async function onRequest(context) {
     console.log(JSON.stringify({ event: "assistant", statut: 200, raison: "urgence" }));
     return json(reponseUrgence(urgence, question));
   }
+  if (!(await iaOuverte(env, url.origin))) return json({ ok: false, indisponible: true, erreur: "La question libre n'est pas ouverte" }, 503);
   if (!accepterDebit(request.headers.get("cf-connecting-ip") || "")) return json({ ok: false, erreur: "Beaucoup de questions d'affilée : patientez une minute" }, 429);
   // La page consultée n'est transmise que si c'est une page du site : un texte glissé à sa place ne part pas.
   let page = "";

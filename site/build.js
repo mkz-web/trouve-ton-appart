@@ -341,7 +341,7 @@ for (const [g, langue] of GUIDES.map(x => [x, 'fr']).concat(EN.guides.map(x => [
 
 /* Illustrations Gemini des pages piliers (site/static/illu-*.webp, recadrées
  * du watermark). Rendu vide si le fichier manque : le build n'en dépend pas. */
-function illu(name, alt, h = 952, chargement = 'lazy') {
+function illu(name, alt, h = 952, chargement = 'eager') {
   if (!fs.existsSync(path.join(ROOT, 'static', `${name}.webp`))) return '';
   // Variante de 640 px quand elle existe : affichée sur 340 px en bureau, la seule
   // 1024 px portait trois fois trop de pixels (IMG-07, 24/11/2026). Variantes faites
@@ -551,8 +551,17 @@ const A_PROPOS_ACTIF = false;
  * La fenêtre (site/assistant/) ne se charge qu'au premier clic : le poids des
  * pages ne bouge que du bouton. Français seulement pour l'instant. */
 const ASSISTANT_PUBLIC = false;
+/* Deuxième drapeau, indépendant : la question libre envoyée à l'IA. Les
+ * visiteurs y écriront leur santé ou des violences, donc elle ne s'ouvre
+ * qu'après l'analyse d'impact (RGPD, article 35) et la limite de dépense. À
+ * false, la fenêtre guidée reste entière, aucun bouton n'envoie de question,
+ * la route refuse tout appel au modèle et les mentions légales ne parlent pas
+ * d'envoi. TTA_ASSISTANT_IA=0 joue cette version sur un build d'essai. */
+const ASSISTANT_IA_PUBLIC = false;
 const ASSISTANT_ACTIF = ASSISTANT_PUBLIC || process.env.TTA_ASSISTANT === '1'
   || !!(process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH !== 'main');
+const ASSISTANT_IA = ASSISTANT_ACTIF && process.env.TTA_ASSISTANT_IA !== '0' && (ASSISTANT_IA_PUBLIC || process.env.TTA_ASSISTANT === '1'
+  || !!(process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH !== 'main'));
 // Le bouton se range tant qu'il recouvrirait une action ou un champ de la page : à 360 px il cachait l'action principale
 // de l'accueil, le champ de l'Observatoire et celui de la recherche dès le premier écran (vu sur les captures du 13/12/2026).
 const ASSISTANT_LANCEUR = ASSISTANT_ACTIF ? `
@@ -561,7 +570,7 @@ const ASSISTANT_LANCEUR = ASSISTANT_ACTIF ? `
 
 const CONSENT_BANNER = `
 <div class="consent" id="consent" role="region" aria-label="Consentement aux cookies" hidden>
-  <p class="consent-txt">Avec votre accord, nous mesurons l'usage du site avec Microsoft Clarity pour l'améliorer. Ce que vous saisissez dans nos outils reste masqué et n'est jamais transmis${ASSISTANT_ACTIF ? ' à Clarity' : ''}. <a href="/mentions-legales/#cookies">En savoir plus sur les cookies</a></p>
+  <p class="consent-txt">Avec votre accord, nous mesurons l'usage du site avec Microsoft Clarity pour l'améliorer. Ce que vous saisissez dans nos outils reste masqué et n'est jamais transmis${ASSISTANT_IA ? ' à Clarity' : ''}. <a href="/mentions-legales/#cookies">En savoir plus sur les cookies</a></p>
   <p class="consent-actions">
     <button type="button" class="consent-btn" id="consent-ok">Accepter</button>
     <button type="button" class="consent-btn" id="consent-non">Refuser</button>
@@ -3293,7 +3302,7 @@ rendQ();
     <p class="lead">Une commune, une résidence, un foyer, un dispositif ou une aide&nbsp;: tout le contenu du site est cherchable ici, y compris les ${compteur(SEARCH_INDEX.filter(e => DATA_SEARCH_CATS.includes(e.c)).length)} entrées de nos annuaires de données publiques.</p>
   </div>
 </header>
-<p><input id="q" type="search" class="search-input" aria-label="Rechercher sur le site" placeholder="Ex. : Massy, résidence CROUS, FJT, Visale, encadrement…" autocomplete="off"></p>
+<p><input id="q" type="search" class="search-input" aria-label="Rechercher sur le site" placeholder="Ex. : Massy, CROUS, Visale…" autocomplete="off"></p>
 <p class="pills"><small>Essayez&nbsp;:</small> <button type="button" class="pill ex" data-q="Massy">Massy</button> <button type="button" class="pill ex" data-q="garant Visale">garant Visale</button> <button type="button" class="pill ex" data-q="résidence CROUS">résidence CROUS</button> <button type="button" class="pill ex" data-q="encadrement des loyers">encadrement des loyers</button></p>
 <p class="result-count" id="count" aria-live="polite" aria-atomic="true"></p>
 <ul class="result-list" id="results"></ul>
@@ -3429,7 +3438,9 @@ const HTML_404 = layout({
 <p><strong>Hébergement</strong> : Cloudflare Pages, Cloudflare Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis.</p>
 <p id="donnees-personnelles"><strong>Données personnelles</strong> : ce site ne collecte aucune donnée personnelle en dehors de la mesure d'audience soumise à votre consentement (voir <a href="#cookies">la section sur les cookies</a>), et ne dépose aucun cookie sans votre accord. Ce que vous saisissez dans nos outils ne quitte pas votre navigateur${ASSISTANT_ACTIF ? ', sauf les questions que vous choisissez d\'envoyer à l\'IA (voir <a href="#assistant">la section sur l\'assistant</a>)' : ''}. Pour exercer vos droits (accès, rectification, effacement, retrait du consentement), écrivez à <a href="mailto:mickael@trouve-ton-appart.fr">mickael@trouve-ton-appart.fr</a>.</p>
 <p><strong>Nature du service</strong> : ${esc(SITE.name)} est un service d'information et d'orientation : nos <a href="/guides/">guides pratiques</a> expliquent les dispositifs, nos <a href="/annuaire/">annuaires</a> listent des adresses issues de données publiques. Les candidatures et démarches s'effectuent exclusivement sur les sites officiels et plateformes tierces vers lesquels nous renvoyons ; nous ne sommes ni bailleur, ni agent immobilier, ni intermédiaire de transaction. Qui paie le site et quels liens peuvent lui rapporter une commission&nbsp;: voir <a href="/financement/">comment ce site se finance</a>.</p>
-${ASSISTANT_ACTIF ? `<h2 id="assistant">Assistant et intelligence artificielle</h2>
+${ASSISTANT_ACTIF && !ASSISTANT_IA ? `<h2 id="assistant">Fenêtre d'aide</h2>
+<p>La fenêtre «&nbsp;Besoin d'aide&nbsp;?&nbsp;» est un parcours guidé, sans intelligence artificielle. Les situations, le délai par commune et les plafonds de ressources sont calculés dans votre navigateur&nbsp;: rien de ce que vous y choisissez ou saisissez n'est envoyé ni conservé. Vos avis «&nbsp;oui&nbsp;» ou «&nbsp;non&nbsp;» sont comptés sans identité.</p>
+` : ''}${ASSISTANT_IA ? `<h2 id="assistant">Assistant et intelligence artificielle</h2>
 <p>La fenêtre «&nbsp;Besoin d'aide&nbsp;?&nbsp;» fonctionne de deux façons. Les situations, le délai par commune et les plafonds de ressources sont calculés dans votre navigateur&nbsp;: rien n'est envoyé. Les questions libres, elles, ne partent qu'après votre accord, demandé avant la première question et oublié dès que vous quittez la page. Vous pouvez le retirer à tout moment par le lien «&nbsp;Arrêter l'IA&nbsp;» placé sous chaque réponse.</p>
 <p>Votre question, le fil de la conversation et l'adresse de la page consultée sont alors transmis par notre hébergeur, Cloudflare, à <strong>Anthropic</strong> (Anthropic Ireland, Limited), qui fournit l'intelligence artificielle Claude. Le traitement repose sur votre consentement, qui couvre aussi ce que vous choisiriez d'écrire sur votre santé ou votre situation. Nous vous demandons de ne pas donner de nom, d'adresse ni de numéro de dossier&nbsp;; les adresses e-mail, les numéros de téléphone et les longs numéros sont retirés par notre serveur avant l'envoi à Anthropic.</p>
 <p>Ce site ne conserve pas les conversations. Anthropic supprime les échanges dans les 30 jours, sauf obligation légale ou échange signalé comme contraire à ses règles d'usage, conservé jusqu'à 2 ans (et 7 ans pour les notes de modération associées)&nbsp;; ses conditions commerciales excluent de s'en servir pour entraîner ses modèles. Ces informations ont été relevées le 13 décembre 2026 sur <a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data" rel="noopener" target="_blank">la page d'Anthropic sur la conservation des données</a> (en anglais). Votre adresse IP sert uniquement à limiter le nombre de questions par minute&nbsp;: elle n'est pas enregistrée.</p>
@@ -4818,7 +4829,7 @@ fs.writeFileSync(path.join(DIST, '_redirects'), PARTENAIRES.partenaires
 /* Assistant : index, données et fenêtre, construits depuis le dist qui vient
  * d'être écrit (un échec du constructeur fait échouer le build). */
 if (ASSISTANT_ACTIF) {
-  const r = require('child_process').spawnSync(process.execPath, [path.join(ROOT, 'assistant', 'construire.mjs')], { stdio: 'inherit' });
+  const r = require('child_process').spawnSync(process.execPath, [path.join(ROOT, 'assistant', 'construire.mjs'), `--ia=${ASSISTANT_IA ? 1 : 0}`], { stdio: 'inherit' });
   if (r.status !== 0) throw new Error('assistant : construction en échec, voir les messages ci-dessus');
 }
 

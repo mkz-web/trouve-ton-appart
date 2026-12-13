@@ -34,7 +34,7 @@
     "intro": "Le parcours du logement social francilien est le plus opaque de tous : guichets multiples, critères complexes, délais longs. Et pour les besoins spécifiques (accessibilité PMR, seniors, urgence), les filtres n'existent tout simplement pas sur les sites classiques. On remet de l'ordre.",
     "etapes": [
       {
-        "titre": "1. Vérifiez vos plafonds, puis déposez (et renouvelez !) votre demande unique",
+        "titre": "1. Vérifiez vos plafonds, puis déposez et renouvelez votre demande unique",
         "texte": "Première condition d'accès : passer sous les plafonds de ressources, qui dépendent de la composition du foyer et de la commune. Ensuite, une seule demande en ligne vous ouvre tous les bailleurs d'Île-de-France. Le piège mortel : oublier le renouvellement annuel, qui efface toute votre ancienneté.",
         "guides": ["plafond-ressources-logement-social", "demande-logement-social"]
       },

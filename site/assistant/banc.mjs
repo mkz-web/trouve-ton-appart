@@ -143,7 +143,7 @@ async function poser(q, o) {
   envois = [];
   const corps = x.brut !== undefined ? x.brut : JSON.stringify({ accord: x.accord === undefined ? true : x.accord, urgence: x.urgence, messages: x.messages || [{ role: "user", content: q }], page: x.page || "/", duree: "9000" });
   const request = new Request(ORIGINE + "/api/chat", { method: x.methode || "POST", headers: { origin: x.origine || ORIGINE, "content-type": "application/json", "cf-connecting-ip": x.ip || "10.0.0." + (++ip) }, body: x.methode === "GET" ? undefined : corps });
-  const r = await chat.onRequest({ request, env: Object.assign({ ASSETS }, x.sansCle ? {} : { ANTHROPIC_API_KEY: "factice" }, x.env || {}) });
+  const r = await (x.route || chat).onRequest({ request, env: Object.assign({ ASSETS }, x.sansCle ? {} : { ANTHROPIC_API_KEY: "factice" }, x.env || {}) });
   return { statut: r.status, j: await r.json().catch(() => ({})), envois: envois.slice() };
 }
 const envoye = (r) => JSON.stringify(r.envois.map((e) => e.corps));
@@ -266,6 +266,27 @@ modele = () => "Visale est gratuit (/guides/visale).";
   cas("plafond du jour : le compteur change de jour", L.cleJour(new Date("2026-12-13T12:00:00Z")) !== L.cleJour(new Date("2026-12-14T12:00:00Z")));
 }
 
+// ---------- 5 bis. Question libre fermée par le build : une copie neuve de la route par cas (elle garde l'état en mémoire)
+{
+  const adresse = pathToFileURL(path.join(RACINE, "functions/api/chat.js")).href;
+  const servir = (contenu) => ({ fetch: async (q) => (new URL(q.url).pathname === "/data/assistant.json" ? contenu() : ASSETS.fetch(q)) });
+  const etats = {
+    "ia à false": () => new Response(JSON.stringify(Object.assign({}, A, { ia: false }))),
+    "ia absente": () => new Response(JSON.stringify(Object.assign({}, A, { ia: undefined }))),
+    "ia en texte": () => new Response(JSON.stringify(Object.assign({}, A, { ia: "false" }))),
+    "fichier absent": () => new Response("", { status: 404 }),
+    "fichier illisible": () => new Response("<html>"),
+  };
+  let n = 0;
+  for (const [nom, contenu] of Object.entries(etats)) {
+    const route = await import(adresse + "?ferme=" + (++n));
+    r = await poser("Qu'est-ce que Visale ?", { route, env: { ASSETS: servir(contenu) } });
+    cas("IA fermée, " + nom + " : 503 indisponible, rien n'est envoyé malgré la clé", r.statut === 503 && r.j.indisponible === true && !r.envois.length, r);
+    r = await poser("je dors dehors ce soir", { route, env: { ASSETS: servir(contenu) } });
+    cas("IA fermée, " + nom + " : l'urgence répond quand même", r.statut === 200 && (r.j.appels || []).includes("115") && !r.envois.length, r);
+  }
+}
+
 // ---------- 6. Avis et index privé
 const voter = (chemin, o) => avis.onRequest({ request: new Request(ORIGINE + chemin, { method: "POST", headers: { origin: ORIGINE }, ...(o || {}) }) }).status;
 for (const g of ["commune", "plafonds", "guide", "repli", "parcours"]) egal(`avis ${g}`, [voter(`/api/avis/${g}/utile`), voter(`/api/avis/${g}/inutile`)], [204, 204]);
@@ -277,6 +298,7 @@ egal("index privé fermé", (await prive.onRequest({ request: new Request(ORIGIN
 const fenetre = fs.readFileSync(path.join(RACINE, "site/assistant/fenetre.mjs"), "utf8");
 cas("fenêtre : ni stockage, ni cookie, ni HTML injecté", !/localStorage|sessionStorage|document\.cookie|innerHTML|insertAdjacentHTML|sendBeacon/.test(fenetre));
 cas("fenêtre : rien ne part sans accord en cours", fenetre.indexOf("if (!accord) { demanderAccord(); return; }") > 0 && fenetre.indexOf("if (!accord) { demanderAccord(); return; }") < fenetre.indexOf("fetch(API"));
+cas("fenêtre : sans IA, aucun bouton ni champ d'envoi", /function poserPied\(\) \{\n\s*if \(!A\.ia\) \{ pied\.replaceChildren\(ligneUrgence\(\)\); return; \}/.test(fenetre.split("\r\n").join("\n")) && /function demanderAccord\(\) \{\n\s*if \(!A\.ia\) return;/.test(fenetre.split("\r\n").join("\n")));
 cas("fenêtre : masquée pour Clarity", /"data-clarity-mask": "true"/.test(fenetre));
 cas("fenêtre : l'urgence est jugée avant l'envoi", fenetre.indexOf("urgenceDe(question)") > 0 && fenetre.indexOf("urgenceDe(question)") < fenetre.indexOf("fetch(API"));
 for (const f of ["site/assistant/fenetre.mjs", "site/assistant/regles.mjs", "site/assistant/urgences.mjs", "functions/api/chat.js", "functions/api/_limites.mjs"]) {
