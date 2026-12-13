@@ -6,6 +6,12 @@
       "runtimeExecutable": "node",
       "runtimeArgs": ["site/serve.js", "8787"],
       "port": 8787
+    },
+    {
+      "name": "assistant-essai",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["site/assistant/servir.mjs", "8788"],
+      "port": 8788
     }
   ]
 }

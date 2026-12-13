@@ -543,9 +543,25 @@ const SPECULATION = '<script type="speculationrules">{"prerender":[{"where":{"an
  * après validation du contenu par Mickaël (récit fondateur inclus). */
 const A_PROPOS_ACTIF = false;
 
+/* Assistant « Besoin d'aide ? » (13/12/2026), en essai : construit seulement
+ * sur une branche de test Cloudflare (CF_PAGES_BRANCH autre que main) ou en
+ * local avec TTA_ASSISTANT=1. Sur main, le site servi ne change pas d'un octet.
+ * L'ouvrir au public = passer ASSISTANT_PUBLIC à true, après la recette en
+ * ligne et la pose du secret ANTHROPIC_API_KEY en Production.
+ * La fenêtre (site/assistant/) ne se charge qu'au premier clic : le poids des
+ * pages ne bouge que du bouton. Français seulement pour l'instant. */
+const ASSISTANT_PUBLIC = false;
+const ASSISTANT_ACTIF = ASSISTANT_PUBLIC || process.env.TTA_ASSISTANT === '1'
+  || !!(process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH !== 'main');
+// Le bouton se range tant qu'il recouvrirait une action ou un champ de la page : à 360 px il cachait l'action principale
+// de l'accueil, le champ de l'Observatoire et celui de la recherche dès le premier écran (vu sur les captures du 13/12/2026).
+const ASSISTANT_LANCEUR = ASSISTANT_ACTIF ? `
+<button type="button" class="aide-lanceur" id="aide-lanceur" aria-haspopup="dialog" aria-expanded="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11.5L12 4l8.5 7.5M6 9.5V20h12V9.5"/><path d="M10 12.6a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9M12 17.6v.1"/></svg><span>Besoin d'aide&nbsp;?</span></button>
+<script>(function(){var b=document.getElementById('aide-lanceur');b.hidden=false;b.addEventListener('click',function(){b.setAttribute('aria-busy','true');import('/assistant/fenetre.js').then(function(m){return m.ouvrir(b)}).catch(function(){location.href='/diagnostic/'}).then(function(){b.removeAttribute('aria-busy')})});var prevu=false;function place(){prevu=false;if(document.activeElement===b)return;var r=b.getBoundingClientRect(),cache=false,l=document.querySelectorAll('main .btn,main input,main select,main textarea,#diag button');for(var i=0;i<l.length&&!cache;i++){var c=l[i].getBoundingClientRect();cache=c.width>0&&c.left<r.right&&c.right>r.left&&c.top<r.bottom+8&&c.bottom>r.top-8}b.classList.toggle('aide-range',cache)}function prevoir(){if(!prevu){prevu=true;setTimeout(place,90)}}addEventListener('scroll',prevoir,{passive:true});addEventListener('resize',prevoir);addEventListener('load',prevoir);b.addEventListener('blur',prevoir);new MutationObserver(prevoir).observe(document.querySelector('main'),{childList:true,subtree:true});prevoir()})()</script>` : '';
+
 const CONSENT_BANNER = `
 <div class="consent" id="consent" role="region" aria-label="Consentement aux cookies" hidden>
-  <p class="consent-txt">Avec votre accord, nous mesurons l'usage du site avec Microsoft Clarity pour l'améliorer. Ce que vous saisissez dans nos outils reste masqué et n'est jamais transmis. <a href="/mentions-legales/#cookies">En savoir plus sur les cookies</a></p>
+  <p class="consent-txt">Avec votre accord, nous mesurons l'usage du site avec Microsoft Clarity pour l'améliorer. Ce que vous saisissez dans nos outils reste masqué et n'est jamais transmis${ASSISTANT_ACTIF ? ' à Clarity' : ''}. <a href="/mentions-legales/#cookies">En savoir plus sur les cookies</a></p>
   <p class="consent-actions">
     <button type="button" class="consent-btn" id="consent-ok">Accepter</button>
     <button type="button" class="consent-btn" id="consent-non">Refuser</button>
@@ -903,7 +919,7 @@ ${content}
 <script>(function(){if(matchMedia('(min-width:768px)').matches)return;for(var a=document.querySelectorAll('.foot-acc'),i=0;i<a.length;i++)a[i].removeAttribute('open')})()</script>
 ${CONSENT_BANNER}
 ${CONSENT_JS}
-${ANIM_JS}
+${ANIM_JS}${ASSISTANT_LANCEUR}
 ${content.includes('table class="data"') ? TABLE_JS : ''}${content.includes('class="table-wrap"') ? TABLE_WRAP_JS : ''}
 </body>
 </html>`;
@@ -3411,9 +3427,14 @@ const HTML_404 = layout({
 <p><strong>Directeur de la publication</strong> : Mickaël Leclerc, représentant légal.</p>
 <p><strong>Contact</strong> : <a href="mailto:mickael@trouve-ton-appart.fr">mickael@trouve-ton-appart.fr</a></p>
 <p><strong>Hébergement</strong> : Cloudflare Pages, Cloudflare Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis.</p>
-<p id="donnees-personnelles"><strong>Données personnelles</strong> : ce site ne collecte aucune donnée personnelle en dehors de la mesure d'audience soumise à votre consentement (voir <a href="#cookies">la section sur les cookies</a>), et ne dépose aucun cookie sans votre accord. Ce que vous saisissez dans nos outils ne quitte pas votre navigateur. Pour exercer vos droits (accès, rectification, effacement, retrait du consentement), écrivez à <a href="mailto:mickael@trouve-ton-appart.fr">mickael@trouve-ton-appart.fr</a>.</p>
+<p id="donnees-personnelles"><strong>Données personnelles</strong> : ce site ne collecte aucune donnée personnelle en dehors de la mesure d'audience soumise à votre consentement (voir <a href="#cookies">la section sur les cookies</a>), et ne dépose aucun cookie sans votre accord. Ce que vous saisissez dans nos outils ne quitte pas votre navigateur${ASSISTANT_ACTIF ? ', sauf les questions que vous choisissez d\'envoyer à l\'IA (voir <a href="#assistant">la section sur l\'assistant</a>)' : ''}. Pour exercer vos droits (accès, rectification, effacement, retrait du consentement), écrivez à <a href="mailto:mickael@trouve-ton-appart.fr">mickael@trouve-ton-appart.fr</a>.</p>
 <p><strong>Nature du service</strong> : ${esc(SITE.name)} est un service d'information et d'orientation : nos <a href="/guides/">guides pratiques</a> expliquent les dispositifs, nos <a href="/annuaire/">annuaires</a> listent des adresses issues de données publiques. Les candidatures et démarches s'effectuent exclusivement sur les sites officiels et plateformes tierces vers lesquels nous renvoyons ; nous ne sommes ni bailleur, ni agent immobilier, ni intermédiaire de transaction. Qui paie le site et quels liens peuvent lui rapporter une commission&nbsp;: voir <a href="/financement/">comment ce site se finance</a>.</p>
-<h2 id="cookies">Cookies et mesure d'audience</h2>
+${ASSISTANT_ACTIF ? `<h2 id="assistant">Assistant et intelligence artificielle</h2>
+<p>La fenêtre «&nbsp;Besoin d'aide&nbsp;?&nbsp;» fonctionne de deux façons. Les situations, le délai par commune et les plafonds de ressources sont calculés dans votre navigateur&nbsp;: rien n'est envoyé. Les questions libres, elles, ne partent qu'après votre accord, demandé avant la première question et oublié dès que vous quittez la page. Vous pouvez le retirer à tout moment par le lien «&nbsp;Arrêter l'IA&nbsp;» placé sous chaque réponse.</p>
+<p>Votre question, le fil de la conversation et l'adresse de la page consultée sont alors transmis par notre hébergeur, Cloudflare, à <strong>Anthropic</strong> (Anthropic Ireland, Limited), qui fournit l'intelligence artificielle Claude. Le traitement repose sur votre consentement, qui couvre aussi ce que vous choisiriez d'écrire sur votre santé ou votre situation. Nous vous demandons de ne pas donner de nom, d'adresse ni de numéro de dossier&nbsp;; les adresses e-mail, les numéros de téléphone et les longs numéros sont retirés par notre serveur avant l'envoi à Anthropic.</p>
+<p>Ce site ne conserve pas les conversations. Anthropic supprime les échanges dans les 30 jours, sauf obligation légale ou échange signalé comme contraire à ses règles d'usage, conservé jusqu'à 2 ans (et 7 ans pour les notes de modération associées)&nbsp;; ses conditions commerciales excluent de s'en servir pour entraîner ses modèles. Ces informations ont été relevées le 13 décembre 2026 sur <a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data" rel="noopener" target="_blank">la page d'Anthropic sur la conservation des données</a> (en anglais). Votre adresse IP sert uniquement à limiter le nombre de questions par minute&nbsp;: elle n'est pas enregistrée.</p>
+<p>Les réponses de l'IA sont signalées comme telles. Elles peuvent contenir des erreurs, ne valent pas un conseil juridique et ne décident de rien&nbsp;: vérifiez toujours sur la page citée. Vos avis «&nbsp;oui&nbsp;» ou «&nbsp;non&nbsp;» sont comptés sans votre question ni votre identité.</p>
+` : ''}<h2 id="cookies">Cookies et mesure d'audience</h2>
 <p>Avec votre accord, et seulement avec lui, nous utilisons <strong>Microsoft Clarity</strong> (Microsoft Ireland Operations Limited) pour comprendre comment le site est utilisé : pages consultées, zones cliquées, parcours de navigation. Tant que vous n'avez pas cliqué sur «&nbsp;Accepter&nbsp;» dans le bandeau, le script de mesure ne se charge pas et aucun cookie de mesure n'est déposé. Refuser ne change rien à votre navigation.</p>
 <p>Si vous acceptez, deux cookies internes sont déposés&nbsp;: <code>_clck</code> (identifiant pseudonyme propre à ce site, durée constatée de 12 mois) et <code>_clsk</code> (relie les pages d'une même visite, durée constatée de 1 jour). Nous refusons d'office le volet publicitaire de Microsoft (signal «&nbsp;ad storage&nbsp;» refusé). Ce que vous saisissez dans nos <a href="/outils/">outils</a> (<a href="/diagnostic/">diagnostic</a>, <a href="/guides/plafond-ressources-logement-social/#simulateur">simulateur de plafonds</a>, <a href="/guides/encadrement-des-loyers-paris/#verifier">vérificateur de loyer</a>) est masqué dans votre navigateur et n'est jamais transmis à Clarity. Pour en savoir plus&nbsp;: <a href="https://privacy.microsoft.com/fr-fr/privacystatement" rel="noopener" target="_blank">déclaration de confidentialité de Microsoft</a>.</p>
 <p>Votre choix, accord comme refus, est conservé sur votre appareil pendant 6 mois, puis la question vous est reposée. Vous pouvez changer d'avis à tout moment&nbsp;: <button type="button" class="js-cookies">gérer les cookies</button>, aussi accessible en pied de chaque page. Le retrait de l'accord supprime immédiatement les cookies Clarity.</p>`;
@@ -3980,7 +4001,18 @@ html table.data,html .data small,html .maj,html .pill,html .dir-meta,html .dir-c
 /* Retour en haut (guides) : caché tant qu'on n'a pas défilé 2 écrans. */
 .haut-page{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:15;width:48px;height:48px;border-radius:50%;border:1px solid var(--bord);background:var(--encre);color:var(--fond);font-size:1.3rem;line-height:1;cursor:pointer;box-shadow:0 8px 22px -10px rgba(28,39,51,.55)}
 .haut-page:hover{transform:translateY(-2px);background:var(--bleu)}
-body:has(.consent:not([hidden])) .haut-page{display:none}
+body:has(.consent:not([hidden])) .haut-page{display:none}${ASSISTANT_ACTIF ? `
+.aide-lanceur{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:16;display:inline-flex;align-items:center;gap:9px;min-height:54px;padding:0 20px 0 16px;border:2px solid #fff;border-radius:27px;background:var(--cta);color:#fff;font:inherit;font-size:1rem;font-weight:700;cursor:pointer}
+.aide-lanceur svg{width:26px;height:26px;flex:none}
+.aide-lanceur:hover{background:#963d26}
+.aide-lanceur[hidden]{display:none}
+.aide-lanceur.aide-range{visibility:hidden}
+.aide-lanceur[aria-busy=true]{cursor:wait}
+.haut-page{bottom:calc(82px + env(safe-area-inset-bottom))}
+html .site-footer{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+body:has(.consent:not([hidden])) .aide-lanceur{display:none}
+html.aide-ouverte .haut-page{display:none}
+@media print{.aide-lanceur{display:none}}` : ''}
 .faq details{border:1px solid var(--bord);border-radius:12px;padding:12px 18px;margin:.7rem 0;background:var(--surface);transition:border-color .15s}
 .faq details[open]{border-color:var(--bleu2);background:linear-gradient(180deg,var(--ciel),#fff 140%)}
 /* Chevron accent commun FAQ + sommaire de guide (le marker natif saute). */
@@ -4782,6 +4814,13 @@ Canonical: ${SITE.baseUrl}/.well-known/security.txt
  * garde une 301 en cache. Les deux formes, avec et sans barre finale. */
 fs.writeFileSync(path.join(DIST, '_redirects'), PARTENAIRES.partenaires
   .map(p => `/go/${p.id}/ ${p.destination} 302\n/go/${p.id} ${p.destination} 302`).join('\n') + '\n');
+
+/* Assistant : index, données et fenêtre, construits depuis le dist qui vient
+ * d'être écrit (un échec du constructeur fait échouer le build). */
+if (ASSISTANT_ACTIF) {
+  const r = require('child_process').spawnSync(process.execPath, [path.join(ROOT, 'assistant', 'construire.mjs')], { stdio: 'inherit' });
+  if (r.status !== 0) throw new Error('assistant : construction en échec, voir les messages ci-dessus');
+}
 
 /* Garde de sortie : la syntaxe source partenaire:id ne doit survivre dans
  * aucun fichier servi (page, llms-full.txt, index de recherche…). */

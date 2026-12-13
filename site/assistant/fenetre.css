@@ -1,0 +1,125 @@
+/*
+ * Fenêtre de l'assistant, servie en /assistant/fenetre.css et chargée au premier clic. Couleurs : variables du site
+ * (donc thème sombre compris). Téléphone : plein écran. À partir de 768 px : panneau ancré en bas à droite.
+ * Cibles de 44 px au moins, champs en 16 px (pas de zoom forcé sur iPhone).
+ */
+.aide-panneau{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;height:100vh;height:100dvh;background:var(--fond);color:var(--encre);font-size:1rem;line-height:1.5}
+.aide-panneau *{box-sizing:border-box}
+.aide-panneau [hidden],.aide-panneau[hidden]{display:none!important}
+.aide-panneau p{margin:0}
+:where(.aide-panneau) :is(button,input,select,textarea){font:inherit;color:inherit}
+.aide-panneau button{cursor:pointer}
+.aide-panneau svg{width:22px;height:22px;flex:none}
+.aide-panneau :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.aide-fil:focus-visible{outline-offset:-3px}
+.aide-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+html.aide-ouverte{overflow:hidden}
+.aide-entete{display:flex;align-items:center;gap:4px;padding:12px 8px 12px 18px;background:#1c2733;color:#fff}
+.aide-entete>div{flex:1;min-width:0}
+.aide-entete h2{margin:0;font-size:1.15rem;line-height:1.25;color:#fff}
+.aide-entete p{margin-top:2px;font-size:.875rem;color:#c9d6e2}
+.aide-panneau .aide-rond{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:#fff}
+.aide-rond:hover{background:rgba(255,255,255,.14)}
+.aide-fil{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px;display:flex;flex-direction:column;gap:14px}
+.aide-fil>*{flex:none}
+.aide-bienvenue{font-size:1.25rem;font-weight:700;line-height:1.25;color:var(--bleu)}
+.aide-intertitre{font-size:.9rem;font-weight:650;color:var(--gris)}
+.aide-situations{display:flex;flex-direction:column;border:1px solid var(--bord);border-radius:16px;background:var(--surface);overflow:hidden}
+.aide-situations button{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:10px 12px 10px 16px;border:0;border-top:1px solid var(--bord);background:none;text-align:left;font-weight:600}
+.aide-situations button:first-child{border-top:0}
+.aide-situations button span{flex:1}
+.aide-situations button:hover{background:var(--fond2)}
+.aide-situations button>svg:last-child{width:18px;height:18px;color:var(--gris)}
+.aide-situations button:focus-visible{outline-offset:-3px}
+.aide-sans-abri{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 12px 10px 16px;border:2px solid var(--cta);border-radius:16px;background:var(--surface);text-align:left;font-weight:700}
+.aide-sans-abri span{flex:1}
+.aide-sans-abri svg{color:var(--cta)}
+.aide-sans-abri svg:last-child{width:18px;height:18px}
+.aide-sans-abri:hover{background:var(--fond2)}
+.aide-outils{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.aide-outil{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border:1px solid var(--bord);border-radius:16px;background:var(--ciel);text-align:left;font-weight:700;line-height:1.3}
+.aide-panneau .aide-outil{color:var(--bleu)}
+.aide-outil svg{color:var(--bleu2);width:26px;height:26px}
+.aide-outil:hover{border-color:var(--bleu2)}
+.aide-msg{display:flex;flex-direction:column;gap:10px;max-width:92%;padding:14px 16px;border-radius:18px;overflow-wrap:break-word}
+.aide-site{align-self:stretch;max-width:none;background:var(--surface);border:1px solid var(--bord);border-bottom-left-radius:6px}
+.aide-visiteur{align-self:flex-end;max-width:86%;background:#1f4e79;color:#fff;border-bottom-right-radius:6px;padding:10px 16px}
+.aide-large{align-self:stretch;max-width:none}
+.aide-alerte{align-self:stretch;max-width:none;border:2px solid var(--cta)}
+.aide-alerte>p:first-child{font-weight:650;font-size:1.06rem}
+.aide-erreur{border-left:4px solid var(--cta)}
+.aide-msg a{color:var(--bleu2);font-weight:600;text-underline-offset:2px}
+.aide-source a{display:inline-flex;align-items:center;min-height:44px}
+.aide-source+.aide-source{margin-top:-10px}
+.aide-sources{display:flex;flex-direction:column;border-top:1px solid var(--bord);padding-top:10px}
+.aide-sources .aide-source+.aide-source{margin-top:0}
+.aide-msg .aide-appel{display:inline-block;font-weight:800;white-space:nowrap}
+.aide-note{font-size:.875rem;color:var(--gris)}
+.aide-aussi{font-size:.95rem;color:var(--gris)}
+.aide-carte-titre{font-size:1.12rem;font-weight:700;color:var(--bleu)}
+.aide-puces{margin:0;padding-left:1.15rem;display:flex;flex-direction:column;gap:6px}
+.aide-chiffres{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.aide-chiffres p{padding:12px;border-radius:12px;background:var(--fond2);font-size:.9rem;line-height:1.35;color:var(--gris)}
+.aide-chiffres strong{display:block;font-size:1.6rem;line-height:1.15;color:var(--bleu);white-space:nowrap}
+.aide-garde{padding:10px 12px;border-left:4px solid var(--accent);background:var(--fond2);border-radius:0 10px 10px 0}
+.aide-suite{display:flex;flex-direction:column;gap:8px}
+.aide-pastilles{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.aide-pastilles button{min-height:44px;padding:9px 16px;border:1px solid var(--bleu2);border-radius:22px;background:var(--surface);color:var(--bleu);text-align:left;font-weight:600;line-height:1.35}
+.aide-pastilles button:hover{background:var(--fond2)}
+.aide-avis{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding-top:8px;border-top:1px solid var(--bord);font-size:.9rem;color:var(--gris)}
+.aide-avis span{min-height:44px;display:inline-flex;align-items:center}
+.aide-avis button{min-width:56px;min-height:44px;padding:0 14px;border:1px solid var(--bord);border-radius:22px;background:none;font-weight:600;color:var(--bleu)}
+.aide-avis button:hover{border-color:var(--bleu2)}
+.aide-form{display:flex;flex-direction:column;gap:14px}
+.aide-champ{display:flex;flex-direction:column;gap:6px;position:relative}
+.aide-champ label{font-weight:650}
+.aide-champ input,.aide-champ select{width:100%;min-height:48px;padding:10px 14px;border:1px solid #7b8894;border-radius:12px;background:var(--surface);font-size:16px}
+.aide-champ p:empty{display:none}
+.aide-liste{list-style:none;margin:0;padding:4px;border:1px solid var(--bord);border-radius:12px;background:var(--surface)}
+.aide-liste li{display:flex;align-items:center;min-height:44px;padding:8px 12px;border-radius:8px;cursor:pointer}
+.aide-liste li:hover,.aide-liste li[aria-selected=true]{background:var(--ciel);color:var(--bleu)}
+.aide-case{display:flex;align-items:center;gap:12px;min-height:44px}
+.aide-case input{width:24px;height:24px;flex:none;accent-color:var(--bleu2)}
+.aide-resultat{display:flex;flex-direction:column;gap:10px}
+.aide-resultat:empty{display:none}
+.aide-verdict{font-size:1.12rem;font-weight:700;color:var(--bleu);line-height:1.3}
+.aide-plafonds{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.aide-plafonds li{display:grid;grid-template-columns:3.4rem 1fr auto;align-items:center;gap:8px;padding:9px 12px;border-radius:10px;background:var(--fond2);font-size:.95rem}
+.aide-plafonds strong{font-variant-numeric:tabular-nums}
+.aide-plafonds .est-sous{box-shadow:inset 4px 0 0 #3d8b6e}
+.aide-plafonds .est-sur{box-shadow:inset 4px 0 0 #9aa5ae;color:var(--gris)}
+.aide-panneau .aide-bouton{min-height:48px;padding:11px 20px;border:0;border-radius:14px;background:var(--cta);color:#fff;font-weight:700}
+.aide-bouton:hover{filter:brightness(.92)}
+.aide-bouton-2{min-height:48px;padding:11px 18px;border:1px solid #7b8894;border-radius:14px;background:none;font-weight:650}
+.aide-panneau .aide-form .aide-bouton{background:#1f4e79}
+.aide-panneau .aide-lien{min-height:44px;padding:0;border:0;background:none;color:var(--bleu2);font-weight:600;text-align:left;text-decoration:underline;text-underline-offset:2px}
+.aide-choix{display:flex;flex-wrap:wrap;gap:10px}
+.aide-choix button{flex:1 1 auto}
+.aide-pied{padding:12px 18px calc(4px + env(safe-area-inset-bottom));border-top:1px solid var(--bord);background:var(--surface)}
+.aide-panneau .aide-poser{display:block;width:100%;min-height:54px;font-size:1.06rem}
+.aide-saisie{display:flex;align-items:flex-end;gap:8px}
+.aide-saisie textarea{flex:1;min-width:0;min-height:52px;max-height:120px;padding:13px 16px;border:1px solid #7b8894;border-radius:16px;background:var(--fond);font-size:16px;line-height:1.5;resize:none}
+.aide-panneau .aide-envoyer{width:52px;height:52px;flex:none;display:grid;place-items:center;border:0;border-radius:16px;background:var(--cta);color:#fff}
+.aide-envoyer:disabled{opacity:.55;cursor:wait}
+.aide-urgences{display:flex;justify-content:space-between;gap:4px 12px;font-size:.875rem;color:var(--gris)}
+.aide-urgences span{white-space:nowrap}
+.aide-urgences a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;font-weight:800;color:var(--bleu2)}
+.aide-attente::after{content:"";display:inline-block;width:1.4em;height:.5em;margin-left:.4em;background:radial-gradient(circle,currentColor 35%,transparent 40%) 0 50%/.47em .47em repeat-x;animation:aide-points 1.2s steps(4,end) infinite}
+@keyframes aide-points{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0 0 0 0)}}
+@media(max-width:389px){
+/* Les trois numéros d'urgence restent entiers à l'écran jusqu'à 320 px : libellé au-dessus du numéro. */
+.aide-urgences span{display:flex;flex-direction:column;align-items:center;line-height:1}
+.aide-urgences span{padding-top:8px}
+.aide-urgences a{margin-top:-6px}
+}
+@media(min-width:768px){
+html.aide-ouverte{overflow:auto}
+.aide-panneau{inset:auto 24px 24px auto;width:420px;height:min(680px,calc(100vh - 48px));border-radius:22px;border:1px solid var(--bord);box-shadow:0 24px 60px -20px rgba(16,33,50,.55);overflow:hidden}
+}
+@media(prefers-color-scheme:dark){
+.aide-panneau .aide-form .aide-bouton{background:#2f6ba3}
+.aide-sans-abri,.aide-alerte{border-color:var(--accent2)}
+.aide-sans-abri svg{color:var(--accent2)}
+}
+@media(prefers-reduced-motion:reduce){.aide-attente::after{animation:none}}
+@media print{.aide-panneau{display:none}}

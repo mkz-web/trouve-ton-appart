@@ -30,8 +30,10 @@ const CONVENTIONS = new Set(['/404.html', '/robots.txt', `/${INDEXNOW_KEY}.txt`,
  * publié. Aucune page ne peut les citer, par construction : ce n'est pas un
  * orphelin, c'est un fichier qui n'a pas vocation à être atteint. Distinct des
  * conventions ci-dessus, qui sont elles bien servies, à une URL fixe.
- * « _headers » porte le noindex du sous-domaine technique (voir build.js). */
-const CONFIG_HEBERGEUR = new Set(['/_headers', '/_redirects']);
+ * « _headers » porte le noindex du sous-domaine technique (voir build.js).
+ * _assistant/index.json est lu par la fonction /api/chat et fermé au public par
+ * functions/_assistant/ : lui non plus n'est cité par aucune page. */
+const CONFIG_HEBERGEUR = new Set(['/_headers', '/_redirects', '/_assistant/index.json']);
 
 /* Liens partenaires (/go/<id>/) : pas de page derrière, une redirection
  * déclarée dans dist/_redirects (voir build.js). Le lien est valide si sa
