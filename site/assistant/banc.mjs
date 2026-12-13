@@ -299,6 +299,7 @@ const fenetre = fs.readFileSync(path.join(RACINE, "site/assistant/fenetre.mjs"),
 cas("fenêtre : ni stockage, ni cookie, ni HTML injecté", !/localStorage|sessionStorage|document\.cookie|innerHTML|insertAdjacentHTML|sendBeacon/.test(fenetre));
 cas("fenêtre : rien ne part sans accord en cours", fenetre.indexOf("if (!accord) { demanderAccord(); return; }") > 0 && fenetre.indexOf("if (!accord) { demanderAccord(); return; }") < fenetre.indexOf("fetch(API"));
 cas("fenêtre : sans IA, aucun bouton ni champ d'envoi", /function poserPied\(\) \{\n\s*if \(!A\.ia\) \{ pied\.replaceChildren\(ligneUrgence\(\)\); return; \}/.test(fenetre.split("\r\n").join("\n")) && /function demanderAccord\(\) \{\n\s*if \(!A\.ia\) return;/.test(fenetre.split("\r\n").join("\n")));
+cas("fenêtre : l'accord réserve l'IA aux majeurs et met en garde sur la santé", /moins de 18 ans/.test(fenetre) && /évitez les détails sur votre santé/.test(fenetre));
 cas("fenêtre : masquée pour Clarity", /"data-clarity-mask": "true"/.test(fenetre));
 cas("fenêtre : l'urgence est jugée avant l'envoi", fenetre.indexOf("urgenceDe(question)") > 0 && fenetre.indexOf("urgenceDe(question)") < fenetre.indexOf("fetch(API"));
 for (const f of ["site/assistant/fenetre.mjs", "site/assistant/regles.mjs", "site/assistant/urgences.mjs", "functions/api/chat.js", "functions/api/_limites.mjs"]) {
