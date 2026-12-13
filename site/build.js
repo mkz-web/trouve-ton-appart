@@ -543,14 +543,13 @@ const SPECULATION = '<script type="speculationrules">{"prerender":[{"where":{"an
  * après validation du contenu par Mickaël (récit fondateur inclus). */
 const A_PROPOS_ACTIF = false;
 
-/* Assistant « Besoin d'aide ? » (13/12/2026), en essai : construit seulement
- * sur une branche de test Cloudflare (CF_PAGES_BRANCH autre que main) ou en
- * local avec TTA_ASSISTANT=1. Sur main, le site servi ne change pas d'un octet.
- * L'ouvrir au public = passer ASSISTANT_PUBLIC à true, après la recette en
- * ligne et la pose du secret ANTHROPIC_API_KEY en Production.
+/* Fenêtre « Besoin d'aide ? », ouverte au public le 13/12/2026 sur décision de
+ * Mickaël, SANS question à l'IA (drapeau suivant). Une branche de test
+ * Cloudflare (CF_PAGES_BRANCH autre que main) et TTA_ASSISTANT=1 en local
+ * construisent la version avec IA. ASSISTANT_PUBLIC à false retire tout.
  * La fenêtre (site/assistant/) ne se charge qu'au premier clic : le poids des
  * pages ne bouge que du bouton. Français seulement pour l'instant. */
-const ASSISTANT_PUBLIC = false;
+const ASSISTANT_PUBLIC = true;
 /* Deuxième drapeau, indépendant : la question libre envoyée à l'IA. Les
  * visiteurs y écriront leur santé ou des violences, donc elle ne s'ouvre
  * qu'après l'analyse d'impact (RGPD, article 35) et la limite de dépense. À

@@ -27,6 +27,7 @@ const PARCOURS = lire("data", "parcours.json");
 const PLAFONDS = lire("data", "plafonds.json");
 const delais = lire("dist", "data", "delais-communes.json");
 const erreurs = [];
+const avertis = [];
 
 // ---------- Texte d'une page servie (hubs et annuaires) : le <main>, sans script, navigation ni tableau
 const ENTITES = { nbsp: " ", amp: "&", lt: "<", gt: ">", quot: "\"", "#39": "'", rsquo: "'", euro: "€" };
@@ -56,7 +57,8 @@ for (const g of GUIDES) {
   }
   L.push("## Questions fréquentes");
   for (const f of g.faq) L.push("### " + f.q, f.a);
-  if (!config.noms[g.slug]) erreurs.push(`guide ${g.slug} : aucun nom dans config.noms (la question ne joindrait jamais le guide)`);
+  // Un guide publié par la veille ne bloque pas le site : sans noms déclarés, les mots de son adresse en tiennent lieu.
+  if (!config.noms[g.slug]) { config.noms[g.slug] = [g.slug.replace(/-/g, " ")]; avertis.push(`guide ${g.slug} : aucun nom dans config.noms, les mots de l'adresse servent de nom`); }
   pages.push({ url: "/guides/" + g.slug, titre: g.h1, texte: L.join("\n"), noms: config.noms[g.slug] || [] });
 }
 for (const slug of Object.keys(config.noms)) if (!GUIDES.some((g) => g.slug === slug)) erreurs.push(`config.noms : guide ${slug} inconnu`);
@@ -69,7 +71,8 @@ for (const base of ["residences-crous", "foyers-jeunes-travailleurs", "residence
 }
 
 const r = construireIndex(pages, config, dateLocale());
-erreurs.push(...r.erreurs);
+// L'index ne sert qu'à l'IA : tant que la question libre est fermée, ses limites préviennent sans arrêter le build.
+if (process.argv.includes("--ia=0")) avertis.push(...r.erreurs); else erreurs.push(...r.erreurs);
 
 // ---------- Données de la fenêtre
 const guideDe = (slug, ou) => { const g = GUIDES.find((x) => x.slug === slug); if (!g) erreurs.push(`${ou} : guide ${slug} inconnu`); return g; };
@@ -109,7 +112,7 @@ const donnees = {
   if (parleDEnvoi !== IA) erreurs.push(IA ? "mentions légales : l'envoi des questions à Anthropic n'y figure pas" : "mentions légales : elles parlent d'envoi à l'IA alors que la question libre est fermée");
 }
 
-for (const a of r.avertissements) console.log("assistant, attention : " + a);
+for (const a of avertis.concat(r.avertissements)) console.log("assistant, attention : " + a);
 if (erreurs.length) { for (const e of erreurs) console.error("assistant, ERREUR : " + e); console.error(`assistant : ${erreurs.length} erreur(s), rien n'est écrit.`); process.exit(1); }
 if (process.argv.includes("--fiche")) { console.log(r.index.consignes + "\n\n" + r.index.connaissances); process.exit(0); }
 
