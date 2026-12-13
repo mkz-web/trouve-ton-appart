@@ -19,7 +19,7 @@
  */
 import { traiterChat, estHoteTechnique } from "./_assistant.mjs";
 import { accepterDebit, reserver } from "./_limites.mjs";
-import { preparerCommunes, communesCitees, departementsCites, texteCommune, texteDepartement, estQuestionCommune, estQuestionPlafonds, chiffresInconnus } from "../../site/assistant/regles.mjs";
+import { preparerCommunes, communesCitees, departementsCites, texteCommune, texteDepartement, estQuestionCommune, estQuestionPlafonds, chiffresInconnus, chiffresDeLaPersonne } from "../../site/assistant/regles.mjs";
 import { urgenceDe, reponseUrgence, signalUrgence } from "../../site/assistant/urgences.mjs";
 
 const CORPS_MAX = 65536;
@@ -117,7 +117,8 @@ export async function onRequest(context) {
     // Une page citée répond de ses chiffres : ceux d'un autre guide ne valent pas. Sans page citée, toute la fiche compte.
     const citees = donnees ? [...donnees.textes.keys()].filter((u) => u && new RegExp(u.replace(/[/-]/g, "\\$&") + "(?![a-z0-9/-])").test(texte)) : [];
     const jugees = citees.length ? citees.concat("").map((u) => donnees.textes.get(u)).concat(calcule).join("\n") : duSite;
-    const inconnus = chiffresInconnus(texte, jugees);
+    const personne = messages.filter((m) => m.role === "user").map((m) => chiffresDeLaPersonne(m.content)).join(". ");
+    const inconnus = chiffresInconnus(texte, jugees + "\n" + personne, duSite + "\n" + jugees);
     return inconnus.length ? "chiffre absent des données : " + inconnus.slice(0, 3).join(", ") : "";
   };
 

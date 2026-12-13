@@ -311,7 +311,18 @@ export function nombresDe(texte) {
 // Les numéros d'urgence sont toujours admis, sans unité.
 const NUMEROS = ["15", "17", "18", "112", "114", "115", "119", "3114", "3919"];
 // donnees : ce que le site a fourni au modèle, jamais la question ni le fil (un chiffre soufflé n'est pas une donnée).
-export function chiffresInconnus(reponse, donnees) {
+// Durées et âges que la personne dit d'elle-même (« à 28 ans », « depuis six ans ») : la réponse peut les reprendre. Une
+// phrase qui avance une règle (« le délai est de 15 ans, non ? ») n'ouvre rien, et un montant ou un taux jamais.
+export function chiffresDeLaPersonne(question) {
+  return String(question || "").split(/(?<=[.?!\n])\s+/)
+    .filter((p) => /(?<!\p{L})(?:je|j['’]|moi|mon|ma|mes|nous|notre|nos|on)(?!\p{L})/iu.test(p + " ") || /(?<!\p{L})j['’]/iu.test(p))
+    .filter((p) => !/délai|plafond|dur[ée]e|maximum|minimum|entendu|paraît|règle|loi(?!\p{L})|obligatoire|garantie/iu.test(p))
+    .flatMap((p) => nombresDe(p.replace(INSECABLES, " "))).filter((n) => ["an", "mois", "semaine", "jour"].includes(n.unite))
+    .map((n) => n.valeur + " " + ({ an: "ans", semaine: "semaines", jour: "jours" }[n.unite] || n.unite)).join(". ");
+}
+// toutLeSite (facultatif) : un nombre sans unité (« 141 foyers ») se cherche dans toutes les données, pas dans la seule
+// page citée ; un montant, un taux ou une durée, jamais.
+export function chiffresInconnus(reponse, donnees, toutLeSite) {
   const sansUnite = new Set(Object.keys(DEPARTEMENTS).concat(NUMEROS));
   const couples = new Set();
   const valeurs = new Set();
@@ -320,6 +331,7 @@ export function chiffresInconnus(reponse, donnees) {
     if (n.unite) couples.add(n.valeur + "|" + n.unite); else sansUnite.add(n.valeur);
     if (n.serie) couples.add(n.valeur + "|" + n.serie);
   }
+  if (toutLeSite) for (const n of nombresDe(toutLeSite)) valeurs.add(n.valeur);
   const propre = String(reponse).replace(INSECABLES, " ").replace(/24 ?h(?:eures)? ?(?:\/|sur) ?24/gi, "").replace(/7 ?j(?:ours)? ?(?:\/|sur) ?7/gi, "");
   const inconnus = [];
   for (const n of nombresDe(propre)) {

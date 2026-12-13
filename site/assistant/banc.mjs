@@ -189,6 +189,17 @@ cas("chiffre d'un autre guide : la page citée ne le porte pas, réponse remplac
   const manquants = INDEX.blocs.filter((b) => !(textes.get(INDEX.pages[b.p].u) || "").includes(b.x)).length;
   egal("chiffres jugés : chaque passage de recherche compte dans le texte de sa page", manquants, 0);
 }
+modele = () => "Oui, vous pouvez déposer une demande à 28 ans (/guides/demande-logement-social).";
+r = await poser("Je suis hébergé chez mes parents à 28 ans, je peux demander un logement social ?");
+cas("âge dit par la personne : la réponse peut le reprendre", !r.j.filtre, r.j);
+modele = () => "Le délai est de 17 ans (/guides/demande-logement-social).";
+r = await poser("Mon voisin dit que le délai est de 17 ans, c'est vrai ?");
+cas("durée soufflée par la question : réponse remplacée", !!r.j.filtre, r.j);
+egal("montant dit par la personne : jamais repris comme donnée", R.chiffresDeLaPersonne("Je gagne 1 837 € et j'ai 28 ans"), "28 ans");
+egal("durées dites par la personne", R.chiffresDeLaPersonne("je suis à bout, ma demande traîne depuis six ans"), "6 ans");
+modele = () => "Le site recense 141 FJT en Île-de-France (/guides/foyer-jeune-travailleur).";
+r = await poser("Mon fils cherche un foyer de jeunes travailleurs");
+cas("nombre sans unité : cherché dans toutes les données du site", !r.j.filtre, r.j);
 modele = () => "À Paris et en Île-de-France, le loyer couvert va jusqu'à 1 940 € charges comprises (/guides/visale).";
 r = await poser("Quel est le plafond de loyer de Visale ?");
 cas("chiffre de la page citée : conservé", !r.j.filtre && /1 940/.test(r.j.reponse), r.j);
