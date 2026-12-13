@@ -2230,9 +2230,9 @@ const MAPS_EXCEPTIONS = (() => {
 })();
 const MAPS_EXCEPTIONS_SERVIES = new Set();
 const coordonneesDe = (jeu, id, r) => { const cle = `${jeu}:${id}`; if (!MAPS_EXCEPTIONS.has(cle)) return null; if (r.lat == null || r.lon == null) throw new Error(`maps-exceptions.json : ${cle} sans coordonnées dans la source`); MAPS_EXCEPTIONS_SERVIES.add(cle); return `${r.lat},${r.lon}`; };
-// Numéro cliquable sur téléphone (LIE-06, 24/11/2026) : seul un numéro français
-// à 10 chiffres devient un lien tel:, tout autre format reste en texte.
-const telLien = (t) => { const d = String(t).replace(/\D/g, ''); return /^0[1-9]\d{8}$/.test(d) ? `<a href="tel:+33${d.slice(1)}">${esc(t)}</a>` : esc(t); };
+// Numéros cliquables sur téléphone (LIE-06, 24/11/2026) : chaque numéro français complet
+// devient un lien tel:, y compris dans « 01 40 51 37 61 / 63 » ; le reste demeure en texte.
+const telLien = (t) => esc(t).replace(/(?<!\d)0[1-9](?:[ .]?\d{2}){4}(?!\d)/g, (n) => `<a href="tel:+33${n.replace(/\D/g, '').slice(1)}">${n}</a>`);
 // Deux établissements FINESS d'un même département portent parfois le même nom
 // (trois « FJT - Résidence Sociale » à Clichy) : leur titre prend l'adresse, sans
 // rien inventer, pour qu'on les distingue (CON-04, 24/11/2026).
