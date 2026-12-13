@@ -2098,7 +2098,8 @@ ${gr.items.map(cfg.renderItem).join('\n')}
         return bloc;
       }).join('\n');
     } else {
-      listeHtml = `<ul class="dir-list" style="${themeStyle(t)}">
+      listeHtml = `<h2 class="dir-commune">Les adresses <span class="dir-compte">· ${items.length}</span></h2>
+<ul class="dir-list" style="${themeStyle(t)}">
 ${items.map(cfg.renderItem).join('\n')}
 </ul>`;
     }
@@ -4001,7 +4002,7 @@ li a:not(.pill):not(.btn){vertical-align:top}
 @media(max-width:767px){.tool .maj,.card p,.tool-form label,html .site-footer,html .consent-txt{font-size:1rem}
 /* Pages de données (24/11/2026) : tableaux, notes de source, pastilles, fiches
  * d'annuaire et légendes faisaient 26 à 58 % des mots sous 16 px. */
-html table.data,html .data small,html .maj,html .pill,html .dir-meta,html .dir-compte,html .carte-delais figcaption,html .dl-aide,html .outil-quoi li,html .diag-progress,html .search-inline{font-size:1rem}}
+html table.data,html .data small,html .maj,html .pill,html .dir-meta,html .dir-tags span,html .dir-links,html .dir-compte,html .cta-label,html .cta-arrow,html .carte-delais figcaption,html .dl-aide,html .outil-quoi li,html .diag-progress,html .search-inline{font-size:1rem}}
 .rappel-haut{margin:1.1rem 0 0}
 .mention-remuneration{background:var(--fond2);border-left:4px solid var(--bleu2);border-radius:12px;padding:12px 18px;margin:0 0 1.4rem;max-width:72ch}
 .lien-remunere{color:var(--gris);white-space:nowrap}
@@ -4124,7 +4125,7 @@ body:has(.consent:not([hidden])) .guide-toc{position:static;max-height:none}
 .dir-addr{margin:.15rem 0;color:var(--gris)}
 .dir-meta{margin:.15rem 0;font-size:.92rem}
 .dir-tags{margin:.4rem 0 .1rem}
-.dir-tags span{display:inline-block;background:var(--fond2);border:1px solid var(--bord);border-radius:999px;padding:2px 10px;font-size:.76rem;margin:2px 5px 2px 0;color:var(--gris)}
+.dir-tags span{display:inline-block;background:var(--fond2);border:1px solid var(--bord);border-radius:999px;padding:2px 10px;font-size:.84rem;margin:2px 5px 2px 0;color:var(--gris)}
 .dir-links{margin:.4rem 0 .1rem;font-size:.92rem}
 /* ---- Tableaux de données ---- */
 .table-wrap{overflow-x:auto;margin:1.2rem 0;border:1px solid var(--bord);border-radius:16px;box-shadow:0 1px 2px rgba(22,51,82,.05),0 6px 18px -12px rgba(22,51,82,.10)}
