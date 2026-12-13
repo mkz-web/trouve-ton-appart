@@ -101,17 +101,12 @@ html.aide-ouverte{overflow:hidden}
 .aide-saisie textarea{flex:1;min-width:0;min-height:52px;max-height:120px;padding:13px 16px;border:1px solid #7b8894;border-radius:16px;background:var(--fond);font-size:16px;line-height:1.5;resize:none}
 .aide-panneau .aide-envoyer{width:52px;height:52px;flex:none;display:grid;place-items:center;border:0;border-radius:16px;background:var(--cta);color:#fff}
 .aide-envoyer:disabled{opacity:.55;cursor:wait}
+/* Libellé au-dessus du numéro : les quatre numéros restent entiers de 320 à 1 920 px. */
 .aide-urgences{display:flex;justify-content:space-between;gap:4px 12px;font-size:.875rem;color:var(--gris)}
-.aide-urgences span{white-space:nowrap}
-.aide-urgences a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;font-weight:800;color:var(--bleu2)}
+.aide-urgences span{display:flex;flex-direction:column;align-items:center;line-height:1;white-space:nowrap;padding-top:8px}
+.aide-urgences a{margin-top:-6px;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;font-weight:800;color:var(--bleu2)}
 .aide-attente::after{content:"";display:inline-block;width:1.4em;height:.5em;margin-left:.4em;background:radial-gradient(circle,currentColor 35%,transparent 40%) 0 50%/.47em .47em repeat-x;animation:aide-points 1.2s steps(4,end) infinite}
 @keyframes aide-points{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0 0 0 0)}}
-@media(max-width:389px){
-/* Les trois numéros d'urgence restent entiers à l'écran jusqu'à 320 px : libellé au-dessus du numéro. */
-.aide-urgences span{display:flex;flex-direction:column;align-items:center;line-height:1}
-.aide-urgences span{padding-top:8px}
-.aide-urgences a{margin-top:-6px}
-}
 @media(min-width:768px){
 html.aide-ouverte{overflow:auto}
 .aide-panneau{inset:auto 24px 24px auto;width:420px;height:min(680px,calc(100vh - 48px));border-radius:22px;border:1px solid var(--bord);box-shadow:0 24px 60px -20px rgba(16,33,50,.55);overflow:hidden}
