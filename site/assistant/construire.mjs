@@ -102,6 +102,13 @@ const donnees = {
   },
 };
 
+// Les mentions légales disent exactement ce qui est ouvert : elles ont parlé d'envoi à l'IA dans la version sans IA.
+{
+  const mentions = fs.readFileSync(path.join(DIST, "mentions-legales", "index.html"), "utf8").replace(/&nbsp;|\s+/g, " ");
+  const parleDEnvoi = /Anthropic|envoyer à l['’]IA/.test(mentions);
+  if (parleDEnvoi !== IA) erreurs.push(IA ? "mentions légales : l'envoi des questions à Anthropic n'y figure pas" : "mentions légales : elles parlent d'envoi à l'IA alors que la question libre est fermée");
+}
+
 for (const a of r.avertissements) console.log("assistant, attention : " + a);
 if (erreurs.length) { for (const e of erreurs) console.error("assistant, ERREUR : " + e); console.error(`assistant : ${erreurs.length} erreur(s), rien n'est écrit.`); process.exit(1); }
 if (process.argv.includes("--fiche")) { console.log(r.index.consignes + "\n\n" + r.index.connaissances); process.exit(0); }
