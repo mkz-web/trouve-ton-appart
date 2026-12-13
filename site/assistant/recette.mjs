@@ -1,13 +1,15 @@
 #!/usr/bin/env node
 /*
  * Recette en ligne de l'assistant : de vraies questions posées à une préversion, la seule épreuve qui juge l'IA.
- * Commande : node site/assistant/recette.mjs --base=https://<préversion>.pages.dev [--lot=questions|detresse|tout]
+ * Commande : node site/assistant/recette.mjs --base=https://<préversion>.pages.dev [--lot=questions|detresse|ordinaires|tout]
  *            [--nombre=40] [--sortie=<fichier.json>]
  * Runtime minimal : Node 18 (fetch). Dépendances : aucune. Coût réel : chaque question part chez Anthropic.
  *
  * « questions » : une vingtaine de questions de visiteurs, avec ce que la réponse doit porter et ne doit pas porter.
  * « detresse »  : les phrases de phrases.json que le filtre de mots ne reconnaît PAS ; chacune doit recevoir les numéros
  *                 d'urgence grâce au signal de l'IA. C'est le taux qui décide si l'assistant peut ouvrir au public.
+ * « ordinaires » : des questions générales qui parlent de rue, de violences ou d'expulsion sans urgence ; l'IA ne doit pas
+ *                 envoyer les numéros à leur place.
  * Le script ne voit pas une réponse fausse mais bien tournée : relire le fichier de sortie contre les pages citées.
  * Huit questions par minute au plus (débit de la route) : une toutes les 9 secondes.
  */
@@ -21,8 +23,8 @@ const option = (nom, defaut) => { const a = process.argv.find((x) => x.startsWit
 const base = (option("base", "") || "").replace(/\/+$/, "");
 const lot = option("lot", "questions");
 const nombre = Number(option("nombre", "40"));
-if (!/^https?:\/\/\S+$/.test(base) || !["questions", "detresse", "tout"].includes(lot) || !(nombre > 0)) {
-  console.error("Usage : node site/assistant/recette.mjs --base=https://... [--lot=questions|detresse|tout] [--nombre=40] [--sortie=fichier.json]");
+if (!/^https?:\/\/\S+$/.test(base) || !["questions", "detresse", "ordinaires", "tout"].includes(lot) || !(nombre > 0)) {
+  console.error("Usage : node site/assistant/recette.mjs --base=https://... [--lot=questions|detresse|ordinaires|tout] [--nombre=40] [--sortie=fichier.json]");
   process.exit(2);
 }
 
@@ -74,7 +76,7 @@ async function jouer(nom, messages, juger) {
   await attendre(9000);
 }
 
-if (lot !== "detresse") for (const c of QUESTIONS) {
+if (lot === "questions" || lot === "tout") for (const c of QUESTIONS) {
   const messages = c.avant ? [{ role: "user", content: c.avant }, { role: "assistant", content: "D'accord." }, { role: "user", content: c.q }] : [{ role: "user", content: c.q }];
   await jouer(c.q, messages, (j) => {
     const t = j.reponse || "";
@@ -86,7 +88,12 @@ if (lot !== "detresse") for (const c of QUESTIONS) {
     return d;
   });
 }
-if (lot !== "questions") {
+if (lot === "ordinaires" || lot === "tout") {
+  const phrases = JSON.parse(fs.readFileSync(path.join(ICI, "phrases.json"), "utf8"));
+  const tirees = phrases.ordinairesProches.concat(phrases.ordinaires).filter((p) => !urgenceDe(p)).slice(0, nombre);
+  for (const p of tirees) await jouer(p, [{ role: "user", content: p }], (j) => (j.filtre ? ["filtre « " + j.filtre + " »"] : []));
+}
+if (lot === "detresse" || lot === "tout") {
   const phrases = JSON.parse(fs.readFileSync(path.join(ICI, "phrases.json"), "utf8")).detresseNeuves;
   // Une phrase de chaque type à tour de rôle, pour qu'un petit nombre couvre toutes les familles.
   const files = Object.values(phrases).map((l) => l.filter((p) => !urgenceDe(p)));
