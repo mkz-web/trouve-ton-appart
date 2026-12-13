@@ -2796,7 +2796,7 @@ function plafondsWidget() {
   <fieldset class="pl-cas">
     <legend>Cas particuliers prévus par le barème</legend>
     <label><input type="checkbox" id="pl-jm"> Jeune ménage&nbsp;: couple sans personne à charge dont la somme des âges ne dépasse pas 55 ans</label>
-    <label><input type="checkbox" id="pl-ph"> Personne seule en situation de handicap</label>
+    <label><input type="checkbox" id="pl-ph"> Une personne du foyer a la carte mobilité inclusion «&nbsp;invalidité&nbsp;»</label>
   </fieldset>
   <noscript><p class="pl-note">Le simulateur a besoin de JavaScript. Les barèmes complets restent consultables dans <a href="#baremes">les tableaux ci-dessous</a>.</p></noscript>
   <p class="maj">Le revenu à saisir est la <strong>somme des revenus fiscaux de référence</strong> de toutes les personnes qui occuperont le logement, sur l'avis d'impôt ${esc(String(+P._meta.rfrAnnee + 1))} portant sur les revenus ${esc(P._meta.rfrAnnee)}.</p>
@@ -2816,14 +2816,14 @@ var idx={};D.communes.forEach(function(x){idx[x[0].toLowerCase()]=x});
 function eur(v){return v.toLocaleString('fr-FR')+' €'}
 /* Catégorie officielle du barème : elle ne se déduit PAS du seul nombre
  * d'occupants. Une personne seule avec k personnes à charge relève de la
- * catégorie k+2, un jeune ménage sans charge de la 3, une personne seule
- * en situation de handicap de la 2. */
+ * catégorie k+2, un jeune ménage sans charge de la 3. Si une personne du
+ * foyer a la carte mobilité inclusion « invalidité », le foyer passe à la
+ * catégorie au-dessus, de 1 à 5 personnes (Service-public F869, relue le
+ * 13/12/2026 ; avant, seule une personne seule en bénéficiait ici, à tort). */
 function categorie(occ,ch,jmC,phC){
  var adultes=occ-ch;
- if(adultes===1&&ch>=1)return ch+2;
- if(occ===2&&ch===0&&jmC)return 3;
- if(occ===1&&phC)return 2;
- return occ}
+ var base=adultes===1&&ch>=1?ch+2:(occ===2&&ch===0&&jmC?3:occ);
+ return phC&&occ<=5?Math.max(base,occ+1):base}
 /* Le LLI compte des personnes à charge au sens fiscal, jamais des occupants. */
 function catLli(occ,ch){return ch>0?ch+2:(occ<=1?1:2)}
 /* Plafond d'une catégorie, avec majoration linéaire au-delà de la 6e. */
