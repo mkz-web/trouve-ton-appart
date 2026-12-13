@@ -24,10 +24,10 @@
     "categories": [
       { "id": "1", "label": "Une personne seule" },
       { "id": "2", "label": "Deux personnes sans personne à charge (hors jeune ménage), ou une personne seule en situation de handicap" },
-      { "id": "3", "label": "Trois personnes, ou une personne seule avec une personne à charge, ou un jeune ménage sans personne à charge" },
-      { "id": "4", "label": "Quatre personnes, ou une personne seule avec deux personnes à charge" },
-      { "id": "5", "label": "Cinq personnes, ou une personne seule avec trois personnes à charge" },
-      { "id": "6", "label": "Six personnes, ou une personne seule avec quatre personnes à charge" }
+      { "id": "3", "label": "Trois personnes, ou une personne seule avec une personne à charge, ou un jeune ménage sans personne à charge, ou deux dont au moins une en situation de handicap" },
+      { "id": "4", "label": "Quatre personnes, ou une personne seule avec deux personnes à charge, ou trois dont au moins une en situation de handicap" },
+      { "id": "5", "label": "Cinq personnes, ou une personne seule avec trois personnes à charge, ou quatre dont au moins une en situation de handicap" },
+      { "id": "6", "label": "Six personnes, ou une personne seule avec quatre personnes à charge, ou cinq dont au moins une en situation de handicap" }
     ],
     "types": [
       { "id": "PLAI", "label": "PLAI", "nom": "Prêt locatif aidé d'intégration", "desc": "Les logements très sociaux, réservés aux ménages les plus modestes. Loyers les plus bas du parc." },
