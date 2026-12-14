@@ -298,7 +298,11 @@ const premierePhrase = (s) => { const p = String(s).split('. ')[0].replace(/[.\s
  *
  * La mention « lien rémunéré » et rel=sponsored ne s'affichent que pour un
  * partenaire dont remunere vaut true : écrire « rémunéré » avant que le
- * programme soit validé serait faux. */
+ * programme soit validé serait faux.
+ *
+ * Seul un partenaire SIGNÉ est déclaré, donc nommé (décision de Mickaël du
+ * 14/12/2026) : signeLe est obligatoire, et la garde de sortie refuse tout
+ * fichier servi qui nomme un service encore pressenti. */
 const PARTENAIRES_PAR_ID = new Map();
 for (const p of PARTENAIRES.partenaires) {
   if (!/^[a-z0-9-]+$/.test(p.id)) throw new Error(`partenaires.json : identifiant invalide « ${p.id} »`);
@@ -307,6 +311,7 @@ for (const p of PARTENAIRES.partenaires) {
   for (const champ of ['site', 'destination']) {
     if (!/^https:\/\/[^\s"<>]+$/.test(p[champ] || '')) throw new Error(`partenaires.json : ${champ} doit être une adresse https pour « ${p.id} »`);
   }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(p.signeLe || '')) throw new Error(`partenaires.json : signeLe (AAAA-MM-JJ) manquant pour « ${p.id} », un service non signé ne se déclare pas`);
   if (typeof p.remunere !== 'boolean') throw new Error(`partenaires.json : remunere doit valoir true ou false pour « ${p.id} »`);
   if (p.remunere && !/^\d{4}-\d{2}-\d{2}$/.test(p.remunereDepuis || '')) throw new Error(`partenaires.json : un partenaire rémunéré exige remunereDepuis (AAAA-MM-JJ) pour « ${p.id} »`);
   if (!p.remunere && p.remunereDepuis) throw new Error(`partenaires.json : remunereDepuis sans remunere pour « ${p.id} »`);
@@ -3499,6 +3504,12 @@ ${ASSISTANT_ACTIF && !ASSISTANT_IA ? `<h2 id="assistant">Fenêtre d'aide</h2>
   const etat = remuneres.length
     ? `À ce jour, ${remuneres.length === 1 ? 'un service nous rémunère' : `${remuneres.length} services nous rémunèrent`} : ${remuneres.map(x => esc(x.p.nom)).join(', ')}.`
     : "À ce jour, aucun de ces liens n'est rémunéré : nous ne percevons aucune commission.";
+  // Sans accord signé, la page décrit la règle sans promettre ni nommer personne.
+  const servicesPrives = lignes.length
+    ? `<p>Quand une démarche publique ne suffit pas, nos guides citent parfois des services privés, par exemple les garants payants pour un locataire qui n'a pas droit à Visale. Ces liens passent par une adresse de notre site qui compte les clics, sans cookie et sans savoir qui clique. Une fois chez le service, ce sont ses propres conditions qui s'appliquent.</p>
+<p>Certains services rémunèrent les sites qui leur envoient des clients&nbsp;: une commission, versée par le service quand un lecteur souscrit par notre lien. Quand c'est le cas, le lien porte la mention «&nbsp;lien rémunéré&nbsp;» et la page l'annonce en tête. ${etat}</p>`
+    : `<p><strong>À ce jour, aucun lien du site n'est rémunéré et nous ne percevons aucune commission.</strong> Nos guides expliquent aussi les solutions privées, par exemple les garants payants pour un locataire qui n'a pas droit à Visale, et notre <a href="/annuaire/">annuaire</a> présente des plateformes de location&nbsp;: aucune ne nous paie pour y figurer.</p>
+<p>Certains services rémunèrent les sites qui leur envoient des clients&nbsp;: une commission, versée par le service quand un lecteur souscrit. Si nous signons un jour un tel accord, le lien portera la mention «&nbsp;lien rémunéré&nbsp;», la page l'annoncera en tête et le service figurera ici, avec la date de début.</p>`;
   const tableau = lignes.length ? `<div class="table-wrap"><table class="data nosort">
   <caption class="visually-hidden">Services privés cités par nos guides et statut de rémunération</caption>
   <thead><tr><th scope="col">Service</th><th scope="col">Cité dans</th><th scope="col">Lien rémunéré</th></tr></thead>
@@ -3514,15 +3525,14 @@ ${ASSISTANT_ACTIF && !ASSISTANT_IA ? `<h2 id="assistant">Fenêtre d'aide</h2>
 </section>
 <section>
 <h2>Les liens vers des services privés</h2>
-<p>Quand une démarche publique ne suffit pas, nos guides citent parfois des services privés, par exemple les garants payants pour un locataire qui n'a pas droit à Visale. Ces liens passent par une adresse de notre site qui compte les clics, sans cookie et sans savoir qui clique. Une fois chez le service, ce sont ses propres conditions qui s'appliquent.</p>
-<p>Certains services rémunèrent les sites qui leur envoient des clients&nbsp;: une commission, versée par le service quand un lecteur souscrit par notre lien. Quand c'est le cas, le lien porte la mention «&nbsp;lien rémunéré&nbsp;» et la page l'annonce en tête. ${etat}</p>
+${servicesPrives}${lignes.length ? `
 ${tableau}
-<p class="maj">Liste à jour au ${dateFrOf(verifie)}.</p>
+<p class="maj">Liste à jour au ${dateFrOf(verifie)}.</p>` : ''}
 </section>
 <section>
 <h2>Ce qui ne s'achète pas</h2>
 <ul>
-<li><strong>L'ordre des solutions.</strong> Les dispositifs publics et gratuits passent toujours en premier. Quand nous citons plusieurs services privés, c'est par ordre alphabétique&nbsp;: une commission ne fait jamais monter un service dans une liste.</li>
+<li><strong>L'ordre des solutions.</strong> Les dispositifs publics et gratuits passent toujours en premier. Quand un guide cite plusieurs services privés, c'est par ordre alphabétique&nbsp;: une commission ne fait jamais monter un service dans une liste.</li>
 <li><strong>Le contenu.</strong> Aucun service ne rédige, ne relit ni ne paie nos guides. Nous ne publions ni article sponsorisé ni avis payé.</li>
 <li><strong>Les pages d'urgence et de recours.</strong> Aucun lien vers un service privé sur nos guides d'urgence et de recours&nbsp;: <a href="/guides/siao-115-hebergement-urgence/">115 et SIAO</a>, <a href="/guides/recours-dalo/">recours DALO</a>, <a href="/guides/fonds-solidarite-logement/">fonds de solidarité pour le logement</a>, <a href="/guides/demande-logement-social/">demande de logement social</a>.</li>
 <li><strong>Le classement des offres payantes.</strong> Nous expliquons comment fonctionne un garant payant&nbsp;; nous ne classons pas les offres et ne comparons pas leurs prix.</li>
@@ -4842,7 +4852,7 @@ Canonical: ${SITE.baseUrl}/.well-known/security.txt
  * Pages consomme _redirects et ne le sert pas. 302 et non 301 : la destination
  * change le jour où un programme d'affiliation est validé, et un navigateur
  * garde une 301 en cache. Les deux formes, avec et sans barre finale. */
-fs.writeFileSync(path.join(DIST, '_redirects'), PARTENAIRES.partenaires
+if (PARTENAIRES.partenaires.length) fs.writeFileSync(path.join(DIST, '_redirects'), PARTENAIRES.partenaires
   .map(p => `/go/${p.id}/ ${p.destination} 302\n/go/${p.id} ${p.destination} 302`).join('\n') + '\n');
 
 /* Assistant : index, données et fenêtre, construits depuis le dist qui vient
@@ -4853,17 +4863,34 @@ if (ASSISTANT_ACTIF) {
 }
 
 /* Garde de sortie : la syntaxe source partenaire:id ne doit survivre dans
- * aucun fichier servi (page, llms-full.txt, index de recherche…). */
+ * aucun fichier servi (page, llms-full.txt, index de recherche…).
+ *
+ * Même parcours : aucun service pressenti et non signé n'est nommé. Leur liste
+ * vit hors du dépôt, qui est public (_monetisation/pressentis.json : nom et
+ * motifs) ; elle est donc lue là où le site se prépare, veille du lundi
+ * comprise, et absente du build Cloudflare, qui ne fait que rejouer un contenu
+ * déjà contrôlé. */
 (function gardePartenairesSortie() {
   const fautifs = [];
+  const liste = path.join(ROOT, '..', '_monetisation', 'pressentis.json');
+  const pressentis = fs.existsSync(liste) ? JSON.parse(fs.readFileSync(liste, 'utf8')).pressentis : [];
+  for (const p of pressentis) if (!p.id || !Array.isArray(p.motifs) || !p.motifs.length) throw new Error('pressentis.json : id et motifs obligatoires pour chaque service');
+  const interdits = pressentis.filter(p => !PARTENAIRES_PAR_ID.has(p.id)).flatMap(p => p.motifs.map(m => m.toLowerCase()));
+  const nommes = [];
   (function walk(d) {
     for (const e of fs.readdirSync(d, { withFileTypes: true })) {
       const p = path.join(d, e.name);
       if (e.isDirectory() || (e.isSymbolicLink() && fs.lstatSync(p).isDirectory())) walk(p);
-      else if (/\.(html|txt|json|xml)$/.test(e.name) && fs.readFileSync(p, 'utf8').includes('](partenaire:')) fautifs.push(path.relative(DIST, p));
+      else if (/\.(html|txt|json|xml|js|svg)$/.test(e.name) || e.name.startsWith('_')) {
+        const texte = fs.readFileSync(p, 'utf8');
+        if (texte.includes('](partenaire:')) fautifs.push(path.relative(DIST, p));
+        const bas = texte.toLowerCase();
+        for (const m of interdits) if (bas.includes(m)) nommes.push(`${path.relative(DIST, p)} (${m})`);
+      }
     }
   })(DIST);
   if (fautifs.length) throw new Error(`syntaxe partenaire non transformée dans : ${fautifs.join(', ')}`);
+  if (nommes.length) throw new Error(`service pressenti mais non signé, nommé dans : ${nommes.join(', ')}. Retirer le nom, ou déclarer l'accord dans data/partenaires.json`);
 })();
 
 console.log(`OK : ${pages.length} pages générées dans dist/ (+ sitemap.xml, robots.txt, llms.txt)`);
