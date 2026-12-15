@@ -71,8 +71,8 @@
       },
       {
         "titre": "2. Réglez la question du garant, surtout sans historique français",
-        "texte": "Visale couvre le bail mobilité sans condition d'âge. Profils non éligibles (indépendants, certains expatriés) : les garants payants débloquent le dossier moyennant 3 à 5 % du loyer annuel.",
-        "guides": ["visale", "garant-location"]
+        "texte": "Visale couvre le bail mobilité sans condition d'âge. Profils non éligibles (indépendants, certains expatriés) : un garant payant peut débloquer le dossier contre 3 à 5 % du loyer annuel, à condition que le propriétaire ait le droit d'en demander un et l'accepte.",
+        "guides": ["visale", "garant-location", "garant-payant"]
       },
       {
         "titre": "3. Cherchez sur les sources fiables, jamais en versant d'argent avant le bail",

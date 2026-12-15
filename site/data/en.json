@@ -24,7 +24,7 @@
       "tldr": [
         "The Visale guarantee from Action Logement acts as a free rent guarantor for tenants aged 18 to 30, mobility lease signers and eligible private-sector employees over 30.",
         "Visale covers unpaid rent and charges up to 36 months of unpaid rent during the first 3 years of the lease in the private market, with a rent cap of €1,940 in Île-de-France (€1,575 or €1,365 elsewhere).",
-        "Apply on visale.fr before viewing apartments: the answer usually arrives within 2 working days and the Visale visa is then valid for 6 months."
+        "Apply on visale.fr before viewing apartments: the answer usually arrives within 2 working days and the Visale visa is then valid for 3 months, or 6 months for students and work-study trainees."
       ],
       "frSlug": "visale",
       "suite": ["guarantor-in-france", "dossierfacile", "mobility-lease"],
@@ -57,7 +57,7 @@
           "h2": "How to get your Visale visa: the 3 steps",
           "bullets": [
             "1. Create your account on [visale.fr](https://www.visale.fr) and submit your application (ID, proof of your situation). The answer usually arrives within 2 working days.",
-            "2. You receive your certified \"visa\", valid for 6 months, to include in your rental applications: it reassures the landlord immediately.",
+            "2. You receive your certified \"visa\", valid for up to 3 months (6 months for students, work-study trainees and civic service volunteers), to include in your rental applications: it reassures the landlord immediately.",
             "3. Once the lease is signed, the landlord activates the guarantee on their own visale.fr account using your visa number."
           ],
           "paragraphs": [
@@ -67,7 +67,7 @@
         {
           "h2": "Not eligible for Visale: what is left",
           "paragraphs": [
-            "After 30, and without a mobility lease, three profiles usually fall outside the scheme: public-sector employees, self-employed workers, and private-sector employees who have been in their job for more than 6 months and earn more than €1,710 net per month. At any age, a rent above the cap for the commune also rules Visale out.",
+            "After 30, and without a mobility lease, three profiles usually fall outside the scheme: public-sector employees, self-employed workers, and private-sector employees who have been in their job for more than 6 months, with no recent transfer, and earn more than €1,710 net per month. At any age, a rent above the cap for the commune also rules Visale out.",
             "You are then left with a friend or relative acting as guarantor, a paid guarantor or a bank guarantee: our [guide to guarantors in France](/en/guides/guarantor-in-france/) explains what each option costs and requires."
           ],
           "encadre": {
@@ -104,7 +104,7 @@
         },
         {
           "q": "How long does it take to get a Visale visa?",
-          "a": "You apply online on visale.fr and the answer usually arrives within 2 working days. The visa is then valid for 6 months."
+          "a": "You apply online on visale.fr and the answer usually arrives within 2 working days. The visa is then valid for up to 3 months, or 6 months for students, work-study trainees and civic service volunteers."
         },
         {
           "q": "Does Visale work with a mobility lease?",
@@ -121,7 +121,7 @@
       "tldr": [
         "For tenants without a guarantor in France, several options can replace a family guarantor: the free Visale guarantee, paid guarantor services or a bank guarantee.",
         "Paid guarantor services charge 3 to 5% of the annual rent, while landlords expect a personal guarantor to earn 3 to 4 times the rent including charges.",
-        "Start with Visale if you qualify, then request your visa or guarantor certificate before the viewings, and never send money before the lease is signed."
+        "Start with Visale if you qualify, then request your visa or guarantor certificate before the viewings, and never send money to the landlord or agency before the lease is signed."
       ],
       "frSlug": "garant-location",
       "suite": ["visale-guarantee", "dossierfacile", "mobility-lease"],
@@ -146,8 +146,8 @@
         {
           "h2": "Option 3: paid guarantor services",
           "paragraphs": [
-            "Private companies act as your guarantor for a fee, typically 3 to 5% of the annual rent, renewed every year. This is the usual solution for profiles not eligible for Visale and without a guarantor in France: self-employed workers, internationals outside the supported mobility schemes, atypical income. Their certificates are widely accepted by Paris agencies.",
-            "Terms and prices vary from one company to another: read the contract before you pay.",
+            "Private companies act as your guarantor for a fee, typically 3 to 5% of the annual rent, paid every year. This is the usual solution for profiles not eligible for Visale and without a guarantor in France: self-employed workers, internationals outside the supported mobility schemes, atypical income. Nothing obliges the landlord to accept them, so ask before you pay. If the landlord is a company (other than a société civile made up only of close relatives), it can only ask for a guarantor from an official list that excludes paid services, unless you are a student without a state grant.",
+            "Terms and prices vary from one company to another, and some contracts commit you for several years: read the cancellation clause before you pay.",
             "Compare carefully: the cost over several years becomes significant, and some landlords still prefer a personal guarantor."
           ],
           "encadre": {
@@ -173,7 +173,7 @@
           "bullets": [
             "Build a complete file with [DossierFacile](/en/guides/dossierfacile/), the free public service: certified documents, tamper-proof watermark, one shareable link. Agencies love it.",
             "Request your Visale visa or your guarantor certificate BEFORE the viewings: a pre-validated application goes to the front of the queue.",
-            "Never pay to visit a property, and never send money before the lease is signed: that is the most common rental scam in the Paris region."
+            "Never pay to visit a property, and never send money to the landlord or agency before the lease is signed: that is the most common rental scam in the Paris region."
           ]
         }
       ],
@@ -192,7 +192,7 @@
         },
         {
           "q": "Is a guarantor living abroad accepted?",
-          "a": "Legally possible, but many landlords refuse it in practice, because recovery would be difficult. Visale or a paid guarantor service are then your best alternatives."
+          "a": "Yes. The landlord cannot refuse your guarantor on the grounds that they are not French or do not live in mainland France (article 22-1 of the law of 6 July 1989). They can still find the income insufficient, and many hesitate in practice because recovering money abroad is difficult. Visale, if you qualify, avoids the discussion."
         }
       ],
       "sourcesOfficielles": [

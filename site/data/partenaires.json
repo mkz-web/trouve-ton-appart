@@ -13,6 +13,10 @@
           "destination": "https://www.cautioneo.com/r/?referral_id=2c64d57e-ee60-4f15-9311-db0bff43bb0e&kind=renter"
         },
         {
+          "id": "cautioneo-garant-payant",
+          "destination": "https://www.cautioneo.com/r/?referral_id=2c64d57e-ee60-4f15-9311-db0bff43bb0e&kind=renter"
+        },
+        {
           "id": "cautioneo-visale",
           "destination": "https://www.cautioneo.com/r/?referral_id=2c64d57e-ee60-4f15-9311-db0bff43bb0e&kind=renter"
         },

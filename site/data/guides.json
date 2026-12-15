@@ -38,7 +38,7 @@
         "h2": "Comment obtenir son visa Visale : les 3 étapes",
         "bullets": [
           "1. Créez votre compte sur visale.fr et déposez votre demande (pièce d'identité, justificatifs de situation). La réponse arrive généralement sous 2 jours ouvrés.",
-          "2. Vous recevez votre « visa certifié », valable 6 mois, à présenter dans votre dossier de candidature : il rassure immédiatement le bailleur.",
+          "2. Vous recevez votre « visa certifié », valable 3 mois au maximum (6 mois pour les étudiants, les alternants et les volontaires en service civique), à présenter dans votre dossier de candidature : il rassure immédiatement le bailleur.",
           "3. Une fois le bail signé, le bailleur active la garantie sur son propre espace visale.fr avec votre numéro de visa."
         ],
         "paragraphs": [
@@ -48,8 +48,8 @@
       {
         "h2": "Vous n'avez pas droit à Visale : les solutions qui restent",
         "paragraphs": [
-          "Après 30 ans et hors bail mobilité, trois profils restent le plus souvent en dehors du dispositif : les agents publics, les indépendants, et les salariés du privé en poste depuis plus de 6 mois dont le salaire net dépasse 1 710 € par mois. À tout âge, un loyer supérieur au plafond de la commune ferme aussi l'accès à Visale.",
-          "Il reste alors un proche qui se porte caution, un garant payant ou une caution bancaire : notre [guide des garants](/guides/garant-location/) explique ce que chaque solution coûte et demande. Si vous êtes agent public, voyez aussi [quel garant présenter après 30 ans](/guides/logement-fonctionnaire/)."
+          "Après 30 ans et hors bail mobilité, trois profils restent le plus souvent en dehors du dispositif : les agents publics, les indépendants, et les salariés du privé en poste depuis plus de 6 mois, sans mutation récente, dont le salaire net dépasse 1 710 € par mois. À tout âge, un loyer supérieur au plafond de la commune ferme aussi l'accès à Visale.",
+          "Il reste alors un proche qui se porte caution, un garant payant ou une caution bancaire : notre [guide des garants](/guides/garant-location/) explique ce que chaque solution coûte et demande, et celui du [garant payant](/guides/garant-payant/) dit quand il ne sert à rien. Si vous êtes agent public, voyez aussi [quel garant présenter après 30 ans](/guides/logement-fonctionnaire/)."
         ],
         "encadre": {
           "adresse": "cautioneo-visale",
@@ -81,7 +81,7 @@
       },
       {
         "q": "Combien de temps faut-il pour obtenir son visa Visale ?",
-        "a": "La demande se fait en ligne sur visale.fr et la réponse arrive en général sous 48 heures ouvrées. Le visa est ensuite valable 6 mois."
+        "a": "La demande se fait en ligne sur visale.fr et la réponse arrive en général sous 48 heures ouvrées. Le visa est ensuite valable 3 mois au maximum, 6 mois pour les étudiants, les alternants et les volontaires en service civique."
       },
       {
         "q": "Visale fonctionne-t-elle avec un bail mobilité ?",
@@ -96,12 +96,16 @@
       {
         "label": "La garantie Visale sur Service-public.fr",
         "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33453"
+      },
+      {
+        "label": "Durée de validité du visa : questions fréquentes de visale.fr",
+        "url": "https://www.visale.fr/vos-questions/faq-locataires/ma-demande-de-visa/"
       }
     ],
     "tldr": [
       "La garantie Visale d'Action Logement se porte caution gratuitement pour les locataires sans garant, notamment tous les jeunes de 18 à 30 ans quel que soit leur statut.",
       "Visale couvre un loyer charges comprises jusqu'à 1 940 € en Île-de-France (1 575 € ou 1 365 € ailleurs), dans la limite de 36 mois d'impayés durant les 3 premières années du bail dans le parc privé.",
-      "La demande de visa Visale se fait en ligne sur visale.fr : la réponse arrive généralement sous 2 jours ouvrés et le visa certifié reste ensuite valable 6 mois."
+      "La demande de visa Visale se fait en ligne sur visale.fr : la réponse arrive généralement sous 2 jours ouvrés et le visa est valable 3 mois, ou 6 mois pour un étudiant ou un alternant."
     ]
   },
   {
@@ -313,7 +317,8 @@
     "suite": [
       "visale",
       "dossierfacile",
-      "avance-loca-pass"
+      "avance-loca-pass",
+      "garant-payant"
     ],
     "title": "Garant de location : solutions et alternatives (2026)",
     "metaDescription": "Pas de garant pour louer ? Visale gratuite, garants payants, caution bancaire : les solutions comparées pour faire accepter votre dossier.",
@@ -335,8 +340,8 @@
       {
         "h2": "Option 3 : les garants payants",
         "paragraphs": [
-          "Des sociétés privées se portent garantes contre rémunération, typiquement 3 à 5 % du loyer annuel, renouvelable chaque année. C'est la solution des profils non éligibles à Visale et sans garant familial : indépendants, étrangers hors mobilité encadrée, revenus atypiques. Les certificats sont largement acceptés par les agences parisiennes.",
-          "Les conditions et les tarifs varient d'une société à l'autre : lisez le contrat avant de payer.",
+          "Des sociétés privées se portent garantes contre rémunération, typiquement 3 à 5 % du loyer annuel, à payer chaque année. C'est la solution des profils non éligibles à Visale et sans garant familial : indépendants, étrangers hors mobilité encadrée, revenus atypiques. Rien n'oblige le propriétaire à les accepter : posez la question avant de payer.",
+          "Les conditions et les tarifs varient d'une société à l'autre, et certains contrats engagent pour plusieurs années. Notre [guide du garant payant](/guides/garant-payant/) détaille le coût, les cas où il ne sert à rien et les clauses à lire avant de signer.",
           "Comparez bien : le coût sur plusieurs années devient significatif, et certains bailleurs préfèrent encore un garant physique."
         ],
         "encadre": {
@@ -362,7 +367,7 @@
         "bullets": [
           "Préparez un dossier complet au format DossierFacile.logement.gouv.fr (service public gratuit) : pièces certifiées, dossier infalsifiable, lien partageable. Les agences en raffolent.",
           "Demandez votre visa Visale ou votre certificat de garant AVANT les visites : un dossier pré-validé passe devant.",
-          "Ne payez jamais pour visiter, et ne versez jamais d'argent avant la signature du bail : c'est le schéma d'arnaque le plus courant en Île-de-France."
+          "Ne payez jamais pour visiter, et ne versez jamais d'argent au propriétaire ou à l'agence avant la signature du bail : c'est le schéma d'arnaque le plus courant en Île-de-France."
         ]
       }
     ],
@@ -381,7 +386,7 @@
       },
       {
         "q": "Un garant qui vit à l'étranger est-il accepté ?",
-        "a": "Légalement possible, mais beaucoup de bailleurs le refusent en pratique (recours difficile). Visale ou un garant payant sont alors les meilleures alternatives."
+        "a": "Oui. Le propriétaire ne peut pas le refuser au motif qu'il n'est pas français ou qu'il n'habite pas en France métropolitaine (article 22-1 de la loi du 6 juillet 1989). Il peut en revanche juger ses revenus insuffisants, et beaucoup hésitent en pratique parce qu'un recours à l'étranger est difficile. Visale, si vous y avez droit, évite la discussion."
       }
     ],
     "sourcesOfficielles": [
@@ -396,12 +401,205 @@
       {
         "label": "L'acte de cautionnement sur Service-public.fr",
         "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F31267"
+      },
+      {
+        "label": "Loi du 6 juillet 1989, article 22-1 : qui peut demander un garant (Légifrance)",
+        "url": "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000044073458"
       }
     ],
     "tldr": [
       "Pour louer sans garant familial, plusieurs solutions existent : la garantie Visale gratuite, le garant physique, les garants payants et la caution bancaire.",
       "Un garant physique doit justifier en pratique de revenus de 3 à 4 fois le loyer, quand un garant payant facture généralement 3 à 5 % du loyer annuel.",
       "Un dossier certifié sur DossierFacile.logement.gouv.fr (service public gratuit) et un visa Visale demandé avant les visites font passer la candidature devant les autres."
+    ]
+  },
+  {
+    "slug": "garant-payant",
+    "parcours": [
+      "mobilite"
+    ],
+    "suite": [
+      "visale",
+      "garant-location",
+      "dossierfacile"
+    ],
+    "title": "Garant payant : prix, utilité et contrat à vérifier",
+    "metaDescription": "Un garant payant coûte 3 à 5 % du loyer annuel. Quand il est utile, quand il ne sert à rien, et ce qu'il faut lire dans le contrat avant de signer.",
+    "h1": "Garant payant : comment ça marche, quand c'est utile, quand c'est inutile",
+    "intro": "Un garant payant est une société qui se porte caution pour vous auprès du propriétaire, contre une cotisation que vous payez chaque année. Il peut débloquer un dossier, mais dans plusieurs situations le propriétaire n'a pas le droit de vous en demander un. Voici comment savoir si vous en avez besoin, et ce qu'il faut lire avant de signer.",
+    "sections": [
+      {
+        "h2": "Un garant payant, comment ça marche ?",
+        "paragraphs": [
+          "La société étudie vos revenus et vous indique jusqu'à quel loyer elle accepte de se porter caution. Vous joignez son accord à votre dossier. Une fois votre candidature retenue, et avant la signature du bail, vous signez un contrat avec elle et vous payez la cotisation. Le propriétaire, lui, ne paie rien.",
+          "Si un loyer n'est pas payé, la société verse la somme au propriétaire, puis elle vous la réclame. Le code civil lui permet de vous demander le montant avancé, les intérêts et les frais ([article 2308](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044071299)). Un garant payant protège donc le propriétaire : il n'efface pas votre dette."
+        ]
+      },
+      {
+        "h2": "Quatre situations où payer un garant ne sert à rien",
+        "paragraphs": [
+          "Vérifiez ces quatre points avant toute démarche : souvent, l'un d'eux suffit à éviter la dépense. Ils valent pour une résidence principale, louée vide, meublée ou en bail mobilité."
+        ],
+        "bullets": [
+          "Vous avez droit à Visale. Cette caution est gratuite et couvre les 18 à 30 ans, les titulaires d'un bail mobilité sans condition d'âge, et une partie des salariés du privé après 30 ans. Le propriétaire doit l'accepter, et le loyer ne doit pas dépasser un plafond. Notre [guide Visale](/guides/visale/) donne toutes les conditions.",
+          "Le propriétaire est assuré contre les loyers impayés. [L'article 22-1 de la loi du 6 juillet 1989](https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000044073458) lui interdit alors de vous demander un garant, sauf si vous êtes étudiant ou apprenti.",
+          "Le propriétaire est une société. Elle ne peut vous demander qu'un garant pris dans une liste fixée par [décret](https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000028424526) : le fonds de solidarité pour le logement et les associations qu'il garantit, Action Logement, et les organismes qui se portent caution gratuitement. Un garant que vous payez n'y figure pas. Deux exceptions : la société civile formée uniquement entre parents et alliés proches (jusqu'au 4e degré), traitée comme un particulier, et le logement loué à un étudiant non boursier. C'est le propriétaire qui compte, pas l'agence : un particulier qui passe par une agence reste un particulier.",
+          "Un proche peut se porter caution. S'il vit à l'étranger, le propriétaire ne peut pas le refuser au motif qu'il n'est pas français ou qu'il n'habite pas en France métropolitaine (même article 22-1). Il peut en revanche juger ses revenus insuffisants."
+        ]
+      },
+      {
+        "h2": "Dans quels cas un garant payant est utile",
+        "paragraphs": [
+          "Le cas le plus courant : votre propriétaire est un particulier, il n'est pas assuré contre les loyers impayés, il demande un garant, et vous n'avez ni Visale ni proche à présenter. Si vous êtes étudiant ou apprenti, il peut vous en demander un même s'il est assuré. Cela concerne surtout :"
+        ],
+        "bullets": [
+          "les [agents publics](/guides/logement-fonctionnaire/) de plus de 30 ans, que Visale ne couvre plus hors bail mobilité ;",
+          "les indépendants, les retraités et les demandeurs d'emploi de plus de 30 ans, hors bail mobilité ;",
+          "les salariés du privé de plus de 30 ans, en poste depuis plus de 6 mois, sans mutation récente, et qui gagnent plus de 1 710 € net par mois ;",
+          "les locataires dont le loyer dépasse le plafond Visale de la commune ou la moitié de leurs ressources."
+        ],
+        "encadre": {
+          "adresse": "cautioneo-garant-payant",
+          "titre": "Avant de payer un garant, trois vérifications",
+          "verifications": [
+            "Le propriétaire : a-t-il le droit de vous demander un garant payant ? Non s'il est une société ou s'il est assuré contre les loyers impayés, sauf les exceptions ci-dessus.",
+            "Son accord : demandez-lui, ou à l'agence, s'il accepte un garant payant. Rien ne l'y oblige.",
+            "La sortie : lisez la durée d'engagement et les frais de résiliation avant de signer."
+          ],
+          "texte": "Cautioneo est l'une des sociétés qui proposent ce service. La simulation en ligne et l'accord de garantie sont gratuits, et l'accord est valable 2 mois (Cautioneo, décembre 2026) : vous pouvez l'obtenir avant les visites.",
+          "bouton": "Faire la simulation gratuite"
+        }
+      },
+      {
+        "h2": "Combien coûte un garant payant ?",
+        "paragraphs": [
+          "Comptez en général 3 à 5 % du loyer annuel, charges comprises. Action Logement retient 3 à 4 %, mais les tarifs affichés en ligne en décembre 2026 sont plutôt proches de 4 ou 5 %, parfois avec des frais en plus ou une cotisation minimale. La cotisation se paie chaque année tant que le contrat court : regardez le total sur plusieurs années. Pour un loyer de 900 €, neuf ans de garantie coûtent 2 916 à 4 860 €."
+        ],
+        "table": {
+          "caption": "Coût d'un garant payant à 3 et 5 % du loyer annuel, sur un an et sur trois ans, hors frais",
+          "headers": [
+            "Loyer mensuel, charges comprises",
+            "Par an",
+            "Sur trois ans"
+          ],
+          "rows": [
+            [
+              "700 €",
+              "252 à 420 €",
+              "756 à 1 260 €"
+            ],
+            [
+              "900 €",
+              "324 à 540 €",
+              "972 à 1 620 €"
+            ],
+            [
+              "1 200 €",
+              "432 à 720 €",
+              "1 296 à 2 160 €"
+            ],
+            [
+              "1 500 €",
+              "540 à 900 €",
+              "1 620 à 2 700 €"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "Ce qu'il faut lire dans le contrat avant de signer",
+        "paragraphs": [
+          "Commencez par la sortie : payer chaque année ne veut pas dire pouvoir arrêter chaque année. Prenons les règles publiées par Cautioneo, lues en décembre 2026. Vous pouvez [résilier quand vous quittez le logement](https://locataire.aide.cautioneo.com/comment-r%C3%A9silier-ma-garantie-cautioneo-faq-cautioneo), avec l'état des lieux de sortie. Si vous restez, il faut l'accord du propriétaire, ou attendre 3 ans pour un bail meublé et 9 ans pour un bail vide. Des [frais de résiliation](https://locataire.aide.cautioneo.com/gestion-de-r%C3%A9siliation-les-frais-faq-cautioneo) s'appliquent : 69 € la première année, 39 € la deuxième, rien ensuite. La part de cotisation non utilisée est remboursée.",
+          "Avant de signer, cherchez aussi la réponse à ces questions :"
+        ],
+        "bullets": [
+          "Quel est le total de la première année, frais de dossier et de signature compris ? Y a-t-il une cotisation minimale ? Combien coûte la résiliation ?",
+          "Les dégradations sont-elles couvertes, ou seulement les loyers et les charges ? Dans les deux cas, les réparations restent à votre charge.",
+          "Un proche est-il demandé, et peut-il avoir à rembourser ? C'est parfois le cas pour les étudiants.",
+          "Que se passe-t-il si vous déménagez ? La garantie est attachée à un logement et ne suit pas automatiquement dans le suivant.",
+          "La société est-elle autorisée à exercer ? Si elle se présente comme courtier ou intermédiaire en assurance, elle doit figurer au registre de l'[Orias](https://www.orias.fr/), consultable gratuitement. Demandez aussi qui se porte caution dans l'acte : la société elle-même ou un assureur."
+        ]
+      },
+      {
+        "h2": "Dans quel ordre s'y prendre",
+        "bullets": [
+          "1. Testez votre droit à Visale : c'est gratuit.",
+          "2. Posez trois questions au propriétaire ou à l'agence : le logement appartient-il à un particulier ou à une société ? Est-il assuré contre les loyers impayés ? Un garant payant est-il accepté ? En cas de doute sur ce qu'il a le droit d'exiger, une [ADIL](https://www.anil.org/qui-sommes-nous/reseau-des-adil/) vous répond gratuitement : c'est l'agence départementale d'information sur le logement.",
+          "3. Si la réponse vous conduit à un garant payant, demandez un accord de principe avant les visites et joignez-le à votre dossier [DossierFacile](/guides/dossierfacile/).",
+          "4. Comparez le coût sur trois ans et la durée d'engagement, pas seulement le pourcentage affiché.",
+          "5. Ne payez la cotisation qu'une fois votre candidature retenue par écrit et le contrat relu, juste avant de signer le bail."
+        ],
+        "paragraphs": [
+          "Dans cet ordre, vous ne payez que si c'est nécessaire."
+        ]
+      },
+      {
+        "h2": "Si vous ne pouvez plus payer le loyer",
+        "paragraphs": [
+          "N'attendez pas que le garant paie à votre place : la dette reste la vôtre, avec des intérêts et des frais en plus. Prévenez le propriétaire dès la première difficulté et contactez l'ADIL de votre département. Le [fonds de solidarité pour le logement](/guides/fonds-solidarite-logement/) de votre département peut aider à régler une dette de loyer, sous conditions de ressources."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Quel est le prix d'un garant pour une location ?",
+        "a": "Un garant payant coûte en général 3 à 5 % du loyer annuel, charges comprises, soit 324 à 540 € par an pour un loyer de 900 €, hors frais. Un proche qui se porte caution et la garantie Visale ne coûtent rien."
+      },
+      {
+        "q": "Un propriétaire peut-il imposer un garant payant ?",
+        "a": "Un particulier peut demander un garant, sauf s'il est déjà assuré contre les loyers impayés et que vous n'êtes ni étudiant ni apprenti. Une société, hors société civile formée entre parents et alliés proches, ne peut vous demander qu'un organisme de la liste fixée par décret, où les garants payants ne figurent pas, sauf si vous êtes étudiant non boursier. Aucun texte n'oblige un locataire à prendre un garant payant."
+      },
+      {
+        "q": "Le garant payant peut-il se retourner contre le locataire ?",
+        "a": "Oui. Après avoir payé le propriétaire, il peut vous réclamer la somme avancée, les intérêts et les frais (article 2308 du code civil)."
+      },
+      {
+        "q": "Peut-on résilier un garant payant ?",
+        "a": "Cela dépend du contrat. En général, vous pouvez y mettre fin quand vous quittez le logement, à condition de le signaler et de fournir l'état des lieux de sortie. Si vous restez, certains contrats exigent l'accord du propriétaire ou un engagement de plusieurs années, et des frais peuvent s'ajouter : lisez la clause de résiliation avant de signer."
+      },
+      {
+        "q": "La CAF peut-elle se porter garante pour une location ?",
+        "a": "La CAF verse des aides au logement ; la caution gratuite s'appelle Visale et vient d'Action Logement. Dans certains départements, le fonds de solidarité pour le logement (FSL) peut aussi se porter garant, selon ses propres conditions. En Île-de-France, la demande se prépare avec un travailleur social."
+      }
+    ],
+    "sourcesOfficielles": [
+      {
+        "label": "Loi du 6 juillet 1989, article 22-1 : qui peut demander un garant (Légifrance)",
+        "url": "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000044073458"
+      },
+      {
+        "label": "Décret n° 2009-1659, article 1 : les garants qu'une société peut demander (Légifrance)",
+        "url": "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000028424526"
+      },
+      {
+        "label": "Code civil, article 2308 : ce que la caution peut réclamer (Légifrance)",
+        "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044071299"
+      },
+      {
+        "label": "Réponse ministérielle n° 49282 : le propriétaire société et la caution (Assemblée nationale)",
+        "url": "https://questions.assemblee-nationale.fr/q13/13-49282QE.htm"
+      },
+      {
+        "label": "La caution du locataire sur Service-public.fr",
+        "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F31267"
+      },
+      {
+        "label": "La garantie Visale sur Service-public.fr",
+        "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33453"
+      },
+      {
+        "label": "Pas de garant : comment louer ? (ANIL, mai 2026)",
+        "url": "https://www.anil.org/parole-expert-logement-location-pas-garant/"
+      },
+      {
+        "label": "Trouver un garant : quelles solutions ? (Action Logement)",
+        "url": "https://www.actionlogement.fr/guides/trouver-un-logement/trouver-un-garant-quelles-solutions"
+      }
+    ],
+    "tldr": [
+      "Un garant payant coûte en général 3 à 5 % du loyer annuel et se paie chaque année, en plus du loyer.",
+      "Un propriétaire assuré contre les loyers impayés, ou qui est une société, n'a en général pas le droit de vous en demander un ; et la garantie Visale, si vous y avez droit, est gratuite.",
+      "En cas d'impayé, il paie le propriétaire puis vous réclame la somme : avant de signer, lisez la durée d'engagement, qui peut atteindre plusieurs années."
     ]
   },
   {
@@ -2083,7 +2281,7 @@
         "bullets": [
           "Un proche peut se porter caution : les bailleurs attendent en pratique qu'il gagne 3 à 4 fois le loyer.",
           "Le propriétaire est assuré contre les loyers impayés : il ne peut pas vous demander un garant en plus, sauf si vous êtes étudiant ou apprenti. Votre dossier est alors jugé sur vos revenus.",
-          "Ni l'un ni l'autre : un garant payant se porte caution contre 3 à 5 % du loyer annuel en général, à payer chaque année. Notre [guide des garants](/guides/garant-location/) détaille ses limites."
+          "Ni l'un ni l'autre : un garant payant se porte caution contre 3 à 5 % du loyer annuel en général, à payer chaque année. Notre [guide du garant payant](/guides/garant-payant/) détaille ses limites et la durée d'engagement."
         ],
         "encadre": {
           "adresse": "cautioneo-fonctionnaire",
