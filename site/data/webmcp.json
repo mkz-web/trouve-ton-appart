@@ -1,4 +1,4 @@
 {
   "_lisez-moi": "Jetons d'essai WebMCP (origin trials) de Chrome et d'Edge, servis en balise meta par build.js. Poser par poser-jeton.mjs (skill mcp-webmcp-ard), jamais à la main. Liste vide : les outils ne marchent que dans les navigateurs où WebMCP est actif d'office.",
-  "jetons": []
+  "jetons": [{"navigateur":"Edge","jeton":"Ay9M82bzNig2XPxMhiWL7C2eSf0D0qA/hnYMQ/jxntaszw7/WXyyhRG0JlU/gviuztY4RdJk5a2MnWMI9SinEIQAAABUeyJvcmlnaW4iOiJodHRwczovL3Ryb3V2ZS10b24tYXBwYXJ0LmZyOjQ0MyIsImZlYXR1cmUiOiJXZWJNQ1AiLCJleHBpcnkiOjE4MDEyNDkwNTN9"}]
 }

@@ -2602,7 +2602,7 @@ ${ressourcesDep(d, 'logement-social/chiffres')}
     <label for="dl-q">Tapez le nom de votre commune</label>
     <input id="dl-q" type="text" inputmode="search" autocomplete="off" spellcheck="false" placeholder="Meaux, Créteil, Argenteuil…" aria-describedby="dl-aide">
     <p id="dl-aide" class="dl-aide">Délai médian et pression de la demande, d'après le socle DRIHL (millésime ${TENSION._meta.millesime}). Tout s'affiche ici&nbsp;: votre saisie n'est ni stockée ni envoyée.</p>
-    <div id="dl-sugg" class="pills" aria-label="Communes correspondantes"></div>
+    <div id="dl-sugg" class="pills" role="group" aria-label="Communes correspondantes"></div>
     <div id="dl-out" aria-live="polite" aria-atomic="true"></div>
     <div id="dl-fiche"></div>
   </div>
