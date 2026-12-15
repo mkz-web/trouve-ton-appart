@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * check-tout.js : la barrière avant publication : build + les trois contrôles.
+ * check-tout.js : la barrière avant publication : build + les contrôles.
  * ---------------------------------------------------------------------------
  * Runtime     : Node.js >= 22 (imposé par check-rendu.js)
  * Dépendances : AUCUNE (child_process, path natifs)
@@ -9,7 +9,7 @@
  *              gabarits (à réserver aux refontes de CSS : ~4 min contre ~12 s)
  *
  * POURQUOI CE SCRIPT : un contrôle qu'on peut oublier finit par être oublié.
- * Les trois contrôles existants ne servent à rien s'ils ne sont pas lancés, et
+ * Les contrôles existants ne servent à rien s'ils ne sont pas lancés, et
  * ils n'ont de sens que sur un dist FRAÎCHEMENT généré : vérifier un build
  * périmé revient à certifier autre chose que ce qui sera publié. D'où le build
  * en première étape, non négociable.
@@ -27,6 +27,7 @@ const TOUTES = process.argv.includes('--toutes');
 
 const ETAPES = [
   { script: 'build.js', args: [], titre: 'Génération du site' },
+  { script: 'agents/banc.mjs', args: [], titre: 'Outils pour agents (WebMCP)' },
   { script: 'check-links.js', args: [], titre: 'Liens internes' },
   { script: 'check-rendu.js', args: TOUTES ? ['--toutes'] : [], titre: 'Rendu (géométrie et accessibilité)' },
   { script: 'check-seo.js', args: [], titre: 'SEO / GEO (titles, metas, JSON-LD)' },

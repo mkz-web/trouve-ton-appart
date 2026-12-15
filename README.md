@@ -90,7 +90,7 @@ Tous les relevés ci-dessous sont reproductibles avec les scripts du dépôt ou 
 
 | Invariant | Relevé | Date | Méthode |
 |---|---|---|---|
-| Barrière avant publication | 4 étapes vertes en 14,6 s | 09/09/2026 | `node site/check-tout.js` |
+| Barrière avant publication | 5 étapes vertes en 19,1 s | 15/12/2026 | `node site/check-tout.js` |
 | Liens internes et fichiers publiés | 4 458 liens vérifiés, 0 cassé ; 99 fichiers publiés, 0 orphelin | 09/09/2026 | `node site/check-links.js` |
 | Pages et taille du site | 76 URL au sitemap, 99 fichiers, 6,8 Mio dans `dist/` | 09/09/2026 | build du jour, sitemap de production comparé au build |
 | Rendu sur toutes les pages | 77 pages × 3 largeurs (375, 768, 1 280 px), 0 défaut | 29/08/2026 | `node site/check-tout.js --toutes` |
@@ -137,7 +137,8 @@ Tous en Node natif, sans rien installer. Chaque script porte en tête sa command
 | Script | Rôle |
 |---|---|
 | `build.js` | Génère le site dans `dist/` depuis `data/` ; refuse de construire si un invariant est cassé |
-| `check-tout.js` | La barrière avant publication : build, liens, rendu, SEO, arrêt à la première étape en échec |
+| `check-tout.js` | La barrière avant publication : build, outils pour agents, liens, rendu, SEO, arrêt à la première étape en échec |
+| `agents/banc.mjs` | Les outils WebMCP offerts à l'agent IA du navigateur, comparés aux données d'origine (2 560 loyers, communes, barème) ; `agents/saboter.mjs` vérifie que le banc sait échouer |
 | `check-links.js` | Tout lien interne pointe sur une page, tout fichier publié est cité quelque part |
 | `check-liens-externes.js` | Les liens sortants répondent-ils encore ? 404, 5xx, hôte disparu et soft-404 listés avec leurs pages ; les anti-robots (Légifrance) en « non mesurable » ; hors barrière parce qu'il a besoin du réseau |
 | `check-liens-maps.js` | Rejoue chaque lien « voir sur Google Maps » des annuaires dans le navigateur installé et lit le titre affiché : la fiche appariée ou l'adresse attendue, sinon échec ; hors barrière (réseau, Google) |

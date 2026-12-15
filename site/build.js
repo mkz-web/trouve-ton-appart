@@ -587,6 +587,17 @@ const ASSISTANT_IA = ASSISTANT_ACTIF && process.env.TTA_ASSISTANT_IA !== '0' && 
   || !!(process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH !== 'main'));
 // Le bouton se range tant qu'il recouvrirait une action ou un champ de la page : à 360 px il cachait l'action principale
 // de l'accueil, le champ de l'Observatoire et celui de la recherche dès le premier écran (vu sur les captures du 13/12/2026).
+/* WebMCP (15/12/2026) : quatre outils en lecture seule pour l'agent IA du
+ * navigateur (site/agents/). Ils réutilisent les règles et les données de la
+ * fenêtre d'aide, donc ils s'éteignent avec elle. La ligne de chaque page ne
+ * télécharge rien dans un navigateur sans WebMCP. Les jetons d'essai de Chrome
+ * et d'Edge vivent dans data/webmcp.json. WEBMCP_PUBLIC à false retire tout. */
+const AGENTS = require('./agents/construire.js');
+const WEBMCP_PUBLIC = true;
+const WEBMCP = WEBMCP_PUBLIC && ASSISTANT_ACTIF && !!ENCADREMENT;
+const WEBMCP_ESSAI = WEBMCP ? AGENTS.balisesEssai(read('webmcp.json').jetons, SITE.baseUrl) : '';
+const WEBMCP_JS = WEBMCP ? `
+<script type="module">if("modelContext"in document)import("/agents/webmcp.js").then(m=>m.demarrer()).catch(()=>{})</script>` : '';
 const ASSISTANT_LANCEUR = ASSISTANT_ACTIF ? `
 <button type="button" class="aide-lanceur" id="aide-lanceur" aria-haspopup="dialog" aria-expanded="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11.5L12 4l8.5 7.5M6 9.5V20h12V9.5"/><path d="M10 12.6a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9M12 17.6v.1"/></svg><span>Besoin d'aide&nbsp;?</span></button>
 <script>(function(){var b=document.getElementById('aide-lanceur');b.hidden=false;b.addEventListener('click',function(){b.setAttribute('aria-busy','true');import('/assistant/fenetre.js').then(function(m){return m.ouvrir(b)}).catch(function(){location.href='/diagnostic/'}).then(function(){b.removeAttribute('aria-busy')})});var prevu=false;function place(){prevu=false;if(document.activeElement===b)return;var r=b.getBoundingClientRect(),cache=false,l=document.querySelectorAll('main .btn,main .rappel a,main button,main input,main select,main textarea');for(var i=0;i<l.length&&!cache;i++){var c=l[i].getBoundingClientRect();cache=c.width>0&&c.left<r.right&&c.right>r.left&&c.top<r.bottom+8&&c.bottom>r.top-8}b.classList.toggle('aide-range',cache)}function prevoir(){if(!prevu){prevu=true;setTimeout(place,90)}}addEventListener('scroll',prevoir,{passive:true});addEventListener('resize',prevoir);addEventListener('load',prevoir);b.addEventListener('blur',prevoir);new MutationObserver(prevoir).observe(document.querySelector('main'),{childList:true,subtree:true});prevoir()})()</script>` : '';
@@ -890,7 +901,7 @@ function layout({ title, metaDescription, urlPath, h1: _h1, content, jsonLd = []
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+${WEBMCP_ESSAI}<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(metaDescription)}">
 <link rel="canonical" href="${canonical}">${alternates}
@@ -951,7 +962,7 @@ ${content}
 <script>(function(){if(matchMedia('(min-width:768px)').matches)return;for(var a=document.querySelectorAll('.foot-acc'),i=0;i<a.length;i++)a[i].removeAttribute('open')})()</script>
 ${CONSENT_BANNER}
 ${CONSENT_JS}
-${ANIM_JS}${ASSISTANT_LANCEUR}
+${ANIM_JS}${ASSISTANT_LANCEUR}${WEBMCP_JS}
 ${content.includes('table class="data"') ? TABLE_JS : ''}${content.includes('class="table-wrap"') ? TABLE_WRAP_JS : ''}
 </body>
 </html>`;
@@ -988,7 +999,7 @@ function layoutEn({ title, metaDescription, urlPath, content, jsonLd = [], bread
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+${WEBMCP_ESSAI}<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(metaDescription)}">
 <link rel="canonical" href="${canonical}">
@@ -1055,7 +1066,7 @@ ${content}
 </footer>
 ${CONSENT_BANNER_EN}
 ${CONSENT_JS}
-${ANIM_JS}
+${ANIM_JS}${WEBMCP_JS}
 ${content.includes('table class="data"') ? TABLE_JS : ''}${content.includes('class="table-wrap"') ? TABLE_WRAP_JS : ''}
 </body>
 </html>`;
@@ -3464,6 +3475,8 @@ const HTML_404 = layout({
 <p><strong>Nature du service</strong> : ${esc(SITE.name)} est un service d'information et d'orientation : nos <a href="/guides/">guides pratiques</a> expliquent les dispositifs, nos <a href="/annuaire/">annuaires</a> listent des adresses issues de données publiques. Les candidatures et démarches s'effectuent exclusivement sur les sites officiels et plateformes tierces vers lesquels nous renvoyons ; nous ne sommes ni bailleur, ni agent immobilier, ni intermédiaire de transaction. Qui paie le site et quels liens peuvent lui rapporter une commission&nbsp;: voir <a href="/financement/">comment ce site se finance</a>.</p>
 ${ASSISTANT_ACTIF && !ASSISTANT_IA ? `<h2 id="assistant">Fenêtre d'aide</h2>
 <p>La fenêtre «&nbsp;Besoin d'aide&nbsp;?&nbsp;» est un parcours guidé, sans intelligence artificielle. Les situations, le délai par commune et les plafonds de ressources sont calculés dans votre navigateur&nbsp;: rien de ce que vous y choisissez ou saisissez n'est envoyé ni conservé. Vos avis «&nbsp;oui&nbsp;» ou «&nbsp;non&nbsp;» sont comptés sans identité.</p>
+` : ''}${WEBMCP ? `<h2 id="agents">Agent IA de votre navigateur</h2>
+<p>Certains navigateurs intègrent un agent, une intelligence artificielle qui lit les pages à votre place. Ce site lui propose quatre outils en lecture seule&nbsp;: délai d'un logement social, plafonds de ressources, loyer plafonné à Paris et recherche d'un guide. Le calcul se fait dans votre navigateur, et ni votre question ni la réponse ne nous sont transmises. L'agent, lui, dépend de l'éditeur que vous avez choisi&nbsp;: ce que vous lui écrivez et les réponses qu'il lit relèvent de ses propres règles. Si vous avez accepté la mesure d'audience, seul le nom de l'outil utilisé est compté.</p>
 ` : ''}${ASSISTANT_IA ? `<h2 id="assistant">Assistant et intelligence artificielle</h2>
 <p>La fenêtre «&nbsp;Besoin d'aide&nbsp;?&nbsp;» fonctionne de deux façons. Les situations, le délai par commune et les plafonds de ressources sont calculés dans votre navigateur&nbsp;: rien n'est envoyé. Les questions libres, elles, ne partent qu'après votre accord, demandé avant la première question et oublié dès que vous quittez la page. Vous pouvez le retirer à tout moment par le lien «&nbsp;Arrêter l'IA&nbsp;» placé sous chaque réponse.</p>
 <p>Votre question, le fil de la conversation et l'adresse de la page consultée sont alors transmis par notre hébergeur, Cloudflare, à <strong>Anthropic</strong> (Anthropic Ireland, Limited), qui fournit l'intelligence artificielle Claude. Les questions à l'IA sont réservées aux personnes de 18 ans et plus&nbsp;: la fenêtre le demande avant la première question. Le traitement repose sur votre consentement, qui couvre aussi ce que vous choisiriez d'écrire sur votre santé ou votre situation. Nous vous demandons de ne pas donner de nom, d'adresse ni de numéro de dossier&nbsp;; les adresses e-mail, les numéros de téléphone et les longs numéros sont retirés par notre serveur avant l'envoi à Anthropic.</p>
@@ -4861,6 +4874,12 @@ if (ASSISTANT_ACTIF) {
   const r = require('child_process').spawnSync(process.execPath, [path.join(ROOT, 'assistant', 'construire.mjs'), `--ia=${ASSISTANT_IA ? 1 : 0}`], { stdio: 'inherit' });
   if (r.status !== 0) throw new Error('assistant : construction en échec, voir les messages ci-dessus');
 }
+
+/* Outils WebMCP : après l'assistant, dont ils lisent les règles et les données. */
+if (WEBMCP) AGENTS.ecrire({
+  dist: DIST, guides: GUIDES, guidesEn: EN.guides, dates: DATES_GUIDES, dateFr: dateFrOf, dateEn: dateEnOf, encadrement: ENCADREMENT,
+  pendant: encadrementAvertissement(false), apres: encadrementAvertissement(true), finIso: ENCADREMENT_VIGUEUR.finIso,
+});
 
 /* Garde de sortie : la syntaxe source partenaire:id ne doit survivre dans
  * aucun fichier servi (page, llms-full.txt, index de recherche…).
