@@ -2,8 +2,8 @@
   "fr": {
     "visale": {
       "publie": "2026-06-10",
-      "modifie": "2026-12-14",
-      "empreinte": "6ff4e84d1b520af5"
+      "modifie": "2026-12-15",
+      "empreinte": "cef10fbf598cdbd2"
     },
     "demande-logement-social": {
       "publie": "2026-06-10",
@@ -17,8 +17,8 @@
     },
     "garant-location": {
       "publie": "2026-06-10",
-      "modifie": "2026-12-14",
-      "empreinte": "2ef706c985f880f5"
+      "modifie": "2026-12-15",
+      "empreinte": "d725181137cdf476"
     },
     "aide-logement-etudiant": {
       "publie": "2026-06-10",
@@ -82,8 +82,8 @@
     },
     "logement-fonctionnaire": {
       "publie": "2026-07-13",
-      "modifie": "2026-10-31",
-      "empreinte": "e453ffabfbe0eb12"
+      "modifie": "2026-12-15",
+      "empreinte": "bda0942c3bfeebea"
     },
     "plafond-ressources-logement-social": {
       "publie": "2026-07-19",
@@ -104,13 +104,13 @@
   "en": {
     "visale-guarantee": {
       "publie": "2026-07-22",
-      "modifie": "2026-12-14",
-      "empreinte": "e694fea64aa5f6b9"
+      "modifie": "2026-12-15",
+      "empreinte": "779b47da9bd9051c"
     },
     "guarantor-in-france": {
       "publie": "2026-07-22",
-      "modifie": "2026-12-14",
-      "empreinte": "d84f0314ac240600"
+      "modifie": "2026-12-15",
+      "empreinte": "d1d2323ebaa3ac47"
     },
     "dossierfacile": {
       "publie": "2026-07-22",

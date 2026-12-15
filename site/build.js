@@ -302,14 +302,27 @@ const premierePhrase = (s) => { const p = String(s).split('. ')[0].replace(/[.\s
  *
  * Seul un partenaire SIGNÉ est déclaré, donc nommé (décision de Mickaël du
  * 14/12/2026) : signeLe est obligatoire, et la garde de sortie refuse tout
- * fichier servi qui nomme un service encore pressenti. */
+ * fichier servi qui nomme un service encore pressenti.
+ *
+ * Une adresse suivie PAR EMPLACEMENT (champ adresses, 15/12/2026) : un service
+ * cité dans trois guides a trois adresses /go/<id>/, donc un compte de clics par
+ * guide et, au besoin, une page d'arrivée différente. Sans adresses, l'unique
+ * adresse porte l'id du service et sa destination. */
 const PARTENAIRES_PAR_ID = new Map();
+const ADRESSES = new Map();
 for (const p of PARTENAIRES.partenaires) {
   if (!/^[a-z0-9-]+$/.test(p.id)) throw new Error(`partenaires.json : identifiant invalide « ${p.id} »`);
   if (PARTENAIRES_PAR_ID.has(p.id)) throw new Error(`partenaires.json : identifiant en double « ${p.id} »`);
   if (!p.nom || !p.categorie) throw new Error(`partenaires.json : nom ou catégorie manquant pour « ${p.id} »`);
-  for (const champ of ['site', 'destination']) {
-    if (!/^https:\/\/[^\s"<>]+$/.test(p[champ] || '')) throw new Error(`partenaires.json : ${champ} doit être une adresse https pour « ${p.id} »`);
+  if (!/^https:\/\/[^\s"<>]+$/.test(p.site || '')) throw new Error(`partenaires.json : site doit être une adresse https pour « ${p.id} »`);
+  if (p.adresses && p.destination) throw new Error(`partenaires.json : adresses ou destination, pas les deux, pour « ${p.id} »`);
+  const adresses = p.adresses || [{ id: p.id, destination: p.destination }];
+  if (!adresses.length) throw new Error(`partenaires.json : aucune adresse pour « ${p.id} »`);
+  for (const a of adresses) {
+    if (!/^[a-z0-9-]+$/.test(a.id || '') || (a.id !== p.id && !a.id.startsWith(p.id + '-'))) throw new Error(`partenaires.json : l'adresse « ${a.id} » doit commencer par « ${p.id}- »`);
+    if (ADRESSES.has(a.id)) throw new Error(`partenaires.json : adresse en double « ${a.id} »`);
+    if (!/^https:\/\/[^\s"<>]+$/.test(a.destination || '')) throw new Error(`partenaires.json : destination doit être une adresse https pour « ${a.id} »`);
+    ADRESSES.set(a.id, { p, destination: a.destination });
   }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(p.signeLe || '')) throw new Error(`partenaires.json : signeLe (AAAA-MM-JJ) manquant pour « ${p.id} », un service non signé ne se déclare pas`);
   if (typeof p.remunere !== 'boolean') throw new Error(`partenaires.json : remunere doit valoir true ou false pour « ${p.id} »`);
@@ -319,10 +332,10 @@ for (const p of PARTENAIRES.partenaires) {
 }
 const RE_PARTENAIRE = /\[([^\]]+)\]\(partenaire:([a-z0-9-]+)\)/g;
 function lienPartenaire(label, id, en) {
-  const p = PARTENAIRES_PAR_ID.get(id);
+  const { p } = ADRESSES.get(id) || {};
   if (!p) throw new Error(`lien partenaire inconnu « ${id} » : le déclarer dans data/partenaires.json`);
-  if (!p.remunere) return `<a href="/go/${p.id}/" rel="nofollow noopener" target="_blank">${label}</a>`;
-  return `<a href="/go/${p.id}/" rel="sponsored nofollow noopener" target="_blank">${label}</a> <span class="lien-remunere">(${en ? 'paid link' : 'lien rémunéré'})</span>`;
+  if (!p.remunere) return `<a href="/go/${id}/" rel="nofollow noopener" target="_blank">${label}</a>`;
+  return `<a href="/go/${id}/" rel="sponsored nofollow noopener" target="_blank">${label}</a> <span class="lien-remunere">(${en ? 'paid link' : 'lien rémunéré'})</span>`;
 }
 /* Liens [label](url) dans les contenus de guides, transformés APRÈS échappement.
  * Autorisés : chemins internes (/…), https:// et partenaire:id, tout le reste reste du texte. */
@@ -336,22 +349,42 @@ const inlineEn = (s) => inline(s, true);
 
 /* Partenaires rémunérés cités par un objet (guide entier) : alimente la
  * mention en tête de page. */
-const remuneresDe = (objet) => [...new Set([...JSON.stringify(objet).matchAll(RE_PARTENAIRE)]
-  .map(m => PARTENAIRES_PAR_ID.get(m[2])).filter(p => p && p.remunere).map(p => p.nom))];
+const adressesDe = (g) => [...JSON.stringify(g).matchAll(RE_PARTENAIRE)].map(m => m[2])
+  .concat((g.sections || []).filter(s => s.encadre).map(s => s.encadre.adresse));
+const partenairesDe = (g) => adressesDe(g).map(id => (ADRESSES.get(id) || {}).p).filter(Boolean);
+
+/* Encadré d'un service privé (champ encadre d'une section, 15/12/2026) : les
+ * vérifications à faire avant de payer, puis un bouton. Rendu en fin de section.
+ * Absent de llms-full.txt et de l'assistant, qui ne lisent que le texte du guide. */
+function encadrePartenaire(e, en) {
+  const rendre = en ? inlineEn : inline;
+  const { remunere, nom } = ADRESSES.get(e.adresse).p;
+  const etiquette = en ? (remunere ? 'Private service, paid link' : 'Private service') : (remunere ? 'Service privé, lien rémunéré' : 'Service privé');
+  return `<aside class="encadre-prive" aria-label="${etiquette}">
+<p class="ep-etiquette">${etiquette}</p>
+<h3>${esc(e.titre)}</h3>
+<ul>${e.verifications.map(v => `<li>${rendre(v)}</li>`).join('')}</ul>
+<p>${rendre(e.texte)}</p>
+<p class="ep-action"><a class="btn" href="/go/${e.adresse}/" rel="${remunere ? 'sponsored ' : ''}nofollow noopener" target="_blank" aria-describedby="ep-note">${esc(e.bouton)}</a> <span class="ep-note" id="ep-note">${en ? `At ${esc(nom)}, ${remunere ? 'paid link, ' : ''}opens in a new tab` : `Chez ${esc(nom)}, ${remunere ? 'lien rémunéré, ' : ''}nouvel onglet`}</span></p>
+</aside>`;
+}
+const remuneresDe = (g) => [...new Set(partenairesDe(g).filter(p => p.remunere).map(p => p.nom))];
 function mentionRemuneration(g, en) {
   const noms = remuneresDe(g);
   if (!noms.length) return '';
+  const un = adressesDe(g).length === 1;
   const liste = noms.length === 1 ? noms[0] : noms.slice(0, -1).join(', ') + (en ? ' or ' : ' ou ') + noms[noms.length - 1];
   return en
-    ? `<p class="mention-remuneration" role="note"><strong>This page contains paid links.</strong> If you sign up with ${esc(liste)} through a link marked as a paid link, the site receives a commission from that company. It changes neither our explanations nor the order in which we present the options. <a href="/financement/" lang="fr" hreflang="fr">How this site is funded (in French)</a>.</p>`
-    : `<p class="mention-remuneration" role="note"><strong>Cette page contient des liens rémunérés.</strong> Si vous souscrivez chez ${esc(liste)} par un lien marqué «&nbsp;lien rémunéré&nbsp;», le site perçoit une commission versée par ce service. Elle ne change ni nos explications ni l'ordre dans lequel nous présentons les solutions. <a href="/financement/">Comment ce site se finance</a>.</p>`;
+    ? `<p class="mention-remuneration" role="note"><strong>This page contains ${un ? 'a paid link' : 'paid links'}.</strong> If you sign up with ${esc(liste)} through ${un ? 'this link' : 'a link marked as a paid link'}, the site receives a commission from that company. It changes neither our explanations nor the order in which we present the options. <a href="/financement/" lang="fr" hreflang="fr">How this site is funded (in French)</a>.</p>`
+    : `<p class="mention-remuneration" role="note"><strong>Cette page contient ${un ? 'un lien rémunéré' : 'des liens rémunérés'}.</strong> Si vous souscrivez chez ${esc(liste)} par ${un ? 'ce lien' : 'un lien marqué «&nbsp;lien rémunéré&nbsp;»'}, le site perçoit une commission versée par ce service. Elle ne change ni nos explications ni l'ordre dans lequel nous présentons les solutions. <a href="/financement/">Comment ce site se finance</a>.</p>`;
 }
 
 /* Gardes des liens partenaires (fail-closed). */
 const PAGES_SANS_PARTENAIRE = ['siao-115-hebergement-urgence', 'recours-dalo', 'fonds-solidarite-logement', 'demande-logement-social'];
 for (const [g, langue] of GUIDES.map(x => [x, 'fr']).concat(EN.guides.map(x => [x, 'en']))) {
   const tout = JSON.stringify(g);
-  if (!tout.includes('partenaire:')) continue;
+  const encadres = (g.sections || []).filter(s => s.encadre).map(s => s.encadre);
+  if (!tout.includes('partenaire:') && !encadres.length) continue;
   const slugFr = langue === 'fr' ? g.slug : g.frSlug;
   if (PAGES_SANS_PARTENAIRE.includes(slugFr)) throw new Error(`guide ${g.slug} : aucun lien partenaire sur une page d'urgence ou de recours (ligne rouge, PAGES_SANS_PARTENAIRE)`);
   for (const champ of ['title', 'metaDescription', 'h1', 'intro', 'faq', 'sourcesOfficielles']) {
@@ -360,7 +393,18 @@ for (const [g, langue] of GUIDES.map(x => [x, 'fr']).concat(EN.guides.map(x => [
   for (const s of g.sections || []) {
     if (s.table && JSON.stringify(s.table).includes('partenaire:')) throw new Error(`guide ${g.slug} : lien partenaire interdit dans un tableau (un tableau de guide est comparatif, voir L511-1 du code des assurances)`);
   }
-  for (const m of tout.matchAll(RE_PARTENAIRE)) if (!PARTENAIRES_PAR_ID.has(m[2])) throw new Error(`guide ${g.slug} : partenaire inconnu « ${m[2]} »`);
+  for (const id of adressesDe(g)) if (!ADRESSES.has(id)) throw new Error(`guide ${g.slug} : partenaire inconnu « ${id} »`);
+  /* Un seul encadré par page, sans superlatif ni prix : signaler un service est
+   * permis, le recommander ou comparer son prix ne l'est pas (L511-1). */
+  if (encadres.length > 1) throw new Error(`guide ${g.slug} : un seul encadré de service privé par page`);
+  for (const e of encadres) {
+    for (const champ of ['titre', 'texte', 'bouton']) if (typeof e[champ] !== 'string' || !e[champ]) throw new Error(`guide ${g.slug} : encadré sans ${champ}`);
+    if (!Array.isArray(e.verifications) || !e.verifications.length) throw new Error(`guide ${g.slug} : encadré sans vérifications`);
+    const texte = JSON.stringify(e);
+    if (texte.includes('partenaire:')) throw new Error(`guide ${g.slug} : le seul lien de service privé d'un encadré est son bouton`);
+    const interdit = texte.match(/meilleur|moins cher|n° ?1|recommand|idéal|\bbest\b|cheap|recommend|[€%]/i);
+    if (interdit) throw new Error(`guide ${g.slug} : « ${interdit[0]} » dans un encadré de service privé (ni superlatif, ni recommandation, ni prix)`);
+  }
 }
 
 /* Illustrations Gemini des pages piliers (site/static/illu-*.webp, recadrées
@@ -1530,8 +1574,10 @@ for (const g of GUIDES) {
   <thead><tr>${s.table.headers.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
   <tbody>${s.table.rows.map(r => `<tr>${r.map(c => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody>
 </table></div>`;
+    if (s.encadre) html += encadrePartenaire(s.encadre, false);
     cumulTexte += html.replace(/<[^>]+>/g, ' ').length;
-    if (cumulTexte >= 4200 && iRappel < rappels.length && iSection < g.sections.length - 1) {
+    /* Pas de rappel collé à un encadré de service privé : il attend la section suivante. */
+    if (cumulTexte >= 4200 && !s.encadre && iRappel < rappels.length && iSection < g.sections.length - 1) {
       html += rappelBloc(rappels[iRappel++]);
       cumulTexte = 0;
     }
@@ -1703,6 +1749,7 @@ for (const g of EN.guides) {
     let html = `<h2 id="${id}">${esc(s.h2)}</h2>`;
     if (s.paragraphs) html += s.paragraphs.map(t => `<p>${inlineEn(t)}</p>`).join('');
     if (s.bullets) html += listeHtml(s.bullets, inlineEn);
+    if (s.encadre) html += encadrePartenaire(s.encadre, true);
     return html;
   }).join('');
   tocItems.push('<li><a href="#faq">Frequently asked questions</a></li>');
@@ -3504,9 +3551,9 @@ ${ASSISTANT_ACTIF && !ASSISTANT_IA ? `<h2 id="assistant">Fenêtre d'aide</h2>
  * (PAGES_SANS_PARTENAIRE, refus dans les tableaux), pas par la seule prose. */
 (function buildFinancement() {
   const citations = (id) => {
-    const motif = `](partenaire:${id})`;
-    return GUIDES.filter(g => JSON.stringify(g).includes(motif)).map(g => `<a href="/guides/${g.slug}/">${esc(titreCourt(g.h1))}</a>`)
-      .concat(EN.guides.filter(g => JSON.stringify(g).includes(motif)).map(g => `<a href="/en/guides/${g.slug}/" lang="en" hreflang="en">${esc(titreCourt(g.h1))} (en anglais)</a>`));
+    const cite = (g) => partenairesDe(g).some(p => p.id === id);
+    return GUIDES.filter(cite).map(g => `<a href="/guides/${g.slug}/">${esc(titreCourt(g.h1))}</a>`)
+      .concat(EN.guides.filter(cite).map(g => `<a href="/en/guides/${g.slug}/" lang="en" hreflang="en">${esc(titreCourt(g.h1))} (en anglais)</a>`));
   };
   const lignes = PARTENAIRES.partenaires.map(p => {
     const ou = citations(p.id);
@@ -3523,18 +3570,16 @@ ${ASSISTANT_ACTIF && !ASSISTANT_IA ? `<h2 id="assistant">Fenêtre d'aide</h2>
 <p>Certains services rémunèrent les sites qui leur envoient des clients&nbsp;: une commission, versée par le service quand un lecteur souscrit par notre lien. Quand c'est le cas, le lien porte la mention «&nbsp;lien rémunéré&nbsp;» et la page l'annonce en tête. ${etat}</p>`
     : `<p><strong>À ce jour, aucun lien du site n'est rémunéré et nous ne percevons aucune commission.</strong> Nos guides expliquent aussi les solutions privées, par exemple les garants payants pour un locataire qui n'a pas droit à Visale, et notre <a href="/annuaire/">annuaire</a> présente des plateformes de location&nbsp;: aucune ne nous paie pour y figurer.</p>
 <p>Certains services rémunèrent les sites qui leur envoient des clients&nbsp;: une commission, versée par le service quand un lecteur souscrit. Si nous signons un jour un tel accord, le lien portera la mention «&nbsp;lien rémunéré&nbsp;», la page l'annoncera en tête et le service figurera ici, avec la date de début.</p>`;
-  const tableau = lignes.length ? `<div class="table-wrap"><table class="data nosort">
-  <caption class="visually-hidden">Services privés cités par nos guides et statut de rémunération</caption>
-  <thead><tr><th scope="col">Service</th><th scope="col">Cité dans</th><th scope="col">Lien rémunéré</th></tr></thead>
-  <tbody>${lignes.map(({ p, ou }) => `<tr><td><strong>${esc(p.nom)}</strong><br>${esc(p.categorie.toLowerCase())}</td><td>${ou.join('<br>')}</td><td>${p.remunere ? `Oui, depuis le ${dateFrOf(p.remunereDepuis)}` : 'Non'}</td></tr>`).join('')}</tbody>
-</table></div>` : '';
+  /* Une liste et non un tableau : à 360 px, le tableau cachait la colonne « lien
+   * rémunéré », la seule que le lecteur vient chercher. */
+  const tableau = lignes.length ? `<ul>${lignes.map(({ p, ou }) => `<li><strong>${esc(p.nom)}</strong>, ${esc(p.categorie.toLowerCase())}&nbsp;: ${p.remunere ? `lien rémunéré depuis le ${dateFrOf(p.remunereDepuis)}` : 'lien non rémunéré'}. Cité dans nos guides ${ou.join(', ')}.</li>`).join('')}</ul>` : '';
   const content = `
 <nav class="breadcrumb"><a href="/">Accueil</a> › Comment ce site se finance</nav>
 <h1>Comment ce site se finance</h1>
-<p class="lead">${esc(SITE.name)} est gratuit, sans inscription et sans publicité. Voici qui le paie, ce qui peut nous rapporter de l'argent, et ce qui ne s'achète pas.</p>
+<p class="lead">${esc(SITE.name)} est gratuit, sans inscription et sans ${remuneres.length ? 'bannière publicitaire' : 'publicité'}. Voici qui le paie, ce qui peut nous rapporter de l'argent, et ce qui ne s'achète pas.</p>
 <section>
 <h2>Qui paie le site</h2>
-<p>Le site est édité et financé par MKZ, une société de conseil (voir les <a href="/mentions-legales/">mentions légales</a>). Il ne reçoit ni subvention ni don, n'affiche aucune publicité et ne vend rien aux personnes qui cherchent un logement.</p>
+<p>Le site est édité et financé par MKZ, une société de conseil (voir les <a href="/mentions-legales/">mentions légales</a>). Il ne reçoit ni subvention ni don, n'affiche aucune ${remuneres.length ? 'bannière publicitaire' : 'publicité'} et ne vend rien aux personnes qui cherchent un logement.</p>
 </section>
 <section>
 <h2>Les liens vers des services privés</h2>
@@ -4047,6 +4092,15 @@ html table.data,html .data small,html .maj,html .pill,html .dir-meta,html .dir-t
 .rappel-haut{margin:1.1rem 0 0}
 .mention-remuneration{background:var(--fond2);border-left:4px solid var(--bleu2);border-radius:12px;padding:12px 18px;margin:0 0 1.4rem;max-width:72ch}
 .lien-remunere{color:var(--gris);white-space:nowrap}
+.encadre-prive{background:var(--surface);border:1px solid var(--bord);border-radius:12px;padding:18px 22px;margin:1.7rem 0;max-width:72ch}
+.encadre-prive .ep-etiquette{margin:0 0 .5rem;font-size:.875rem;font-weight:600;color:var(--gris)}
+.encadre-prive h3{margin:0 0 .6rem}
+.encadre-prive ul{margin:0 0 .9rem;padding-left:1.25rem}
+.encadre-prive p{margin:0 0 1rem;max-width:62ch}
+.encadre-prive .ep-action{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0}
+.encadre-prive .btn{text-align:center}
+.encadre-prive .ep-note{font-size:.875rem;color:var(--gris)}
+@media(max-width:767px){.encadre-prive{padding:16px}.encadre-prive .ep-etiquette,.encadre-prive .ep-note{font-size:1rem}.encadre-prive .btn{width:100%}}
 /* Sommaire des annuaires groupés + intertitres de commune. */
 .dir-sommaire{margin:1.2rem 0 0}
 .dir-commune{font-size:1.06rem;margin:2.2rem 0 .2rem}
@@ -4620,7 +4674,7 @@ fs.writeFileSync(path.join(DIST, 'llms.txt'), llms.join('\n') + '\n');
 /* Un lien partenaire devient l'adresse propre du service (jamais /go/ ni un
  * lien d'affilié) : un moteur qui lit ce fichier cite le service, pas notre compteur. */
 const absolutiser = (t) => String(t)
-  .replace(RE_PARTENAIRE, (m, label, id) => `[${label}](${PARTENAIRES_PAR_ID.get(id).site})`)
+  .replace(RE_PARTENAIRE, (m, label, id) => `[${label}](${ADRESSES.get(id).p.site})`)
   .replace(/\]\((\/[^\s)]*)\)/g, (_, u) => `](${B}${u})`);
 
 const full = [];
@@ -4865,8 +4919,8 @@ Canonical: ${SITE.baseUrl}/.well-known/security.txt
  * Pages consomme _redirects et ne le sert pas. 302 et non 301 : la destination
  * change le jour où un programme d'affiliation est validé, et un navigateur
  * garde une 301 en cache. Les deux formes, avec et sans barre finale. */
-if (PARTENAIRES.partenaires.length) fs.writeFileSync(path.join(DIST, '_redirects'), PARTENAIRES.partenaires
-  .map(p => `/go/${p.id}/ ${p.destination} 302\n/go/${p.id} ${p.destination} 302`).join('\n') + '\n');
+if (ADRESSES.size) fs.writeFileSync(path.join(DIST, '_redirects'), [...ADRESSES]
+  .map(([id, a]) => `/go/${id}/ ${a.destination} 302\n/go/${id} ${a.destination} 302`).join('\n') + '\n');
 
 /* Assistant : index, données et fenêtre, construits depuis le dist qui vient
  * d'être écrit (un échec du constructeur fait échouer le build). */

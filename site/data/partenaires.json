@@ -1,4 +1,37 @@
 {
-  "_lecture": "Services privés avec lesquels un accord est SIGNÉ, et eux seuls : tant que rien n'est signé, un service n'est ni nommé ni lié sur le site (décision de Mickaël du 14/12/2026). Chaque entrée porte id, nom, categorie, signeLe (AAAA-MM-JJ, obligatoire), site (adresse propre), destination (adresse suivie), remunere, remunereDepuis et verifie. Les guides y renvoient par un lien [libellé](partenaire:id) ; le build en tire les redirections /go/<id>/ (dist/_redirects, comptées par Cloudflare sans cookie) et la page /financement/. remunere passe à true quand destination porte notre identifiant d'affilié ; le lien affiche alors la mention et rel=sponsored.",
-  "partenaires": []
+  "_lecture": "Services privés avec lesquels un accord est SIGNÉ, et eux seuls : tant que rien n'est signé, un service n'est ni nommé ni lié sur le site (décision de Mickaël du 14/12/2026). Chaque entrée porte id, nom, categorie, signeLe (AAAA-MM-JJ, obligatoire), site (adresse propre), destination (adresse suivie) ou adresses (une adresse suivie par emplacement : id commençant par celui du service, et destination), remunere, remunereDepuis et verifie. Les guides y renvoient par un lien [libellé](partenaire:id) ou par le champ encadre d'une section ; le build en tire les redirections /go/<id>/ (dist/_redirects, comptées par Cloudflare sans cookie) et la page /financement/. remunere passe à true quand destination porte notre identifiant d'affilié ; le lien affiche alors la mention et rel=sponsored.",
+  "partenaires": [
+    {
+      "id": "cautioneo",
+      "nom": "Cautioneo",
+      "categorie": "Garant payant pour locataires",
+      "signeLe": "2026-12-15",
+      "site": "https://www.cautioneo.com/garant-location/",
+      "adresses": [
+        {
+          "id": "cautioneo-garant",
+          "destination": "https://www.cautioneo.com/r/?referral_id=2c64d57e-ee60-4f15-9311-db0bff43bb0e&kind=renter"
+        },
+        {
+          "id": "cautioneo-visale",
+          "destination": "https://www.cautioneo.com/r/?referral_id=2c64d57e-ee60-4f15-9311-db0bff43bb0e&kind=renter"
+        },
+        {
+          "id": "cautioneo-fonctionnaire",
+          "destination": "https://www.cautioneo.com/r/?referral_id=2c64d57e-ee60-4f15-9311-db0bff43bb0e&kind=renter&returnUrl=https%3A%2F%2Fwww.cautioneo.com%2Fgarant-location%2Ffonction-publique%2F"
+        },
+        {
+          "id": "cautioneo-en-guarantor",
+          "destination": "https://www.cautioneo.com/r/?referral_id=2c64d57e-ee60-4f15-9311-db0bff43bb0e&kind=renter"
+        },
+        {
+          "id": "cautioneo-en-visale",
+          "destination": "https://www.cautioneo.com/r/?referral_id=2c64d57e-ee60-4f15-9311-db0bff43bb0e&kind=renter"
+        }
+      ],
+      "remunere": true,
+      "remunereDepuis": "2026-12-15",
+      "verifie": "2026-12-15"
+    }
+  ]
 }

@@ -46,6 +46,23 @@
         ]
       },
       {
+        "h2": "Vous n'avez pas droit à Visale : les solutions qui restent",
+        "paragraphs": [
+          "Après 30 ans et hors bail mobilité, trois profils restent le plus souvent en dehors du dispositif : les agents publics, les indépendants, et les salariés du privé en poste depuis plus de 6 mois dont le salaire net dépasse 1 710 € par mois. À tout âge, un loyer supérieur au plafond de la commune ferme aussi l'accès à Visale.",
+          "Il reste alors un proche qui se porte caution, un garant payant ou une caution bancaire : notre [guide des garants](/guides/garant-location/) explique ce que chaque solution coûte et demande. Si vous êtes agent public, voyez aussi [quel garant présenter après 30 ans](/guides/logement-fonctionnaire/)."
+        ],
+        "encadre": {
+          "adresse": "cautioneo-visale",
+          "titre": "Si vous envisagez un garant payant, deux vérifications d'abord",
+          "verifications": [
+            "L'assurance du propriétaire : s'il est déjà assuré contre les loyers impayés, il ne peut pas vous demander un garant en plus, sauf si vous êtes étudiant ou apprenti.",
+            "Son accord : demandez au propriétaire ou à l'agence s'ils acceptent un garant payant avant de signer un contrat."
+          ],
+          "texte": "Cautioneo est l'une des sociétés qui proposent ce service. La simulation en ligne et l'accord de garantie sont gratuits, et l'accord est valable 2 mois (Cautioneo, décembre 2026) : vous pouvez l'obtenir avant les visites.",
+          "bouton": "Faire la simulation gratuite"
+        }
+      },
+      {
         "h2": "Visale, garant familial ou garant payant : que choisir ?",
         "paragraphs": [
           "Visale est gratuit, là où les [garants privés payants](/guides/garant-location/) facturent généralement 3 à 5 % du loyer annuel. Si vous êtes éligible à Visale, commencez toujours par là.",
@@ -321,7 +338,18 @@
           "Des sociétés privées se portent garantes contre rémunération, typiquement 3 à 5 % du loyer annuel, renouvelable chaque année. C'est la solution des profils non éligibles à Visale et sans garant familial : indépendants, étrangers hors mobilité encadrée, revenus atypiques. Les certificats sont largement acceptés par les agences parisiennes.",
           "Les conditions et les tarifs varient d'une société à l'autre : lisez le contrat avant de payer.",
           "Comparez bien : le coût sur plusieurs années devient significatif, et certains bailleurs préfèrent encore un garant physique."
-        ]
+        ],
+        "encadre": {
+          "adresse": "cautioneo-garant",
+          "titre": "Avant de payer un garant, vérifiez trois points",
+          "verifications": [
+            "Votre droit à Visale : elle est gratuite, demandez-la d'abord si [vous remplissez les conditions](/guides/visale/).",
+            "L'assurance du propriétaire : s'il est déjà assuré contre les loyers impayés, il ne peut pas vous demander un garant en plus, sauf si vous êtes étudiant ou apprenti.",
+            "Son accord : demandez au propriétaire ou à l'agence s'ils acceptent un garant payant avant de signer un contrat."
+          ],
+          "texte": "Cautioneo est l'une des sociétés qui proposent ce service. La simulation en ligne et l'accord de garantie sont gratuits, et l'accord est valable 2 mois (Cautioneo, décembre 2026) : vous pouvez l'obtenir avant les visites.",
+          "bouton": "Faire la simulation gratuite"
+        }
       },
       {
         "h2": "Option 4 : la caution bancaire",
@@ -2048,6 +2076,27 @@
         ]
       },
       {
+        "h2": "Plus de 30 ans et pas de Visale : quel garant présenter ?",
+        "paragraphs": [
+          "Dans le parc privé, la question du garant se pose même avec un traitement régulier. Avant 30 ans, la [garantie Visale](/guides/visale/) est ouverte aux agents publics, et elle est gratuite : commencez par elle. Après 30 ans, elle ne couvre plus que les salariés du privé, sous conditions, et les titulaires d'un bail mobilité. Il vous reste trois situations à distinguer :"
+        ],
+        "bullets": [
+          "Un proche peut se porter caution : les bailleurs attendent en pratique qu'il gagne 3 à 4 fois le loyer.",
+          "Le propriétaire est assuré contre les loyers impayés : il ne peut pas vous demander un garant en plus, sauf si vous êtes étudiant ou apprenti. Votre dossier est alors jugé sur vos revenus.",
+          "Ni l'un ni l'autre : un garant payant se porte caution contre 3 à 5 % du loyer annuel en général, à payer chaque année. Notre [guide des garants](/guides/garant-location/) détaille ses limites."
+        ],
+        "encadre": {
+          "adresse": "cautioneo-fonctionnaire",
+          "titre": "Un garant payant pour agent public : deux vérifications d'abord",
+          "verifications": [
+            "L'assurance du propriétaire : s'il est déjà assuré contre les loyers impayés, vous n'avez pas besoin de payer un garant.",
+            "Son accord : demandez au propriétaire ou à l'agence s'ils acceptent un garant payant avant de signer un contrat."
+          ],
+          "texte": "Cautioneo est l'une des sociétés qui proposent ce service. Elle étudie les demandes des agents publics, titulaires ou non, en CDI ou en CDD, et leur applique un tarif particulier. La simulation en ligne et l'accord de garantie sont gratuits, et l'accord est valable 2 mois (Cautioneo, décembre 2026) : vous pouvez l'obtenir avant les visites.",
+          "bouton": "Voir l'offre agents publics"
+        }
+      },
+      {
         "h2": "L'AIP : jusqu'à 1 500 € pour financer votre installation",
         "paragraphs": [
           "L'aide à l'installation des personnels de l'État (AIP) rembourse une partie de vos frais d'entrée dans une location, vide ou meublée : premier mois de loyer avec charges, frais d'agence et de rédaction de bail, dépôt de garantie, frais de déménagement (SRIAS Île-de-France, 2026). Elle s'ajoute aux aides au logement de la CAF, ouvertes quel que soit votre statut.",
@@ -2094,6 +2143,10 @@
       {
         "q": "Comment trouver un logement quand on est fonctionnaire ?",
         "a": "Commencez par le portail officiel logement.fonction-publique.gouv.fr, qui recense les dispositifs et teste votre éligibilité. Puis selon votre versant : bourse Balae pour les agents de l'État en Île-de-France, aides du CGOS pour les hospitaliers, action sociale de la collectivité pour les territoriaux. Dans tous les cas, déposez une demande de logement social et regardez le logement intermédiaire : les deux voies ouvertes à tous."
+      },
+      {
+        "q": "Quel garant pour un fonctionnaire de plus de 30 ans ?",
+        "a": "Après 30 ans, la garantie Visale est réservée aux salariés du privé, sous conditions, et aux titulaires d'un bail mobilité. Un agent public présente donc un proche qui se porte caution ou un garant payant, en général 3 à 5 % du loyer annuel. Si le propriétaire est assuré contre les loyers impayés, il ne peut pas demander de garant en plus, sauf à un étudiant ou à un apprenti."
       },
       {
         "q": "Quelle est l'aide au logement pour les fonctionnaires ?",

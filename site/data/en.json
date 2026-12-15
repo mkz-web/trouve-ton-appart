@@ -65,6 +65,23 @@
           ]
         },
         {
+          "h2": "Not eligible for Visale: what is left",
+          "paragraphs": [
+            "After 30, and without a mobility lease, three profiles usually fall outside the scheme: public-sector employees, self-employed workers, and private-sector employees who have been in their job for more than 6 months and earn more than €1,710 net per month. At any age, a rent above the cap for the commune also rules Visale out.",
+            "You are then left with a friend or relative acting as guarantor, a paid guarantor or a bank guarantee: our [guide to guarantors in France](/en/guides/guarantor-in-france/) explains what each option costs and requires."
+          ],
+          "encadre": {
+            "adresse": "cautioneo-en-visale",
+            "titre": "If you are considering a paid guarantor, check two things first",
+            "verifications": [
+              "The landlord's insurance: if they are already insured against unpaid rent, they cannot ask you for a guarantor as well, unless you are a student or an apprentice.",
+              "Their agreement: ask the landlord or the agency whether they accept a paid guarantor before you sign a contract."
+            ],
+            "texte": "Cautioneo is one of the companies offering this service. Its website is in French only. The online eligibility check and the guarantee approval are free, and the approval is valid for 2 months (Cautioneo, December 2026), so you can get it before the viewings.",
+            "bouton": "Run the free eligibility check"
+          }
+        },
+        {
           "h2": "Visale, family guarantor or paid guarantor: which to choose?",
           "paragraphs": [
             "Visale is free, while private paid guarantors typically charge 3 to 5% of the annual rent. If you qualify for Visale, always start there. If you do not, see our guide to [guarantor options in France](/en/guides/guarantor-in-france/).",
@@ -132,7 +149,18 @@
             "Private companies act as your guarantor for a fee, typically 3 to 5% of the annual rent, renewed every year. This is the usual solution for profiles not eligible for Visale and without a guarantor in France: self-employed workers, internationals outside the supported mobility schemes, atypical income. Their certificates are widely accepted by Paris agencies.",
             "Terms and prices vary from one company to another: read the contract before you pay.",
             "Compare carefully: the cost over several years becomes significant, and some landlords still prefer a personal guarantor."
-          ]
+          ],
+          "encadre": {
+            "adresse": "cautioneo-en-guarantor",
+            "titre": "Before you pay for a guarantor, check three things",
+            "verifications": [
+              "Your right to Visale: it is free, so apply there first if [you meet the conditions](/en/guides/visale-guarantee/).",
+              "The landlord's insurance: if they are already insured against unpaid rent, they cannot ask you for a guarantor as well, unless you are a student or an apprentice.",
+              "Their agreement: ask the landlord or the agency whether they accept a paid guarantor before you sign a contract."
+            ],
+            "texte": "Cautioneo is one of the companies offering this service. Its website is in French only. The online eligibility check and the guarantee approval are free, and the approval is valid for 2 months (Cautioneo, December 2026), so you can get it before the viewings.",
+            "bouton": "Run the free eligibility check"
+          }
         },
         {
           "h2": "Option 4: a bank guarantee",
