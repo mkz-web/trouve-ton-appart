@@ -691,6 +691,12 @@ ecrire('denied');fermer();
  * Clarity (recette Microsoft, mesurée : _clck et _clsk disparaissent). */
 if(actif){window.clarity('consentv2',{ad_Storage:"denied",analytics_Storage:"denied"});window.clarity('consent',false)}
 });
+/* Barre « résumer avec l'IA » : un événement Clarity par assistant cliqué.
+ * window.clarity n'existe qu'après accord : sans lui, rien n'est compté. */
+document.addEventListener('click',function(e){
+var a=e.target.closest&&e.target.closest('a[data-resume-ia]');
+if(a&&lire()==='granted'&&window.clarity)window.clarity('event','resume_ia_'+a.getAttribute('data-resume-ia'));
+});
 for(var i=0,b=document.querySelectorAll('.js-cookies');i<b.length;i++)b[i].addEventListener('click',function(){ouvreur=this;banniere.hidden=false;document.getElementById('consent-ok').focus()});
 function demarrer(){
 var choix=lire();
@@ -1523,10 +1529,11 @@ function barreIa(urlPath, en) {
    * d'invite par URL n'existe côté gemini.google.com, ni ?q= ni ?prompt= ne
    * remplissent le composer (remesuré dans un Chrome connecté au compte
    * Google ; les solutions qui circulent sont des extensions de navigateur,
-   * hors de portée d'un visiteur). Le repli par le Mode IA de Google
-   * fonctionnait, mais ce n'est pas Gemini : plutôt qu'un libellé qui ne
-   * tient pas sa promesse de destination, la puce est retirée. À rouvrir si
-   * Google publie un jour un vrai lien profond.
+   * hors de portée d'un visiteur).
+   * Google AI et Grok ajoutés le 16/12/2026 (demande de Mickaël, après le site
+   * MKZ). « Google AI » ouvre le Mode IA de Google (udm=50), qui demande une
+   * confirmation avant de répondre ; la puce porte le nom du service où elle
+   * mène, jamais « Gemini ». Grok sans compte demande parfois une inscription.
    * ⚠️ ChatGPT (corrigé le 08/08/2026, deux conditions CUMULATIVES) : « q »
    * SEUL, jamais hints=search (ChatGPT le consomme, réécrit l'URL pour l'en
    * retirer et emporte q au passage), ET un rel contenant noreferrer (avec un
@@ -1534,10 +1541,12 @@ function barreIa(urlPath, en) {
    * par assistant : les deux autres sont mesurés verts SANS noreferrer, le
    * généraliser changerait les conditions de mesures déjà vertes. */
   const chips = [
-    ['Claude', `https://claude.ai/new?q=${q}`],
-    ['ChatGPT', `https://chatgpt.com/?q=${q}`, 'noopener noreferrer nofollow'],
-    ['Perplexity', `https://www.perplexity.ai/search?q=${q}`],
-  ].map(([nom, href, rel]) => `<a class="chip-ia" href="${href}" target="_blank" rel="${rel || 'noopener nofollow'}" aria-label="${en ? `Summarize with ${nom} (${nt})` : `Résumer avec ${nom} (${nt})`}">${nom}</a>`).join('\n  ');
+    ['Claude', 'claude', `https://claude.ai/new?q=${q}`],
+    ['ChatGPT', 'chatgpt', `https://chatgpt.com/?q=${q}`, 'noopener noreferrer nofollow'],
+    ['Perplexity', 'perplexity', `https://www.perplexity.ai/search?q=${q}`],
+    ['Google AI', 'google', `https://www.google.com/search?udm=50&amp;q=${q}`],
+    ['Grok', 'grok', `https://grok.com/?q=${q}`],
+  ].map(([nom, cle, href, rel]) => `<a class="chip-ia" data-resume-ia="${cle}" href="${href}" target="_blank" rel="${rel || 'noopener nofollow'}" aria-label="${en ? `Summarize with ${nom} (${nt})` : `Résumer avec ${nom} (${nt})`}">${nom}</a>`).join('\n  ');
   return `<div class="barre-ia" role="group" aria-label="${en ? 'Summarize this guide with an AI assistant' : 'Résumer ce guide avec une intelligence artificielle'}">
   <span class="barre-ia-titre">${en ? 'In a hurry? Have your AI assistant read it:' : 'Pressé&nbsp;? Faites-le lire à votre assistant IA&nbsp;:'}</span>
   ${chips}
@@ -4216,6 +4225,8 @@ ${WEBMCP ? `/* Champ « Trouver un guide » : la réponse s'affiche dessous, san
 .js-cookies{background:none;border:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer;padding:8px 4px;margin:-8px -4px}
 .barre-ia{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem .7rem;margin:1.1rem 0 .3rem;padding:.65rem .9rem;background:var(--fond2);border:1px solid var(--bord);border-radius:12px}
 .barre-ia-titre{font-size:.92rem;color:var(--gris);font-weight:600}
+/* Sous 850 px la phrase prend sa ligne : sinon la dernière puce tombe seule dessous (mesuré à 768 px). */
+@media(max-width:850px){.barre-ia-titre{flex-basis:100%}}
 .chip-ia{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--surface);color:var(--bleu);font-weight:600;font-size:.93rem;text-decoration:none;border-radius:999px;box-shadow:inset 0 0 0 2px var(--bleu2)}
 .chip-ia:hover{background:var(--ciel)}
 .tldr{background:var(--creme);border:1px solid var(--bord);border-left:4px solid var(--accent);border-radius:12px;padding:.9rem 1.1rem;margin:0 0 1.4rem}
