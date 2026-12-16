@@ -278,6 +278,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 // 24/11/2026 sur 33 cartes) et « ?. » après une question.
 // Titre court d'une pastille : la partie avant les deux-points (une pastille
 // sur deux lignes à 360 px, CMP-09, 24/11/2026).
+const h1Guide = (t) => `<h1${t.length > 60 ? ' class="titre-long"' : ''}>${esc(t)}</h1>`;
 const titreCourt = (s) => String(s).replace(/\s*:\s.*$/, '');
 const premierePhrase = (s) => { const p = String(s).split('. ')[0].replace(/[.\s]+$/, ''); return /[?!…]$/.test(p) ? p : p + '.'; };
 /* Partenaires (data/partenaires.json, décision de Mickaël du 26/11/2026 : liens
@@ -329,6 +330,8 @@ for (const p of PARTENAIRES.partenaires) {
   if (p.remunere && !/^\d{4}-\d{2}-\d{2}$/.test(p.remunereDepuis || '')) throw new Error(`partenaires.json : un partenaire rémunéré exige remunereDepuis (AAAA-MM-JJ) pour « ${p.id} »`);
   if (!p.remunere && p.remunereDepuis) throw new Error(`partenaires.json : remunereDepuis sans remunere pour « ${p.id} »`);
   if (p.montreNoms !== undefined && typeof p.montreNoms !== 'boolean') throw new Error(`partenaires.json : montreNoms doit valoir true ou false pour « ${p.id} »`);
+  if (p.code && (!/^[A-Z0-9]{4,20}$/.test(p.code.valeur || '') || !p.code.fr || !p.code.en)) throw new Error(`partenaires.json : code exige valeur (capitales et chiffres), fr et en pour « ${p.id} »`);
+  if (p.code && /[€%]/.test(p.code.fr + p.code.en)) throw new Error(`partenaires.json : ni prix ni pourcentage dans le code de « ${p.id} »`);
   PARTENAIRES_PAR_ID.set(p.id, p);
 }
 const RE_PARTENAIRE = /\[([^\]]+)\]\(partenaire:([a-z0-9-]+)\)/g;
@@ -340,12 +343,13 @@ function lienPartenaire(label, id, en) {
 }
 /* Liens [label](url) dans les contenus de guides, transformés APRÈS échappement.
  * Autorisés : chemins internes (/…), https:// et partenaire:id, tout le reste reste du texte. */
-const inline = (s, en = false) => esc(s)
+const telDansTexte = (h) => h.replace(/<a\b[^>]*>.*?<\/a>|<[^>]+>|(?<!\d)(?:0[1-9](?:[ .]\d{2}){4}|0 8\d{2}(?: \d{2}){3})(?!\d)/g, (m) => (m[0] === '<' ? m : `<a href="tel:+33${m.replace(/\D/g, '').slice(1)}">${m}</a>`));
+const inline = (s, en = false) => telDansTexte(esc(s)
   .replace(RE_PARTENAIRE, (m, label, id) => lienPartenaire(label, id, en))
   .replace(/\[([^\]]+)\]\((\/[^\s)]*|https:\/\/[^\s)]+)\)/g,
     (m, label, url) => (url.startsWith('/')
       ? `<a href="${url}">${label}</a>`
-      : `<a href="${url}" rel="noopener" target="_blank">${label}</a>`));
+      : `<a href="${url}" rel="noopener" target="_blank">${label}</a>`)));
 const inlineEn = (s) => inline(s, true);
 
 /* Un encadré cite un service (adresse, bouton) ou deux (champ services, 16/12/2026). */
@@ -372,7 +376,7 @@ function encadrePartenaire(e, en) {
 <h3>${esc(e.titre)}</h3>
 <ul>${e.verifications.map(v => `<li>${rendre(v)}</li>`).join('')}</ul>
 <p>${rendre(e.texte)}</p>
-${services.map(({ adresse, bouton, p }) => `<p class="ep-action"><a class="btn" href="/go/${adresse}/" rel="${p.remunere ? 'sponsored ' : ''}nofollow noopener" target="_blank" aria-describedby="ep-note-${p.id}">${esc(bouton)}</a> <span class="ep-note" id="ep-note-${p.id}">${en ? `At ${esc(p.nom)}, ${p.remunere ? 'paid link, ' : ''}opens in a new tab` : `Chez ${esc(p.nom)}, ${p.remunere ? 'lien rémunéré, ' : ''}nouvel onglet`}</span></p>`).join('\n')}
+${services.map(({ adresse, bouton, p }) => `<p class="ep-action"><a class="btn" href="/go/${adresse}/" rel="${p.remunere ? 'sponsored ' : ''}nofollow noopener" target="_blank" aria-describedby="ep-note-${p.id}">${esc(bouton)}</a> <span class="ep-note" id="ep-note-${p.id}">${en ? `At ${esc(p.nom)}, ${p.remunere ? 'paid link, ' : ''}opens in a new tab` : `Chez ${esc(p.nom)}, ${p.remunere ? 'lien rémunéré, ' : ''}nouvel onglet`}</span>${p.code ? ` <span class="ep-code">${en ? 'Promo code' : 'Code promo'} <strong>${esc(p.code.valeur)}</strong>, ${esc(en ? p.code.en : p.code.fr)}</span>` : ''}</p>`).join('\n')}
 </aside>`;
 }
 const remuneresDe = (g) => [...new Set(partenairesDe(g).filter(p => p.remunere).map(p => p.nom))];
@@ -1528,7 +1532,7 @@ function suiteBloc(g) {
   }).join('');
   return `<section class="suite" aria-labelledby="suite-t">
 <h2 id="suite-t">Et maintenant&nbsp;?</h2>
-<div class="grid">${cards}</div>
+<div class="grid grid-suite">${cards}</div>
 </section>`;
 }
 
@@ -1641,7 +1645,7 @@ for (const g of GUIDES) {
   <span class="page-head-icon">${icon(g.slug, t.c)}</span>
   <div>
     <p class="kicker">Guide pratique</p>
-    <h1>${esc(g.h1)}</h1>
+    ${h1Guide(g.h1)}
     <p class="lead">${esc(g.intro)}</p>
     <p class="maj">Mis à jour le ${dateFrOf(DATES_GUIDES.fr[g.slug].modifie)}</p>
   </div>
@@ -1808,7 +1812,7 @@ for (const g of EN.guides) {
   <span class="page-head-icon">${icon(g.frSlug, t.c)}</span>
   <div>
     <p class="kicker">Practical guide</p>
-    <h1>${esc(g.h1)}</h1>
+    ${h1Guide(g.h1)}
     <p class="lead">${esc(g.intro)}</p>
     <p class="maj">Updated ${dateEnOf(DATES_GUIDES.en[g.slug].modifie)}</p>
   </div>
@@ -1822,7 +1826,7 @@ ${mentionRemuneration(g, true)}${tldrBloc(g.tldr, true)}${sections}
 <section class="faq" id="faq"><h2>Frequently asked questions</h2>${faqHtml}</section>
 ${suiteCards ? `<section class="suite" aria-labelledby="suite-t">
 <h2 id="suite-t">What to read next</h2>
-<div class="grid">${suiteCards}</div>
+<div class="grid grid-suite">${suiteCards}</div>
 </section>` : ''}
 <p class="pills"><strong>En français&nbsp;:</strong> <a class="pill" href="${frUrl}" lang="fr" hreflang="fr">${esc(frGuide.h1.replace(/\s*:\s.*$/, ''))}</a></p>
 <section class="notice"><h2>Official sources</h2><ul class="sources">${srcHtml}</ul></section>
@@ -3831,6 +3835,8 @@ h2{font-size:clamp(1.32rem,2.2vw,1.55rem);line-height:1.25;font-weight:700;lette
 h3{font-size:1.08rem;line-height:1.35;font-weight:650}
 .lead{font-size:1.14rem;line-height:1.6;color:var(--gris);max-width:54ch}
 h1,h2,h3,.faq summary{text-wrap:pretty}
+@media(max-width:480px){h1.titre-long{font-size:1.5rem}}
+@media(max-width:375px){h1.titre-long{font-size:1.4rem}}
 .kicker{font-size:.8125rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--ttx,#2a6ca8);margin:0 0 .2rem}
 small{font-size:.8125rem}
 /* ---- Header ---- */
@@ -3922,6 +3928,8 @@ main:focus{outline:none}
 .card:hover .cta-label,.card:focus-visible .cta-label{background-size:100% 1.5px}
 .cta-arrow{display:inline-block;transition:transform .24s cubic-bezier(.34,1.4,.5,1)}
 .card:hover .cta-arrow,.card:focus-visible .cta-arrow,a:hover>.cta-arrow,a:focus-visible>.cta-arrow{transform:translateX(5px)}
+.grid-suite .card:last-child:nth-child(odd){grid-column:1/-1}
+.guide-body .pills>strong{flex-basis:100%}
 .grid-guides{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 .card-guide{display:flex;gap:14px;align-items:flex-start}
 /* Dans la grille des guides (accueil, hub), l'icône passe au-dessus du titre :
@@ -4121,7 +4129,7 @@ li a:not(.pill):not(.btn){vertical-align:top}
  * d'annuaire et légendes faisaient 26 à 58 % des mots sous 16 px. */
 html table.data,html .data small,html .maj,html .pill,html .dir-meta,html .dir-tags span,html .dir-links,html .dir-compte,html .cta-label,html .cta-arrow,html .carte-delais figcaption,html .dl-aide,html .outil-quoi li,html .diag-progress,html .search-inline{font-size:1rem}}
 .rappel-haut{margin:1.1rem 0 0}
-.guide-body .mention-remuneration{max-width:none}
+.guide-body .mention-remuneration,.guide-body .rappel,.guide-body .encadre-prive{max-width:none}
 .mention-remuneration{background:var(--fond2);border-left:4px solid var(--bleu2);border-radius:12px;padding:12px max(18px,calc(100% - 64ch)) 12px 18px;margin:0 0 1.4rem}
 .lien-remunere{color:var(--gris);white-space:nowrap}
 .encadre-prive{background:var(--surface);border:1px solid var(--bord);border-radius:12px;padding:18px 22px;margin:1.7rem 0;max-width:72ch}
@@ -4134,6 +4142,7 @@ html table.data,html .data small,html .maj,html .pill,html .dir-meta,html .dir-t
 .encadre-prive .ep-action+.ep-action{margin-top:20px}
 .encadre-prive:has(.ep-action+.ep-action) .btn{min-width:12.5rem}
 .encadre-prive .ep-note{font-size:.875rem;color:var(--gris)}
+.encadre-prive .ep-code{flex-basis:100%}
 @media(max-width:767px){.encadre-prive{padding:16px}.encadre-prive .ep-etiquette,.encadre-prive .ep-note{font-size:1rem}.encadre-prive .btn{width:100%}}
 /* Sommaire des annuaires groupés + intertitres de commune. */
 .dir-sommaire{margin:1.2rem 0 0}

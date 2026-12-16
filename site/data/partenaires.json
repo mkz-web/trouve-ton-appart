@@ -1,5 +1,5 @@
 {
-  "_lecture": "Services privés avec lesquels un accord est SIGNÉ, et eux seuls : tant que rien n'est signé, un service n'est ni nommé ni lié sur le site (décision de Mickaël du 14/12/2026). Chaque entrée porte id, nom, categorie, signeLe (AAAA-MM-JJ, obligatoire), site (adresse propre), destination (adresse suivie) ou adresses (une adresse suivie par emplacement : id commençant par celui du service, et destination), remunere, remunereDepuis et verifie. Les guides y renvoient par un lien [libellé](partenaire:id) ou par le champ encadre d'une section ; le build en tire les redirections /go/<id>/ (dist/_redirects, comptées par Cloudflare sans cookie) et la page /financement/. remunere passe à true quand destination porte notre identifiant d'affilié ; le lien affiche alors la mention et rel=sponsored. montreNoms vaut true quand le service nous montre le nom des personnes venues par notre lien : les guides, /financement/ et les mentions légales le disent alors d'eux-mêmes.",
+  "_lecture": "Services privés avec lesquels un accord est SIGNÉ, et eux seuls : tant que rien n'est signé, un service n'est ni nommé ni lié sur le site (décision de Mickaël du 14/12/2026). Chaque entrée porte id, nom, categorie, signeLe (AAAA-MM-JJ, obligatoire), site (adresse propre), destination (adresse suivie) ou adresses (une adresse suivie par emplacement : id commençant par celui du service, et destination), remunere, remunereDepuis et verifie. Les guides y renvoient par un lien [libellé](partenaire:id) ou par le champ encadre d'une section ; le build en tire les redirections /go/<id>/ (dist/_redirects, comptées par Cloudflare sans cookie) et la page /financement/. remunere passe à true quand destination porte notre identifiant d'affilié ; le lien affiche alors la mention et rel=sponsored. montreNoms vaut true quand le service nous montre le nom des personnes venues par notre lien : les guides, /financement/ et les mentions légales le disent alors d'eux-mêmes. code (facultatif) porte le code promo d'un service : il s'affiche sous son bouton dans chaque encadré.",
   "partenaires": [
     {
       "id": "cautioneo",
@@ -52,7 +52,12 @@
       "remunere": true,
       "remunereDepuis": "2026-12-16",
       "montreNoms": true,
-      "verifie": "2026-12-16"
+      "verifie": "2026-12-16",
+      "code": {
+        "valeur": "TROUVESMART",
+        "fr": "à saisir avant de payer : un mois offert (SmartGarant, décembre 2026)",
+        "en": "to enter before you pay: one month free (SmartGarant, December 2026)"
+      }
     }
   ]
 }
