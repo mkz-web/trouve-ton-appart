@@ -328,6 +328,7 @@ for (const p of PARTENAIRES.partenaires) {
   if (typeof p.remunere !== 'boolean') throw new Error(`partenaires.json : remunere doit valoir true ou false pour « ${p.id} »`);
   if (p.remunere && !/^\d{4}-\d{2}-\d{2}$/.test(p.remunereDepuis || '')) throw new Error(`partenaires.json : un partenaire rémunéré exige remunereDepuis (AAAA-MM-JJ) pour « ${p.id} »`);
   if (!p.remunere && p.remunereDepuis) throw new Error(`partenaires.json : remunereDepuis sans remunere pour « ${p.id} »`);
+  if (p.montreNoms !== undefined && typeof p.montreNoms !== 'boolean') throw new Error(`partenaires.json : montreNoms doit valoir true ou false pour « ${p.id} »`);
   PARTENAIRES_PAR_ID.set(p.id, p);
 }
 const RE_PARTENAIRE = /\[([^\]]+)\]\(partenaire:([a-z0-9-]+)\)/g;
@@ -347,25 +348,31 @@ const inline = (s, en = false) => esc(s)
       : `<a href="${url}" rel="noopener" target="_blank">${label}</a>`));
 const inlineEn = (s) => inline(s, true);
 
+/* Un encadré cite un service (adresse, bouton) ou deux (champ services, 16/12/2026). */
+const servicesEncadre = (e) => e.services || [{ adresse: e.adresse, bouton: e.bouton }];
 /* Partenaires rémunérés cités par un objet (guide entier) : alimente la
  * mention en tête de page. */
 const adressesDe = (g) => [...JSON.stringify(g).matchAll(RE_PARTENAIRE)].map(m => m[2])
-  .concat((g.sections || []).filter(s => s.encadre).map(s => s.encadre.adresse));
+  .concat((g.sections || []).filter(s => s.encadre).flatMap(s => servicesEncadre(s.encadre).map(x => x.adresse)));
 const partenairesDe = (g) => adressesDe(g).map(id => (ADRESSES.get(id) || {}).p).filter(Boolean);
 
 /* Encadré d'un service privé (champ encadre d'une section, 15/12/2026) : les
- * vérifications à faire avant de payer, puis un bouton. Rendu en fin de section.
+ * vérifications à faire avant de payer, puis un bouton par service. Rendu en fin de section.
  * Absent de llms-full.txt et de l'assistant, qui ne lisent que le texte du guide. */
 function encadrePartenaire(e, en) {
   const rendre = en ? inlineEn : inline;
-  const { remunere, nom } = ADRESSES.get(e.adresse).p;
-  const etiquette = en ? (remunere ? 'Private service, paid link' : 'Private service') : (remunere ? 'Service privé, lien rémunéré' : 'Service privé');
+  const services = servicesEncadre(e).map(s => ({ ...s, p: ADRESSES.get(s.adresse).p }));
+  const deux = services.length > 1;
+  const remunere = services.some(s => s.p.remunere);
+  const etiquette = en
+    ? (deux ? 'Private services' : 'Private service') + (remunere ? (deux ? ', paid links' : ', paid link') : '')
+    : (deux ? 'Services privés' : 'Service privé') + (remunere ? (deux ? ', liens rémunérés' : ', lien rémunéré') : '');
   return `<aside class="encadre-prive" aria-label="${etiquette}">
 <p class="ep-etiquette">${etiquette}</p>
 <h3>${esc(e.titre)}</h3>
 <ul>${e.verifications.map(v => `<li>${rendre(v)}</li>`).join('')}</ul>
 <p>${rendre(e.texte)}</p>
-<p class="ep-action"><a class="btn" href="/go/${e.adresse}/" rel="${remunere ? 'sponsored ' : ''}nofollow noopener" target="_blank" aria-describedby="ep-note">${esc(e.bouton)}</a> <span class="ep-note" id="ep-note">${en ? `At ${esc(nom)}, ${remunere ? 'paid link, ' : ''}opens in a new tab` : `Chez ${esc(nom)}, ${remunere ? 'lien rémunéré, ' : ''}nouvel onglet`}</span></p>
+${services.map(({ adresse, bouton, p }) => `<p class="ep-action"><a class="btn" href="/go/${adresse}/" rel="${p.remunere ? 'sponsored ' : ''}nofollow noopener" target="_blank" aria-describedby="ep-note-${p.id}">${esc(bouton)}</a> <span class="ep-note" id="ep-note-${p.id}">${en ? `At ${esc(p.nom)}, ${p.remunere ? 'paid link, ' : ''}opens in a new tab` : `Chez ${esc(p.nom)}, ${p.remunere ? 'lien rémunéré, ' : ''}nouvel onglet`}</span></p>`).join('\n')}
 </aside>`;
 }
 const remuneresDe = (g) => [...new Set(partenairesDe(g).filter(p => p.remunere).map(p => p.nom))];
@@ -374,9 +381,11 @@ function mentionRemuneration(g, en) {
   if (!noms.length) return '';
   const un = adressesDe(g).length === 1;
   const liste = noms.length === 1 ? noms[0] : noms.slice(0, -1).join(', ') + (en ? ' or ' : ' ou ') + noms[noms.length - 1];
+  const montrent = [...new Set(partenairesDe(g).filter(p => p.montreNoms).map(p => p.nom))];
+  const suivi = montrent.map(n => (en ? ` ${esc(n)} shows us the names of people who apply through our link and the progress of their application, so that we can invoice it.` : ` ${esc(n)} nous montre le nom des personnes qui déposent un dossier par notre lien et l'avancement de ce dossier, pour établir notre facture.`)).join('');
   return en
-    ? `<p class="mention-remuneration" role="note"><strong>This page contains ${un ? 'a paid link' : 'paid links'}.</strong> If you sign up with ${esc(liste)} through ${un ? 'this link' : 'a link marked as a paid link'}, the site receives a commission from that company. It changes neither our explanations nor the order in which we present the options. <a href="/financement/" lang="fr" hreflang="fr">How this site is funded (in French)</a>.</p>`
-    : `<p class="mention-remuneration" role="note"><strong>Cette page contient ${un ? 'un lien rémunéré' : 'des liens rémunérés'}.</strong> Si vous souscrivez chez ${esc(liste)} par ${un ? 'ce lien' : 'un lien marqué «&nbsp;lien rémunéré&nbsp;»'}, le site perçoit une commission versée par ce service. Elle ne change ni nos explications ni l'ordre dans lequel nous présentons les solutions. <a href="/financement/">Comment ce site se finance</a>.</p>`;
+    ? `<p class="mention-remuneration" role="note"><strong>This page contains ${un ? 'a paid link' : 'paid links'}.</strong> If you sign up with ${esc(liste)} through ${un ? 'this link' : 'a link marked as a paid link'}, the site receives a commission from that company.${suivi} The commission changes neither our explanations nor the order in which we present the options. <a href="/financement/" lang="fr" hreflang="fr">How this site is funded (in French)</a>.</p>`
+    : `<p class="mention-remuneration" role="note"><strong>Cette page contient ${un ? 'un lien rémunéré' : 'des liens rémunérés'}.</strong> Si vous souscrivez chez ${esc(liste)} par ${un ? 'ce lien' : 'un lien marqué «&nbsp;lien rémunéré&nbsp;»'}, le site perçoit une commission versée par ce service.${suivi} La commission ne change ni nos explications ni l'ordre dans lequel nous présentons les solutions. <a href="/financement/">Comment ce site se finance</a>.</p>`;
 }
 
 /* Gardes des liens partenaires (fail-closed). */
@@ -398,10 +407,21 @@ for (const [g, langue] of GUIDES.map(x => [x, 'fr']).concat(EN.guides.map(x => [
    * permis, le recommander ou comparer son prix ne l'est pas (L511-1). */
   if (encadres.length > 1) throw new Error(`guide ${g.slug} : un seul encadré de service privé par page`);
   for (const e of encadres) {
-    for (const champ of ['titre', 'texte', 'bouton']) if (typeof e[champ] !== 'string' || !e[champ]) throw new Error(`guide ${g.slug} : encadré sans ${champ}`);
+    for (const champ of ['titre', 'texte']) if (typeof e[champ] !== 'string' || !e[champ]) throw new Error(`guide ${g.slug} : encadré sans ${champ}`);
+    if (e.services && (e.adresse || e.bouton)) throw new Error(`guide ${g.slug} : encadré avec services, ou adresse et bouton, pas les deux`);
+    if (e.services && (!Array.isArray(e.services) || e.services.length !== 2)) throw new Error(`guide ${g.slug} : le champ services d'un encadré porte deux services`);
+    for (const s of servicesEncadre(e)) if (typeof s.bouton !== 'string' || !s.bouton) throw new Error(`guide ${g.slug} : encadré sans bouton`);
+    /* Ordre alphabétique promis au lecteur par /financement/ : tenu ici, pas par la rédaction. */
+    const noms = servicesEncadre(e).map(s => ADRESSES.get(s.adresse).p.nom);
+    if (noms.length === 2 && noms[0].localeCompare(noms[1], 'fr') >= 0) throw new Error(`guide ${g.slug} : encadré à citer par ordre alphabétique, deux services différents (${noms.join(', ')})`);
+    /* Dans la prose aussi : l'ordre des noms, et aucun service oublié ou ajouté. */
+    const places = noms.map(n => e.texte.indexOf(n));
+    if (places.some(x => x < 0) || (noms.length === 2 && places[0] > places[1])) throw new Error(`guide ${g.slug} : le texte de l'encadré doit nommer ses services, par ordre alphabétique`);
+    const autre = PARTENAIRES.partenaires.find(p => !noms.includes(p.nom) && JSON.stringify(e).includes(p.nom));
+    if (autre) throw new Error(`guide ${g.slug} : encadré qui nomme ${autre.nom} sans son bouton`);
     if (!Array.isArray(e.verifications) || !e.verifications.length) throw new Error(`guide ${g.slug} : encadré sans vérifications`);
     const texte = JSON.stringify(e);
-    if (texte.includes('partenaire:')) throw new Error(`guide ${g.slug} : le seul lien de service privé d'un encadré est son bouton`);
+    if (texte.includes('partenaire:')) throw new Error(`guide ${g.slug} : les seuls liens de service privé d'un encadré sont ses boutons`);
     const interdit = texte.match(/meilleur|moins cher|n° ?1|recommand|idéal|\bbest\b|cheap|recommend|[€%]/i);
     if (interdit) throw new Error(`guide ${g.slug} : « ${interdit[0]} » dans un encadré de service privé (ni superlatif, ni recommandation, ni prix)`);
   }
@@ -3528,7 +3548,7 @@ const HTML_404 = layout({
 <p><strong>Directeur de la publication</strong> : Mickaël Leclerc, représentant légal.</p>
 <p><strong>Contact</strong> : <a href="mailto:mickael@trouve-ton-appart.fr">mickael@trouve-ton-appart.fr</a></p>
 <p><strong>Hébergement</strong> : Cloudflare Pages, Cloudflare Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis.</p>
-<p id="donnees-personnelles"><strong>Données personnelles</strong> : ce site ne collecte aucune donnée personnelle en dehors de la mesure d'audience soumise à votre consentement (voir <a href="#cookies">la section sur les cookies</a>), et ne dépose aucun cookie sans votre accord. Ce que vous saisissez dans nos outils ne quitte pas votre navigateur${ASSISTANT_IA ? ', sauf les questions que vous choisissez d\'envoyer à l\'IA (voir <a href="#assistant">la section sur l\'assistant</a>)' : ''}. Pour exercer vos droits (accès, rectification, effacement, retrait du consentement), écrivez à <a href="mailto:mickael@trouve-ton-appart.fr">mickael@trouve-ton-appart.fr</a>.</p>
+<p id="donnees-personnelles"><strong>Données personnelles</strong> : ce site ne collecte aucune donnée personnelle en dehors de la mesure d'audience soumise à votre consentement (voir <a href="#cookies">la section sur les cookies</a>), et ne dépose aucun cookie sans votre accord. Ce que vous saisissez dans nos outils ne quitte pas votre navigateur${ASSISTANT_IA ? ', sauf les questions que vous choisissez d\'envoyer à l\'IA (voir <a href="#assistant">la section sur l\'assistant</a>)' : ''}.${PARTENAIRES.partenaires.some(p => p.montreNoms) ? ` Un cas à part&nbsp;: si vous déposez un dossier chez ${PARTENAIRES.partenaires.filter(p => p.montreNoms).map(p => esc(p.nom)).join(' ou ')} par un de nos liens, ce service nous montre votre nom, votre prénom et l'avancement de ce dossier dans son espace partenaire. Nous les consultons uniquement pour <a href="/financement/">facturer notre commission</a>, sur la base de notre intérêt légitime, et vous pouvez vous y opposer.` : ''} Pour exercer vos droits (accès, rectification, effacement, retrait du consentement), écrivez à <a href="mailto:mickael@trouve-ton-appart.fr">mickael@trouve-ton-appart.fr</a>.</p>
 <p><strong>Nature du service</strong> : ${esc(SITE.name)} est un service d'information et d'orientation : nos <a href="/guides/">guides pratiques</a> expliquent les dispositifs, nos <a href="/annuaire/">annuaires</a> listent des adresses issues de données publiques. Les candidatures et démarches s'effectuent exclusivement sur les sites officiels et plateformes tierces vers lesquels nous renvoyons ; nous ne sommes ni bailleur, ni agent immobilier, ni intermédiaire de transaction. Qui paie le site et quels liens peuvent lui rapporter une commission&nbsp;: voir <a href="/financement/">comment ce site se finance</a>.</p>
 ${ASSISTANT_ACTIF && !ASSISTANT_IA ? `<h2 id="assistant">Fenêtre d'aide</h2>
 <p>La fenêtre «&nbsp;Besoin d'aide&nbsp;?&nbsp;» est un parcours guidé, sans intelligence artificielle. Les situations, le délai par commune et les plafonds de ressources sont calculés dans votre navigateur&nbsp;: rien de ce que vous y choisissez ou saisissez n'est envoyé ni conservé. Vos avis «&nbsp;oui&nbsp;» ou «&nbsp;non&nbsp;» sont comptés sans identité.</p>
@@ -3569,11 +3589,11 @@ ${ASSISTANT_ACTIF && !ASSISTANT_IA ? `<h2 id="assistant">Fenêtre d'aide</h2>
   const lignes = PARTENAIRES.partenaires.map(p => {
     const ou = citations(p.id);
     return { p, ou };
-  }).filter(x => x.ou.length);
+  }).filter(x => x.ou.length).sort((x, y) => x.p.nom.localeCompare(y.p.nom, 'fr'));
   const remuneres = lignes.filter(x => x.p.remunere);
   const verifie = PARTENAIRES.partenaires.map(p => p.verifie).sort().pop();
   const etat = remuneres.length
-    ? `À ce jour, ${remuneres.length === 1 ? 'un service nous rémunère' : `${remuneres.length} services nous rémunèrent`} : ${remuneres.map(x => esc(x.p.nom)).join(', ')}.`
+    ? `À ce jour, ${remuneres.length === 1 ? 'un service nous rémunère' : `${['', '', 'deux', 'trois', 'quatre'][remuneres.length] || remuneres.length} services nous rémunèrent`} : ${remuneres.map(x => esc(x.p.nom)).join(', ').replace(/, ([^,]+)$/, ' et $1')}.`
     : "À ce jour, aucun de ces liens n'est rémunéré : nous ne percevons aucune commission.";
   // Sans accord signé, la page décrit la règle sans promettre ni nommer personne.
   const servicesPrives = lignes.length
@@ -3583,7 +3603,7 @@ ${ASSISTANT_ACTIF && !ASSISTANT_IA ? `<h2 id="assistant">Fenêtre d'aide</h2>
 <p>Certains services rémunèrent les sites qui leur envoient des clients&nbsp;: une commission, versée par le service quand un lecteur souscrit. Si nous signons un jour un tel accord, le lien portera la mention «&nbsp;lien rémunéré&nbsp;», la page l'annoncera en tête et le service figurera ici, avec la date de début.</p>`;
   /* Une liste et non un tableau : à 360 px, le tableau cachait la colonne « lien
    * rémunéré », la seule que le lecteur vient chercher. */
-  const tableau = lignes.length ? `<ul>${lignes.map(({ p, ou }) => `<li><strong>${esc(p.nom)}</strong>, ${esc(p.categorie.toLowerCase())}&nbsp;: ${p.remunere ? `lien rémunéré depuis le ${dateFrOf(p.remunereDepuis)}` : 'lien non rémunéré'}. Cité dans nos guides ${ou.join(', ')}.</li>`).join('')}</ul>` : '';
+  const tableau = lignes.length ? `<ul>${lignes.map(({ p, ou }) => `<li><strong>${esc(p.nom)}</strong>, ${esc(p.categorie.toLowerCase())}&nbsp;: ${p.remunere ? `lien rémunéré depuis le ${dateFrOf(p.remunereDepuis)}` : 'lien non rémunéré'}. Cité dans nos guides ${ou.join(', ')}.${p.montreNoms ? ' Ce service nous montre le nom, le prénom et l\'avancement du dossier des personnes qui déposent une demande par notre lien. Nous ne nous en servons que pour établir nos factures.' : ''}</li>`).join('')}</ul>` : '';
   const content = `
 <nav class="breadcrumb"><a href="/">Accueil</a> › Comment ce site se finance</nav>
 <h1>Comment ce site se finance</h1>
@@ -3605,7 +3625,7 @@ ${tableau}
 <li><strong>Le contenu.</strong> Aucun service ne rédige, ne relit ni ne paie nos guides. Nous ne publions ni article sponsorisé ni avis payé.</li>
 <li><strong>Les pages d'urgence et de recours.</strong> Aucun lien vers un service privé sur nos guides d'urgence et de recours&nbsp;: <a href="/guides/siao-115-hebergement-urgence/">115 et SIAO</a>, <a href="/guides/recours-dalo/">recours DALO</a>, <a href="/guides/fonds-solidarite-logement/">fonds de solidarité pour le logement</a>, <a href="/guides/demande-logement-social/">demande de logement social</a>.</li>
 <li><strong>Le classement des offres payantes.</strong> Nous expliquons comment fonctionne un garant payant&nbsp;; nous ne classons pas les offres et ne comparons pas leurs prix.</li>
-<li><strong>Vos données.</strong> Ce que vous saisissez dans nos <a href="/outils/">outils</a> ne quitte pas votre navigateur. Nous ne collectons aucune coordonnée et n'en transmettons à personne.</li>
+<li><strong>Vos données.</strong> Ce que vous saisissez dans nos <a href="/outils/">outils</a> ne quitte pas votre navigateur. Nous ne vous demandons aucune coordonnée et n'en transmettons à personne.${lignes.some(x => x.p.montreNoms) ? ` En revanche, si vous déposez un dossier chez ${lignes.filter(x => x.p.montreNoms).map(x => esc(x.p.nom)).join(' ou ')} par notre lien, ce service nous montre votre nom.` : ''}</li>
 </ul>
 </section>
 <section>
@@ -4110,6 +4130,8 @@ html table.data,html .data small,html .maj,html .pill,html .dir-meta,html .dir-t
 .encadre-prive p{margin:0 0 1rem;max-width:62ch}
 .encadre-prive .ep-action{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0}
 .encadre-prive .btn{text-align:center}
+.encadre-prive .ep-action+.ep-action{margin-top:20px}
+.encadre-prive:has(.ep-action+.ep-action) .btn{min-width:12.5rem}
 .encadre-prive .ep-note{font-size:.875rem;color:var(--gris)}
 @media(max-width:767px){.encadre-prive{padding:16px}.encadre-prive .ep-etiquette,.encadre-prive .ep-note{font-size:1rem}.encadre-prive .btn{width:100%}}
 /* Sommaire des annuaires groupés + intertitres de commune. */

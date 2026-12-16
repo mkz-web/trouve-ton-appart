@@ -454,20 +454,28 @@
         ],
         "bullets": [
           "les [agents publics](/guides/logement-fonctionnaire/) de plus de 30 ans, que Visale ne couvre plus hors bail mobilité ;",
-          "les indépendants, les retraités et les demandeurs d'emploi de plus de 30 ans, hors bail mobilité ;",
+          "les indépendants, les retraités et les demandeurs d'emploi de plus de 30 ans, hors bail mobilité (certaines sociétés refusent les personnes au chômage ou au RSA : posez la question avant de monter un dossier) ;",
           "les salariés du privé de plus de 30 ans, en poste depuis plus de 6 mois, sans mutation récente, et qui gagnent plus de 1 710 € net par mois ;",
           "les locataires dont le loyer dépasse le plafond Visale de la commune ou la moitié de leurs ressources."
         ],
         "encadre": {
-          "adresse": "cautioneo-garant-payant",
           "titre": "Avant de payer un garant, trois vérifications",
           "verifications": [
             "Le propriétaire : a-t-il le droit de vous demander un garant payant ? Non s'il est une société ou s'il est assuré contre les loyers impayés, sauf les exceptions ci-dessus.",
             "Son accord : demandez-lui, ou à l'agence, s'il accepte un garant payant. Rien ne l'y oblige.",
             "La sortie : lisez la durée d'engagement et les frais de résiliation avant de signer."
           ],
-          "texte": "Cautioneo est l'une des sociétés qui proposent ce service. La simulation en ligne et l'accord de garantie sont gratuits, et l'accord est valable 2 mois (Cautioneo, décembre 2026) : vous pouvez l'obtenir avant les visites.",
-          "bouton": "Faire la simulation gratuite"
+          "texte": "Cautioneo et SmartGarant proposent ce service, parmi d'autres sociétés ; ils sont cités par ordre alphabétique. Chacun étudie votre dossier selon ses propres critères : lisez son contrat avant de payer.",
+          "services": [
+            {
+              "adresse": "cautioneo-garant-payant",
+              "bouton": "Voir Cautioneo"
+            },
+            {
+              "adresse": "smartgarant-garant-payant",
+              "bouton": "Voir SmartGarant"
+            }
+          ]
         }
       },
       {
@@ -514,6 +522,7 @@
         ],
         "bullets": [
           "Quel est le total de la première année, frais de dossier et de signature compris ? Y a-t-il une cotisation minimale ? Combien coûte la résiliation ?",
+          "Si vous partez avant la fin de l'année payée, combien de temps avez-vous pour demander un remboursement, et quelle somme la société garde-t-elle ?",
           "Les dégradations sont-elles couvertes, ou seulement les loyers et les charges ? Dans les deux cas, les réparations restent à votre charge.",
           "Un proche est-il demandé, et peut-il avoir à rembourser ? C'est parfois le cas pour les étudiants.",
           "Que se passe-t-il si vous déménagez ? La garantie est attachée à un logement et ne suit pas automatiquement dans le suivant.",
