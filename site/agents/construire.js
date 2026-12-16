@@ -2,7 +2,7 @@
  * Outils WebMCP du site : balises d'essai des pages et fichiers servis. Appelé par build.js, jamais seul.
  * Runtime : Node >= 14. Dépendances : aucune.
  *
- * ecrire() dépose /agents/*.js (sans leurs commentaires) et /data/agents.json, qui ne contient aucun fait écrit à la
+ * ecrire() dépose /agents/*.js (sans leurs commentaires), /.well-known/ard.json (annonce du connecteur) et /data/agents.json, qui ne contient aucun fait écrit à la
  * main : titres, essentiels et questions viennent des guides, titres et résumés des autres pages sont lus dans leur
  * HTML, quartiers et période viennent de la grille des loyers.
  */
@@ -85,8 +85,29 @@ function ecrire({ dist, guides, guidesEn, dates, dateFr, dateEn, encadrement, pe
   fs.writeFileSync(path.join(dist, 'data', 'agents.json'), JSON.stringify({ pages, synonymes: config.synonymes, quartiers, encadrement: { finIso, pendant, apres } }));
   const sansBlocs = (t) => t.replace(/\r\n/g, '\n').replace(/^[ \t]*\/\*[\s\S]*?\*\/[ \t]*\n?/gm, '').replace(/^[ \t]*\/\/.*\n/gm, '');
   fs.mkdirSync(path.join(dist, 'agents'), { recursive: true });
-  for (const f of ['webmcp', 'catalogue', 'outils']) fs.writeFileSync(path.join(dist, 'agents', f + '.js'), sansBlocs(fs.readFileSync(path.join(__dirname, f + '.mjs'), 'utf8')).split('.mjs"').join('.js"'));
+  for (const f of ['webmcp', 'catalogue', 'outils', 'pied']) fs.writeFileSync(path.join(dist, 'agents', f + '.js'), sansBlocs(fs.readFileSync(path.join(__dirname, f + '.mjs'), 'utf8')).split('.mjs"').join('.js"'));
   console.log(`Outils pour agents (WebMCP) : ${pages.length} pages cherchables, ${Object.keys(quartiers).length} quartiers.`);
 }
 
-module.exports = { balisesEssai, ecrire };
+/* Annonce du connecteur aux annuaires d'agents. À part : serveur.mjs et catalogue.mjs sont des modules, lus en différé. */
+async function annoncer(dist) {
+  const [{ annonceArd }, { OUTILS }] = await Promise.all([import('./serveur.mjs'), import('./catalogue.mjs')]);
+  fs.mkdirSync(path.join(dist, '.well-known'), { recursive: true });
+  fs.writeFileSync(path.join(dist, '.well-known', 'ard.json'), JSON.stringify(annonceArd(OUTILS), null, 2) + '\n');
+}
+
+/* Champ « Trouver un guide » de chaque pied de page. Sans JavaScript, il ouvre la recherche du site. */
+const CHAMP = {
+  fr: { libelle: 'Trouver un guide', exemple: 'Ex. : je n’ai pas de garant', bouton: 'Chercher', outil: 'Trouve les guides du site qui répondent à une question de logement en Île-de-France et affiche leurs liens. Rien n\'est envoyé.', champ: 'La question ou le sujet, avec les mots de la personne.' },
+  en: { libelle: 'Find a guide', exemple: 'E.g. I have no guarantor', bouton: 'Search', outil: 'Finds the housing guides of this site (Paris region) that answer a question and shows their links. Nothing is sent.', champ: 'The question or topic, in the words of the person.' },
+};
+const champGuide = (langue) => { const c = CHAMP[langue]; return `
+  <form class="container foot-recherche" action="/recherche/" method="get" data-clarity-mask="true" toolname="trouver_un_guide" tooldescription="${c.outil}" toolautosubmit>
+    <label for="foot-q">${c.libelle}</label>
+    <div class="foot-ligne"><input id="foot-q" name="q" type="search" maxlength="300" autocomplete="off" placeholder="${c.exemple}" toolparamdescription="${c.champ}"><button type="submit" class="btn">${c.bouton}</button></div>
+    <div class="foot-reponse" role="status"></div>
+  </form>`; };
+const CHAMP_JS = `
+<script>document.querySelector('.foot-recherche').addEventListener('submit',function(e){e.preventDefault();var f=e.target,r=import('/agents/pied.js').then(function(m){return m.repondre(f)}).catch(function(){f.submit()});if(e.agentInvoked&&e.respondWith)e.respondWith(r)})</script>`;
+
+module.exports = { annoncer, champGuide, CHAMP_JS, balisesEssai, ecrire };

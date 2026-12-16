@@ -34,8 +34,8 @@ const SABOTAGES = [
   ["détresse cherchée comme un guide", "agents/outils.mjs", "const type = urgenceDe(question);", "const type = null;", "rend d'abord le 115"],
   ["trace technique rendue", "agents/outils.mjs", "return refus(`Données illisibles pour le moment.", "return refus(e.message + ` Données illisibles pour le moment.", "quelle page ouvrir"],
   ["adresse morte", "agents/outils.mjs", "${SITE}/guides/demande-logement-social/`;", "${SITE}/guides/demande-logement/`;", "existent, ancres comprises"],
-  ["insécables rendues", "agents/outils.mjs", 'borner(r.texte.replace(INSECABLES, " "))', "borner(r.texte)", "réponse entière"],
-  ["réponse sans plafond de longueur", "agents/outils.mjs", "if (texte.length > SORTIE_MAX) texte =", "if (false) texte =", "réponse entière"],
+  ["insécables rendues", "agents/outils.mjs", 'borner(r.texte.replace(INSECABLES, " "), acces.max)', "borner(r.texte, acces.max)", "réponse entière"],
+  ["réponse sans plafond de longueur", "agents/outils.mjs", "if (texte.length > (acces.max || SORTIE_MAX)) texte =", "if (false) texte =", "réponse entière"],
   ["mesure sans accord", "agents/webmcp.mjs", '.c === "granted"', '.c !== "granted"', "rien après un refus"],
   ["question envoyée à la mesure", "agents/webmcp.mjs", "compter(o.name);", "compter(o.name + JSON.stringify(entree));", "rien d'autre"],
   ["outils gardés après un refus", "agents/webmcp.mjs", "controleur.abort();", "", "retire tous les outils"],
@@ -47,15 +47,32 @@ const SABOTAGES = [
   ["recherche sans noms d'usage", "agents/outils.mjs", 'p.titre + " " + (p.noms || []).join(" ")', 'p.url.slice(0, 1)', "questions"],
 ];
 
+SABOTAGES.push(
+  ["connecteur au petit budget", "../functions/mcp/index.js", "    max: REPONSE_MAX,\n", "    max: 600,\n", "au moins aussi complet"],
+  ["question journalisée", "../functions/mcp/index.js", "outil: nom,", "outil: nom, entree,", "journal sans question"],
+  ["données lues hors du dossier publié", "../functions/mcp/index.js", "new URL(chemin, request.url)", 'new URL("/api" + chemin, request.url)', "ne lit que"],
+  ["carte vers une autre adresse", "agents/serveur.mjs", 'type: "streamable-http", url: ADRESSE_MCP', 'type: "streamable-http", url: SITE', "mène au connecteur"],
+  ["liens retirés hors du navigateur", "agents/outils.mjs", "(acces.max || SORTIE_MAX)", "SORTIE_MAX - 900", "ne retire aucun lien"],
+  ["détresse cherchée dans le champ", "agents/outils.mjs", "if (type) return { type, urgence:", "if (0) return { type, urgence:", "pas des guides"],
+  ["langue de la page ignorée", "agents/outils.mjs", "p.langue === langue)", "p.langue !== langue)", "dans la langue"],
+  ["plus de trois pages", "agents/outils.mjs", ": l).slice(0, 3)", ": l).slice(0, 9)", "trois pages au plus"],
+  ["numéros non cliquables", "agents/pied.mjs", "appels.includes(bout) ?", "false ?", "d'un toucher"],
+  ["typographie brute", "agents/pied.mjs", "const typo = (t) => t.replace", "const typo = (t) => t; const typoSansEffet = (t) => t.replace", "apostrophes courbes"],
+  ["question vide cherchée", "agents/pied.mjs", "if (!question)", "if (false)", "question vide"],
+  ["recherche complète oubliée", "agents/pied.mjs", '"/recherche/?q=" +', '"/recherche/#" +', "recherche complète"],
+);
+
 const copie = fs.mkdtempSync(path.join(os.tmpdir(), "saboter-agents-"));
-const jouer = () => spawnSync(process.execPath, [path.join(ICI, "banc.mjs"), "--questions", "--racine=" + copie], { encoding: "utf8" });
+const site = path.join(copie, "site");
+const jouer = () => spawnSync(process.execPath, [path.join(ICI, "banc.mjs"), "--questions", "--racine=" + site], { encoding: "utf8" });
 let passes = 0;
 try {
-  for (const d of ["agents", "assistant", "data", "dist"]) fs.cpSync(path.join(SITE, d), path.join(copie, d), { recursive: true });
+  for (const d of ["agents", "assistant", "data", "dist"]) fs.cpSync(path.join(SITE, d), path.join(site, d), { recursive: true });
+  fs.cpSync(path.join(SITE, "..", "functions", "mcp"), path.join(copie, "functions", "mcp"), { recursive: true });
   const temoin = jouer();
   if (temoin.status !== 0) { console.error("Témoin rouge, aucun sabotage ne prouverait rien :\n" + temoin.stdout + temoin.stderr); process.exitCode = 1; }
   else for (const [nom, fichier, ancre, neuf, attendu] of SABOTAGES) {
-    const f = path.join(copie, fichier), sain = fs.readFileSync(f, "utf8");
+    const f = path.join(site, fichier), sain = fs.readFileSync(f, "utf8");
     const n = sain.split(ancre).length - 1;
     if (n !== 1) { console.log(`ANCRE vue ${n} fois : ${nom}`); passes++; continue; }
     fs.writeFileSync(f, sain.replace(ancre, () => neuf));

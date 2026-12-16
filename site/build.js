@@ -641,7 +641,7 @@ const AGENTS = require('./agents/construire.js');
 const WEBMCP_PUBLIC = true;
 const WEBMCP = WEBMCP_PUBLIC && ASSISTANT_ACTIF && !!ENCADREMENT;
 const WEBMCP_ESSAI = WEBMCP ? AGENTS.balisesEssai(read('webmcp.json').jetons, SITE.baseUrl) : '';
-const WEBMCP_JS = WEBMCP ? `
+const WEBMCP_JS = WEBMCP ? AGENTS.CHAMP_JS + `
 <script type="module">if("modelContext"in document)import("/agents/webmcp.js").then(m=>m.demarrer()).catch(()=>{})</script>` : '';
 const ASSISTANT_LANCEUR = ASSISTANT_ACTIF ? `
 <button type="button" class="aide-lanceur" id="aide-lanceur" aria-haspopup="dialog" aria-expanded="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11.5L12 4l8.5 7.5M6 9.5V20h12V9.5"/><path d="M10 12.6a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9M12 17.6v.1"/></svg><span>Besoin d'aide&nbsp;?</span></button>
@@ -982,7 +982,7 @@ ${SPECULATION}
 ${content}
 </main>
 <svg class="roofline" viewBox="0 0 640 22" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path fill="#1c2733" d="M0 22V13h26l7-7 7 7h46V7h34l9-5 9 5h50v7h38l11-9 11 9h56V6h42l8-6 8 6h46v9h40l9-7 9 7h52V8h38l9-6 9 6h66v14z"/></svg>
-<footer class="site-footer">
+<footer class="site-footer">${WEBMCP ? AGENTS.champGuide('fr') : ''}
   <div class="container footer-grid">
     <div>
       <p class="footer-brand">${esc(SITE.name)}</p>
@@ -1083,7 +1083,7 @@ ${SPECULATION}
 ${content}
 </main>
 <svg class="roofline" viewBox="0 0 640 22" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path fill="#1c2733" d="M0 22V13h26l7-7 7 7h46V7h34l9-5 9 5h50v7h38l11-9 11 9h56V6h42l8-6 8 6h46v9h40l9-7 9 7h52V8h38l9-6 9 6h66v14z"/></svg>
-<footer class="site-footer">
+<footer class="site-footer">${WEBMCP ? AGENTS.champGuide('en') : ''}
   <div class="container footer-grid">
     <div>
       <p class="footer-brand">${esc(SITE.name)}</p>
@@ -3525,6 +3525,7 @@ ${ASSISTANT_ACTIF && !ASSISTANT_IA ? `<h2 id="assistant">Fenêtre d'aide</h2>
 <p>La fenêtre «&nbsp;Besoin d'aide&nbsp;?&nbsp;» est un parcours guidé, sans intelligence artificielle. Les situations, le délai par commune et les plafonds de ressources sont calculés dans votre navigateur&nbsp;: rien de ce que vous y choisissez ou saisissez n'est envoyé ni conservé. Vos avis «&nbsp;oui&nbsp;» ou «&nbsp;non&nbsp;» sont comptés sans identité.</p>
 ` : ''}${WEBMCP ? `<h2 id="agents">Agent IA de votre navigateur</h2>
 <p>Certains navigateurs intègrent un agent, une intelligence artificielle qui lit les pages à votre place. Ce site lui propose quatre outils en lecture seule&nbsp;: délai d'un logement social, plafonds de ressources, loyer plafonné à Paris et recherche d'un guide. Le calcul se fait dans votre navigateur, et ni votre question ni la réponse ne nous sont transmises. L'agent, lui, dépend de l'éditeur que vous avez choisi&nbsp;: ce que vous lui écrivez et les réponses qu'il lit relèvent de ses propres règles. Si vous avez accepté la mesure d'audience, seul le nom de l'outil utilisé est compté.</p>
+<p>Les mêmes outils existent en connecteur, à l'adresse <code class="adresse-mcp">https://trouve-ton-appart.fr/mcp</code>, pour les personnes qui l'ajoutent à leur assistant (Claude, ChatGPT). Dans ce cas seulement, la question arrive à notre hébergeur, Cloudflare, qui calcule la réponse&nbsp;: nous ne gardons ni la question ni la réponse, seulement le nom de l'outil et la durée du calcul. Ne donnez ni nom, ni adresse, ni numéro de dossier&nbsp;: aucun outil n'en a besoin.</p>
 ` : ''}${ASSISTANT_IA ? `<h2 id="assistant">Assistant et intelligence artificielle</h2>
 <p>La fenêtre «&nbsp;Besoin d'aide&nbsp;?&nbsp;» fonctionne de deux façons. Les situations, le délai par commune et les plafonds de ressources sont calculés dans votre navigateur&nbsp;: rien n'est envoyé. Les questions libres, elles, ne partent qu'après votre accord, demandé avant la première question et oublié dès que vous quittez la page. Vous pouvez le retirer à tout moment par le lien «&nbsp;Arrêter l'IA&nbsp;» placé sous chaque réponse.</p>
 <p>Votre question, le fil de la conversation et l'adresse de la page consultée sont alors transmis par notre hébergeur, Cloudflare, à <strong>Anthropic</strong> (Anthropic Ireland, Limited), qui fournit l'intelligence artificielle Claude. Les questions à l'IA sont réservées aux personnes de 18 ans et plus&nbsp;: la fenêtre le demande avant la première question. Le traitement repose sur votre consentement, qui couvre aussi ce que vous choisiriez d'écrire sur votre santé ou votre situation. Nous vous demandons de ne pas donner de nom, d'adresse ni de numéro de dossier&nbsp;; les adresses e-mail, les numéros de téléphone et les longs numéros sont retirés par notre serveur avant l'envoi à Anthropic.</p>
@@ -4156,7 +4157,22 @@ body:has(.consent:not([hidden])) .guide-toc{position:static;max-height:none}
 /* ---- Footer ---- */
 .roofline{display:block;width:100%;height:22px;margin-top:3.5rem}
 .site-footer{background:linear-gradient(180deg,#1c2733,#16202a);color:#cdd6de;margin-top:0;padding:2.4rem 0 1rem;font-size:.88rem}
-.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+${WEBMCP ? `/* Champ « Trouver un guide » : la réponse s'affiche dessous, sans quitter la page. */
+.adresse-mcp{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+.foot-recherche{margin-bottom:2.4rem}
+.foot-recherche label{display:block;color:#fff;font-weight:700;font-size:1.05rem;margin-bottom:.5rem}
+.foot-ligne{display:flex;flex-wrap:wrap;gap:10px;max-width:560px}
+.foot-ligne input{flex:1 1 220px;min-width:0;min-height:48px;padding:10px 14px;font:inherit;font-size:1rem;color:var(--encre);background:#fff;border:2px solid #fff;border-radius:12px}
+.foot-ligne input::placeholder{color:#5b6672;opacity:1}
+.foot-ligne .btn{border:2px solid #fff;background:transparent;min-height:48px;font-family:inherit;cursor:pointer;box-shadow:none}
+.foot-ligne .btn:hover{background:#fff;color:#1c2733}
+.foot-ligne :focus-visible{outline:3px solid #9fc1e0;outline-offset:2px}
+.foot-reponse{max-width:72ch;font-size:1rem}
+.foot-reponse p{margin:.8rem 0 0}
+.site-footer .foot-reponse ul{margin:.9rem 0 0}
+.site-footer .foot-reponse a{display:inline-block;padding:.35rem 0;text-decoration:underline;text-underline-offset:3px}
+.site-footer .foot-reponse a[href^="tel:"],.site-footer .foot-reponse a[href^="sms:"]{display:inline;padding:0;color:#fff;font-weight:700}
+` : ''}.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
 /* La longue liste des guides passe sur deux colonnes : seule, elle laissait un
  * grand vide sous les deux autres groupes (vu au contrôle design). */
 .site-footer .foot-guides li{break-inside:avoid;margin:0;padding:.19rem 0}
@@ -4935,6 +4951,7 @@ if (WEBMCP) AGENTS.ecrire({
   dist: DIST, guides: GUIDES, guidesEn: EN.guides, dates: DATES_GUIDES, dateFr: dateFrOf, dateEn: dateEnOf, encadrement: ENCADREMENT,
   pendant: encadrementAvertissement(false), apres: encadrementAvertissement(true), finIso: ENCADREMENT_VIGUEUR.finIso,
 });
+if (WEBMCP) AGENTS.annoncer(DIST).catch((e) => { console.error('Annonce ard.json non écrite : ' + e.message); process.exit(1); });
 
 /* Garde de sortie : la syntaxe source partenaire:id ne doit survivre dans
  * aucun fichier servi (page, llms-full.txt, index de recherche…).

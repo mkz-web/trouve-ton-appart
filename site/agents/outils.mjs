@@ -4,7 +4,8 @@
  * Runtime : navigateur, ou Node >= 18 pour le banc. Dépendances : aucune.
  *
  * Le navigateur n'applique pas le schéma des paramètres : chaque entrée est vérifiée ici, et un refus dit quoi donner.
- * acces.json(chemin) rend un fichier JSON du site ; acces.maintenant() la date du jour (le banc la fixe).
+ * acces.json(chemin) rend un fichier JSON du site ; acces.maintenant() la date du jour (le banc la fixe) ; acces.max la
+ * longueur admise, 1 500 caractères par défaut (budget de l'agent du navigateur, le serveur MCP donne plus).
  */
 import { calculerPlafonds, communesCitees, nombre, norm, parcCommune, preparerCommunes, proposerCommunes, residencesProches, verdictCommune, zoneHlm } from "../assistant/regles.mjs";
 import { reponseUrgence, urgenceDe } from "../assistant/urgences.mjs";
@@ -69,7 +70,7 @@ async function delai(acces, e) {
   const fin = `Déposer une demande : ${SITE}/guides/demande-logement-social/`;
   // Trop long : les adresses des résidences perdent leur lien avant qu'une ligne entière soit coupée.
   let texte = [...L, fin].join("\n");
-  if (texte.length > SORTIE_MAX) texte = [...L.map((x) => (x.startsWith("- ") ? x.replace(/ https:\S+$/, "") : x)), fin].join("\n");
+  if (texte.length > (acces.max || SORTIE_MAX)) texte = [...L.map((x) => (x.startsWith("- ") ? x.replace(/ https:\S+$/, "") : x)), fin].join("\n");
   return { texte };
 }
 
@@ -214,14 +215,21 @@ export function classerPages(pages, question, synonymes) {
   return pages.map((p, i) => ({ p, note: notes[i] })).filter((x) => x.note > 0 && x.note >= seuil).sort((a, b) => b.note - a.note).map((x) => x.p);
 }
 
+// Sert l'outil et le champ du pied de page. langue : les pages de cette langue passent devant, à pertinence suffisante.
+// Une détresse reçoit d'abord les numéros, comme dans la fenêtre d'aide, et le fichier des pages n'est pas attendu.
+export async function chercherPages(acces, question, langue) {
+  const type = urgenceDe(question);
+  if (type) return { type, urgence: reponseUrgence(type, question), pages: [] };
+  const A = await acces.json("/data/agents.json");
+  const l = classerPages(A.pages, question, A.synonymes);
+  return { pages: (langue ? [...l.filter((p) => p.langue === langue), ...l.filter((p) => p.langue !== langue)] : l).slice(0, 3) };
+}
+
 async function guide(acces, e) {
   const question = lireTexte(e.question, 300);
   if (!question) return refus("Question manquante : donnez un sujet ou une question, par exemple « je n'ai pas de garant ».");
-  // Une détresse reçoit d'abord les numéros, comme dans la fenêtre d'aide, et le fichier des pages n'est pas attendu.
-  const type = urgenceDe(question);
-  if (type) return { texte: `${reponseUrgence(type, question).reponse}\n${type === "rue" ? `Le 115 et le SIAO, mode d'emploi : ${SITE}/guides/siao-115-hebergement-urgence/` : `Toutes les démarches : ${SITE}/diagnostic/`}` };
-  const A = await acces.json("/data/agents.json");
-  const l = classerPages(A.pages, question, A.synonymes).slice(0, 3);
+  const { type, urgence, pages: l } = await chercherPages(acces, question);
+  if (type) return { texte: `${urgence.reponse}\n${type === "rue" ? `Le 115 et le SIAO, mode d'emploi : ${SITE}/guides/siao-115-hebergement-urgence/` : `Toutes les démarches : ${SITE}/diagnostic/`}` };
   if (!l.length) return { texte: `Aucune page ne correspond. Diagnostic en 7 questions : ${SITE}/diagnostic/ ; tous les guides : ${SITE}/guides/` };
   const [un, ...autres] = l;
   const L = [un.titre + (un.modifie ? ` (${un.langue === "en" ? "updated" : "mis à jour le"} ${un.modifie})` : ""), SITE + un.url, ...(un.essentiel.length ? un.essentiel : [un.resume]).map((x) => "- " + x)];
@@ -242,7 +250,7 @@ export async function appelerOutil(nom, entree, acces) {
   const [agir, page] = ACTIONS[nom];
   try {
     const r = await agir(acces, entree && typeof entree === "object" ? entree : {});
-    return { texte: borner(r.texte.replace(INSECABLES, " ")), erreur: !!r.erreur };
+    return { texte: borner(r.texte.replace(INSECABLES, " "), acces.max), erreur: !!r.erreur };
   } catch (e) {
     if (acces.annule && acces.annule()) throw e;
     return refus(`Données illisibles pour le moment. La page répond à la même question : ${SITE}${page}`);

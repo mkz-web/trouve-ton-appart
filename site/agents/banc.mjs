@@ -173,6 +173,53 @@ if (process.argv.includes("--questions")) {
   cas("navigateur sans WebMCP : rien ne casse", true);
 }
 
+// ---------- 6 bis. Connecteur MCP, annonce et champ du pied de page
+{
+  const SRV = await charger("agents/serveur.mjs"), mcp = await charger("../functions/mcp/index.js"), carte = await charger("../functions/mcp/server-card.js");
+  const ouvertes = [];
+  const ASSETS = { fetch: async (u) => { const c = new URL(u.url || u).pathname; ouvertes.push(c); const f = path.join(DIST, ...c.split("/").filter(Boolean)); return fs.existsSync(f) ? new Response(fs.readFileSync(f)) : new Response("absent", { status: 404 }); } };
+  const journal = [], dire = console.log;
+  const post = async (corps, env = { ASSETS }) => { console.log = (t) => journal.push(String(t)); try { return await (await mcp.onRequest({ request: new Request(SRV.ADRESSE_MCP, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, ...corps }) }), env })).json(); } finally { console.log = dire; } };
+  const outil = async (name, args, env) => (await post({ method: "tools/call", params: { name, arguments: args } }, env)).result;
+  cas("connecteur : s'ouvre sous son nom", (await post({ method: "initialize", params: { protocolVersion: "2025-06-18" } })).result?.serverInfo?.name === SRV.SERVEUR.name);
+  cas("connecteur : mêmes outils que le navigateur", (await post({ method: "tools/list" })).result?.tools?.map((o) => o.name).join() === OUTILS.map((o) => o.name).join());
+  for (const [n, e] of [["delai_logement_social", { commune: "Saint-Denis" }], ["plafonds_logement_social", { commune: "Créteil", occupants: 3, personnes_a_charge: 1 }], ["chercher_guide_logement", { question: "je n'ai pas de garant" }]]) {
+    const r = await outil(n, e), nav = (await O.appelerOutil(n, e, acces)).texte;
+    cas(`connecteur : ${n} répond comme dans le navigateur, au moins aussi complet`, !r.isError && r.content[0].text.length >= nav.length && r.content[0].text.split("\n")[0] === nav.split("\n")[0] && !r.content[0].text.endsWith("…"), r.content[0].text);
+  }
+  const longue = (await O.appelerOutil("delai_logement_social", { commune: "Paris 11e" }, { ...acces, max: 20000 })).texte, courte = (await O.appelerOutil("delai_logement_social", { commune: "Paris 11e" }, acces)).texte;
+  cas("connecteur : le budget du navigateur ne retire aucun lien", longue.split("https://").length >= courte.split("https://").length && longue.split("\n").filter((l) => /^- .*à vol|^- .*adresse/.test(l)).every((l) => l.includes("https://")), longue);
+  cas("connecteur : une détresse reçoit les numéros", /\b115\b/.test((await outil("chercher_guide_logement", { question: "je dors dehors ce soir" })).content[0].text));
+  journal.length = 0; await outil("chercher_guide_logement", { question: "secret de famille" });
+  cas("connecteur : journal sans question ni réponse", journal.length === 1 && !/secret|famille|https/.test(journal[0]) && journal[0].includes("chercher_guide_logement"), journal);
+  const panne = await outil("delai_logement_social", { commune: "Meaux" }, { ASSETS: { fetch: async () => new Response("x", { status: 500 }) } });
+  cas("connecteur : une panne dit quelle page ouvrir", panne.isError === true && /logement-social\/delais/.test(panne.content[0].text), panne);
+  cas("connecteur : ne lit que des données publiées", ouvertes.every((c) => /^\/data\/[a-z-]+\.json$/.test(c)), ouvertes);
+  cas("carte : mène au connecteur", (await (await carte.onRequest({ request: new Request(SRV.ADRESSE_CARTE) })).json()).remotes[0].url === SRV.ADRESSE_MCP);
+  const ard = JSON.parse(fs.readFileSync(path.join(DIST, ".well-known", "ard.json"), "utf8")).entries[0];
+  cas("annonce : mène à la carte, nomme les outils", ard.url === SRV.ADRESSE_CARTE && ard.capabilities.join() === OUTILS.map((o) => o.name).join() && ard.representativeQueries.length >= 2 && ard.version === SRV.SERVEUR.version, ard);
+
+  const trouver = (q, l) => O.chercherPages(acces, q, l);
+  const fr = await trouver("je n'ai pas de garant", "fr"), en = await trouver("guarantor", "en");
+  cas("champ : trois pages au plus, dans la langue de la page d'abord", fr.pages.length > 0 && fr.pages.length <= 3 && fr.pages[0].langue === "fr" && en.pages[0].langue === "en", [fr.pages.map((p) => p.url), en.pages.map((p) => p.url)]);
+  const rue = await trouver("je dors dehors ce soir", "fr");
+  cas("champ : une détresse reçoit les numéros, pas des guides", rue.urgence?.appels.includes("115") && !rue.pages.length, rue);
+  cas("champ : rien trouvé, rien d'inventé", !(await trouver("xqzt", "fr")).pages.length);
+
+  // Le champ rendu, avec un faux document : textes et liens produits
+  const noeud = (nom) => ({ nom, attributs: {}, enfants: [], setAttribute(k, v) { this.attributs[k] = v; }, append(...e) { this.enfants.push(...e); }, replaceChildren(...e) { this.enfants = e; }, get innerText() { return this.enfants.map((e) => (typeof e === "string" ? e : e.innerText)).join(" "); } });
+  const liens = (n) => (typeof n === "string" ? [] : [...(n.nom === "a" ? [n.attributs.href] : []), ...n.enfants.flatMap(liens)]);
+  const P = await charger("agents/pied.mjs"), garde = { document: globalThis.document, fetch: globalThis.fetch };
+  const jouer = async (q, lang) => { const zone = noeud("div"); globalThis.document = { createElement: noeud, documentElement: { lang } }; globalThis.fetch = async (c) => ({ ok: true, json: () => acces.json(c) }); await P.repondre({ querySelector: () => zone, elements: { q: { value: q } } }); return { texte: zone.innerText, liens: liens(zone) }; };
+  const a = await jouer("je n'ai pas de garant", "fr"), b = await jouer("je dors dehors ce soir", "fr"), c = await jouer("  ", "fr"), d = await jouer("guarantor", "en");
+  cas("champ affiché : des guides puis la recherche complète", a.liens.includes("/guides/visale/") && a.liens.at(-1).startsWith("/recherche/?q=je"), a);
+  cas("champ affiché : chaque numéro s'appelle d'un toucher", ["tel:115", "tel:17", "tel:112", "tel:15"].every((x) => b.liens.includes(x)) && !b.liens.includes("tel:24"), b);
+  cas("champ affiché : apostrophes courbes, pas de ponctuation seule en début de ligne", !/'| [:;!?]/.test(a.texte + b.texte) && a.texte.includes(String.fromCharCode(0x2019)), [a.texte, b.texte]);
+  cas("champ affiché : question vide, une aide et aucun lien", /Écrivez votre question/.test(c.texte) && !c.liens.length, c);
+  cas("champ affiché : page anglaise, mots anglais", /Search the whole site/.test(d.texte) && d.liens[0].startsWith("/en/"), d);
+  globalThis.fetch = garde.fetch; if (garde.document === undefined) delete globalThis.document; else globalThis.document = garde.document;
+}
+
 // ---------- 7. Jetons d'essai
 {
   const jeton = (o) => { const t = Buffer.from(JSON.stringify({ origin: "https://trouve-ton-appart.fr:443", feature: "WebMCP", expiry: Math.floor(Date.now() / 1000) + 90 * 86400, ...o })); const l = Buffer.alloc(4); l.writeUInt32BE(t.length); return Buffer.concat([Buffer.alloc(65, 3), l, t]).toString("base64"); };
@@ -191,7 +238,9 @@ if (process.argv.includes("--questions")) {
   (function parcourir(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory() || (e.isSymbolicLink() && fs.lstatSync(p).isDirectory())) parcourir(p); else if (e.name.endsWith(".html")) pages.push(p); } })(DIST);
   const sans = pages.filter((p) => fs.readFileSync(p, "utf8").split('import("/agents/webmcp.js")').length !== 2);
   cas(`les ${pages.length} pages chargent les outils une fois`, pages.length > 70 && !sans.length, sans);
-  for (const f of ["webmcp", "catalogue", "outils"]) { const t = fs.readFileSync(path.join(DIST, "agents", f + ".js"), "utf8"); cas(`agents/${f}.js : sans commentaire ni import en .mjs`, !/^\s*(\/\/|\/\*)/m.test(t) && !t.includes('.mjs"')); }
+  const champ = pages.filter((p) => { const h = fs.readFileSync(p, "utf8"), n = h.split('toolname="trouver_un_guide"').length; const l = (h.match(/<html lang="(\w+)"/) || [])[1]; return n !== 2 || !h.includes(l === "en" ? ">Find a guide</label>" : ">Trouver un guide</label>") || !h.includes('class="container foot-recherche" action="/recherche/" method="get" data-clarity-mask="true"'); });
+  cas("champ « Trouver un guide » : une fois par page, dans sa langue, masqué à la mesure", !champ.length, champ);
+  for (const f of ["webmcp", "catalogue", "outils", "pied"]) { const t = fs.readFileSync(path.join(DIST, "agents", f + ".js"), "utf8"); cas(`agents/${f}.js : sans commentaire ni import en .mjs`, !/^\s*(\/\/|\/\*)/m.test(t) && !t.includes('.mjs"')); }
   const ancres = new Map(), mortes = [];
   for (const a of adresses) {
     const [chemin, ancre] = a.split("#");
