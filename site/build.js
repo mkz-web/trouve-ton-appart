@@ -4308,6 +4308,7 @@ table.data{border-collapse:collapse;width:100%;font-size:.92rem;background:var(-
 /* ---- Outil encadrement ---- */
 .tool{background:var(--ciel);border:1px solid var(--bord);border-radius:16px;padding:10px 24px 18px;margin:0 0 2rem}
 .tool-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:1rem 0}
+@media(min-width:600px){#simulateur .tool-form{grid-template-columns:1fr 1fr}}
 .tool-form label{font-size:.82rem;font-weight:650;color:var(--bleu);display:block;margin-bottom:3px}
 /* Les libellés font 1, 2 ou 3 lignes selon les champs : sans cela les champs
  * descendent en escalier. Repli universel : la cellule est étirée par la
@@ -4377,6 +4378,8 @@ table.data{border-collapse:collapse;width:100%;font-size:.92rem;background:var(-
 /* Cascade des résultats : premier rendu seulement (classe anim posée par le
  * JS de recherche), plafonnée à 8 items via la variable --i posée inline. */
 .result-list.anim li{animation:rise .22s ease-out both;animation-delay:calc(var(--i,0)*25ms)}
+/* La région d'annonce existe avant le résultat : vide, elle ne dessine rien (jamais display:none, l'annonce serait perdue). */
+.tool-result:empty{padding:0;border:0;margin:0;background:none}
 .tool-result{animation:rise .35s ease-out both}
 /* Révélation au défilement (Chromium ; statique ailleurs). Opacité seule sur
  * .card : un transform en fill bloquerait le translateY du survol. */
