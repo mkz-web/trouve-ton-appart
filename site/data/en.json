@@ -222,7 +222,8 @@
           "h2": "What is DossierFacile?",
           "paragraphs": [
             "DossierFacile is a free online public service operated by the French Ministry of Housing. You upload your supporting documents, a team checks them (legibility, consistency, compliance), then your file is certified and available through a web link you paste into your applications.",
-            "Every document is covered with a watermark stating that it is for rental use only. That is concrete protection against document fraud and the reuse of your papers: never again attach raw payslips to an email."
+            "Every document is covered with a watermark stating that it is for rental use only. That is concrete protection against document fraud and the reuse of your papers: never again attach raw payslips to an email.",
+            "Decree No. 2026-1208 of 16 December 2026, published in the Journal officiel on 18 December 2026, governs the service's data, placed under the responsibility of the minister in charge of housing. Your supporting documents and the other information in your file are kept for 45 calendar days after its last update; your civil status, contact details and login data, for one year after you last used the service. Your file is passed to a landlord, their agent or a property listing and rental management platform bound by an agreement to the minister in charge of housing only at your initiative and with your express consent, which you can withdraw at any time. With your explicit consent, or your guarantor's for their own data, the decree also allows the service to obtain directly from the administrations the tax situation, social rights and benefits, enrolment in higher education, scholarship status or jobseeker status; this consent can also be withdrawn at any time."
           ]
         },
         {
@@ -274,11 +275,12 @@
         },
         {
           "q": "Are my documents protected?",
-          "a": "The documents are hosted by the public service and watermarked for rental use only, which discourages any fraudulent reuse."
+          "a": "The documents are hosted by the public service and watermarked for rental use only, which discourages any fraudulent reuse. Your documents are kept for 45 calendar days after the last update of your file, and your file is passed to a landlord only at your initiative and with your express consent."
         }
       ],
       "sourcesOfficielles": [
         { "label": "DossierFacile, the official website", "url": "https://www.dossierfacile.logement.gouv.fr" },
+        { "label": "Decree No. 2026-1208 of 16 December 2026 creating the DossierFacile data processing, on Légifrance (in French)", "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055280667" },
         { "label": "The documents a landlord may require, on Service-public.fr (in French)", "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1169" },
         { "label": "visale.fr, the free guarantee to attach to your file", "url": "https://www.visale.fr" }
       ]
