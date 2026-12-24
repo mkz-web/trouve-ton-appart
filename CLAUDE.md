@@ -139,6 +139,7 @@
   ⚠️ Une condition entendue au téléphone se vérifie sur le site du service avant d'être écrite : ici, les deux ne disaient pas la même chose, et le guide dit de demander avant. ⚠️ Un geste décrit au lecteur se vérifie aussi sur téléphone : le choix de la langue n'y est pas au même endroit que sur ordinateur. À relire avec la veille : la langue du formulaire et ces conditions, datées de décembre 2026.
 
 - **Finitions des 26 guides (17/12/2026)** : titres de plus de 60 signes réduits sur téléphone (classe `titre-long`, quatre lignes au plus à 360 px), encadrés et rappels à la largeur de leurs voisins, dernière carte seule étirée sur sa rangée, libellé au-dessus des pastilles, numéros de téléphone des guides cliquables. Mesuré sur les 26 guides à 360, 768 et 1 280 px : 0 écart.
+- **Un jour ne quitte plus son mois (24/12/2026, accord de Mickaël)** : `typoFr()` dans `build.js` soude « 1er » et les dates anglaises (« 18 December ») au mois qui suit, sur toutes les pages. Les guides s'écrivent avec des espaces ordinaires, la soudure se fait au build ; seuls les textes composés par un script de page portent la leur (fiche commune de l'Observatoire). Mesuré : 50 dates séparables sur 13 pages, 0 après, aucune autre différence entre les deux builds.
 
 ## Phase 2 : EN PROD depuis le 11/06/2026 (mergée dans `main`, commit 23a5fb7)
 

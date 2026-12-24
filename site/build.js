@@ -2805,7 +2805,7 @@ function rendreFiche(c){
   if(o.p!=null||o.s!=null){
     h+='<ul>';
     if(o.p!=null)h+='<li><strong>'+fnb(o.p)+' logements sociaux</strong> (RPLS)'+(o.lm!=null?', loyer médian <strong>'+fnb(o.lm,2)+' €/m²</strong>':'')+(o.v!=null?', vacance '+fnb(o.v,1)+'&nbsp;%':'')+'.</li>';
-    if(o.s!=null)h+='<li>Taux SRU&nbsp;: <strong>'+fnb(o.s,1)+'&nbsp;%</strong> de logements sociaux'+(o.ca?', commune <strong>carencée</strong> (inventaire SRU au 1er janvier 2024)':(o.df?', commune <strong>déficitaire</strong> (sous les 25&nbsp;% attendus)':''))+'.</li>';
+    if(o.s!=null)h+='<li>Taux SRU&nbsp;: <strong>'+fnb(o.s,1)+'&nbsp;%</strong> de logements sociaux'+(o.ca?', commune <strong>carencée</strong> (inventaire SRU au 1er&nbsp;janvier 2024)':(o.df?', commune <strong>déficitaire</strong> (sous les 25&nbsp;% attendus)':''))+'.</li>';
     h+='<li><a href="'+uCh+(c.c==='75056'?'':'#c-'+c.c)+'">Le détail dans les chiffres du département</a></li></ul>';
   }else{
     h+='<p>Pas de ligne RPLS pour cette commune dans nos données&nbsp;: voir <a href="'+uCh+'">les chiffres du département</a>.</p>';
@@ -2834,7 +2834,7 @@ function rendreFiche(c){
   if(dep==='75')h+='<details><summary>Encadrement des loyers et aides de la Ville</summary><p>À Paris, les loyers du parc privé sont plafonnés quartier par quartier&nbsp;: <a href="/guides/encadrement-des-loyers-paris/#verifier">vérifier un loyer</a>. La Ville verse ses propres allocations&nbsp;: <a href="/guides/aides-logement-ville-de-paris/">Paris Logement et l\\'AILE</a>.</p></details>';
   h+='<p>Les aides qui dépendent de vous plutôt que du lieu (Visale, Mobili-Jeune, APL, Loca-Pass)&nbsp;: <a href="/diagnostic/">le diagnostic logement</a> les trie en 7 questions.</p>';
   if(o.x!=null)h+='<p><a href="#carte-delais">Voir '+nom+' sur la carte</a></p>';
-  h+='<p class="dl-src">Sources&nbsp;: '+e(F.mil.rpls)+'&nbsp;; résidences CROUS (CNOUS) et établissements FINESS, extraction du '+e(F.mil.res)+'&nbsp;; barèmes '+e(F.mil.plaf)+'. Distances à vol d\\'oiseau depuis le centre de la commune ou de l\\'arrondissement, approximatives.</p>';
+  h+='<p class="dl-src">Sources&nbsp;: '+e(F.mil.rpls)+'&nbsp;; résidences CROUS (CNOUS) et établissements FINESS, extraction du '+e(F.mil.res).replace(' ','&nbsp;')+'&nbsp;; barèmes '+e(F.mil.plaf)+'. Distances à vol d\\'oiseau depuis le centre de la commune ou de l\\'arrondissement, approximatives.</p>';
   fiche.innerHTML='<div class="dl-fiche">'+h+'</div>';
   poserPin(o);
 }
@@ -4512,7 +4512,11 @@ function typoFr(html) {
   // un pronom à son verbe, un point médian au mot qui le précède (lecture des
   // captures du 24/11/2026 : « 36 / mois », « 16- / 25 ans », « est- / il »).
   const UNITES = /(\d) (?=(?:mois|jours?|ans|semaines|heures|minutes|points|questions|guides|communes|logements|places|janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre|à )(?!\p{L}))/gu;
+  // Un jour ne quitte pas son mois : « 1er » (la règle ci-dessus attend un chiffre
+  // juste avant l'espace) et les dates des pages anglaises (24/12/2026).
+  const JOUR_MOIS = /(?<![\p{L}\d])(1er|\d{1,2}) (?=(?:janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre|January|February|March|April|May|June|July|August|September|October|November|December)(?!\p{L}))/gu;
   const texte = (t) => !/\S/.test(t) ? t : t
+    .replace(JOUR_MOIS, '$1' + NB)
     .replace(/(\p{L})'(?=\p{L}|$)/gu, '$1' + APOS)
     .replace(/(^|\S) ([?!;:])(?=\s|$)/g, '$1' + NB + '$2')
     .replace(/« /g, '«' + NB).replace(/ »/g, NB + '»')
