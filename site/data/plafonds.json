@@ -1,19 +1,20 @@
 {
   "_meta": {
     "note": "Barèmes des plafonds de ressources pour l'accès au logement social (PLAI, PLUS, PLS) et au logement locatif intermédiaire (LLI). ⚠️ REVALORISÉS PAR ARRÊTÉ CHAQUE 1er JANVIER : re-vérifier ce fichier début janvier, sinon la page se périme (un concurrent laisse traîner un barème 2024 en page 1 de Google). Les montants sont des revenus fiscaux de référence ANNUELS.",
-    "millesime": "2026",
-    "dateEffet": "2026-01-01",
-    "rfrAnnee": "2024",
-    "rfrLibelle": "revenu fiscal de référence de 2024, celui de l'avis d'impôt reçu en 2025",
-    "verifieLe": "2026-07-19",
-    "revalorisation": "+0,87 % (variation sur 12 mois de l'IRL du 3e trimestre 2025)",
+    "millesime": "2027",
+    "dateEffet": "2027-01-01",
+    "rfrAnnee": "2025",
+    "rfrLibelle": "revenu fiscal de référence de 2025, celui de l'avis d'impôt reçu en 2026",
+    "verifieLe": "2026-12-28",
+    "revalorisation": "+1,57 % (variation sur 12 mois de l'IRL du 3e trimestre 2026)",
     "sources": [
-      { "label": "Arrêté du 19 décembre 2025 modifiant l'arrêté du 29 juillet 1987 relatif aux plafonds de ressources HLM (JO du 24/12/2025)", "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053159966", "portee": "PLAI, PLUS" },
-      { "label": "Plafonds de ressources pour un logement social (Service-public.fr)", "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F869", "portee": "PLAI, PLUS, PLS" },
+      { "label": "Arrêté du 22 décembre 2026 modifiant l'arrêté du 29 juillet 1987 relatif aux plafonds de ressources HLM (JO du 27/12/2026)", "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055348118", "portee": "PLAI, PLUS" },
+      { "label": "Arrêté du 29 juillet 1987 consolidé, article 1er : plafonds PLS majorés de 30 % (Légifrance)", "url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000294318", "portee": "PLS" },
+      { "label": "Plafonds de ressources pour un logement social (Service-public.fr)", "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F869", "portee": "revenu pris en compte" },
       { "label": "Barème BOFiP BOI-BAREME-000017 : plafonds de ressources 2026 du logement intermédiaire", "url": "https://bofip.impots.gouv.fr/bofip/10130-PGP.html/identifiant=BOI-BAREME-000017-20260310", "portee": "LLI" },
       { "label": "Zonage A/B/C (ministère de la Transition écologique)", "url": "https://www.ecologie.gouv.fr/politiques-publiques/zonage-b-c", "portee": "zones LLI" }
     ],
-    "controles": "PLS = arrondi(PLUS × 1,3) vérifié sur les 18 cellules ; monotonie PLAI < PLUS < PLS vérifiée sur les 18 ; montants relevés sur deux sources indépendantes concordantes."
+    "controles": "Barème 2027 : PLAI et PLUS relevés dans les annexes II et I de l'arrêté du 22 décembre 2026 ; PLS = arrondi(PLUS × 1,3), règle vérifiée sur les 18 cellules du barème 2026 contre Service-public ; monotonie PLAI < PLUS < PLS vérifiée sur les 18 ; revalorisation commune de 1,57 % sur toutes les cellules. Plafonds LLI : barème BOFiP 2026, le barème 2027 n'étant pas publié au 28 décembre 2026."
   },
   "hlm": {
     "libelle": "Logement social (parc HLM)",
@@ -36,22 +37,22 @@
     ],
     "plafonds": {
       "PLAI": {
-        "paris": { "1": 14811, "2": 24140, "3": 31643, "4": 34637, "5": 41203, "6": 46369 },
-        "idf": { "1": 14811, "2": 24140, "3": 29018, "4": 31860, "5": 37719, "6": 42444 }
+        "paris": { "1": 15044, "2": 24519, "3": 32140, "4": 35181, "5": 41850, "6": 47097 },
+        "idf": { "1": 15044, "2": 24519, "3": 29474, "4": 32361, "5": 38312, "6": 43111 }
       },
       "PLUS": {
-        "paris": { "1": 26920, "2": 40233, "3": 52740, "4": 62968, "5": 74919, "6": 84304 },
-        "idf": { "1": 26920, "2": 40233, "3": 48362, "4": 57930, "5": 68577, "6": 77171 }
+        "paris": { "1": 27343, "2": 40865, "3": 53569, "4": 63957, "5": 76096, "6": 85628 },
+        "idf": { "1": 27343, "2": 40865, "3": 49122, "4": 58840, "5": 69654, "6": 78383 }
       },
       "PLS": {
-        "paris": { "1": 34996, "2": 52303, "3": 68562, "4": 81858, "5": 97395, "6": 109595 },
-        "idf": { "1": 34996, "2": 52303, "3": 62871, "4": 75309, "5": 89150, "6": 100322 }
+        "paris": { "1": 35546, "2": 53125, "3": 69640, "4": 83144, "5": 98925, "6": 111316 },
+        "idf": { "1": 35546, "2": 53125, "3": 63859, "4": 76492, "5": 90550, "6": 101898 }
       }
     },
     "majorationParPersonneSupp": {
-      "PLAI": { "paris": 5166, "idf": 4727 },
-      "PLUS": { "paris": 9394, "idf": 8598 },
-      "PLS": { "paris": 12212, "idf": 11177 }
+      "PLAI": { "paris": 5247, "idf": 4801 },
+      "PLUS": { "paris": 9542, "idf": 8733 },
+      "PLS": { "paris": 12405, "idf": 11353 }
     },
     "communesLimitrophesNote": "L'arrêté de 1987 n'énumère pas les communes limitrophes. Le ministère du Logement publie cette liste sous le nom « zone 1 bis » (Annexe 10, Licence Ouverte). Elle a été recoupée par un calcul d'adjacence sur les contours officiels IGN (frontière terrestre partagée avec Paris, bois de Boulogne et de Vincennes inclus) : 29 communes, résultat identique à la liste ministérielle. ⚠️ Rapprochement par CODE INSEE et jamais par nom (la liste ministérielle date de 2014 et écrit encore « Saint-Ouen », devenu « Saint-Ouen-sur-Seine » en 2018). Faux positifs écartés : Arcueil et Maisons-Alfort (séparée par la Seine), proches mais sans frontière commune. ⚠️ Ce zonage vaut pour PLAI/PLUS/PLS uniquement : le logement intermédiaire relève du zonage A/B/C, plus large.",
     "communesLimitrophesSource": "https://www.financement-logement-social.logement.gouv.fr/annexe-10-liste-des-communes-constituant-la-zone-1-a1254.html",
@@ -70,6 +71,8 @@
     }
   },
   "lli": {
+    "millesime": "2026",
+    "verifieLe": "2026-12-28",
     "libelle": "Logement locatif intermédiaire (LLI)",
     "note": "Le LLI n'a pas de grille propre : l'article 279-0 bis A du CGI renvoie aux plafonds du dispositif d'investissement locatif intermédiaire (article 2 terdecies D de l'annexe III au CGI). Les ressources s'apprécient à la DATE DE SIGNATURE DU BAIL.",
     "zones": [

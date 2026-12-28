@@ -149,6 +149,15 @@ function encadrementPeriodeHtml(echue) {
 /* Barèmes de plafonds de ressources (revalorisés par arrêté chaque 1er janvier :
  * re-vérifier site/data/plafonds.json début janvier). */
 const PLAFONDS = read('plafonds.json');
+/* Deux barèmes, deux calendriers : le logement social paraît au JO fin décembre,
+ * le logement intermédiaire au BOFiP entre janvier et mars. Un millésime commun
+ * étiquetait « 2027 » des plafonds LLI de 2026, et bloquait la mise à jour du
+ * premier en attendant le second (28/12/2026). Chacun porte donc le sien. */
+if (PLAFONDS && !/^20\d\d$/.test(PLAFONDS.lli.millesime || '')) throw new Error('plafonds.json : lli.millesime absent ou illisible');
+if (PLAFONDS && +PLAFONDS.lli.millesime > +PLAFONDS._meta.millesime) throw new Error('plafonds.json : le barème LLI ne peut pas être plus récent que celui du logement social');
+const BAREMES = !PLAFONDS ? '' : PLAFONDS.lli.millesime === PLAFONDS._meta.millesime
+  ? PLAFONDS._meta.millesime
+  : `${PLAFONDS._meta.millesime} du logement social et ${PLAFONDS.lli.millesime} du logement intermédiaire`;
 const TENSION = readOpen('tension-communes');
 /* Index code INSEE → tension/délai (socle DRIHL). Jointure directe : le socle
  * porte le code INSEE natif. Les communes sous secret statistique ont des
@@ -2828,13 +2837,13 @@ function rendreFiche(c){
   var zone=(c.c.indexOf('75')===0||F.lim.indexOf(c.c)>=0)?'paris':'idf',P=F.plaf;
   h+='<h3>Vos aides ici</h3>';
   h+='<details><summary>Plafonds de ressources du logement social</summary><p>'+nom+' relève de la zone «&nbsp;'+e(P.zones[zone])+'&nbsp;»&nbsp;: plafond PLUS de <strong>'+fnb(P.hlm[zone][1])+'&nbsp;€</strong> pour une personne seule et <strong>'+fnb(P.hlm[zone][3])+'&nbsp;€</strong> pour trois personnes ('+e(F.mil.rfr)+', barème '+e(F.mil.plaf)+'). <a href="/guides/plafond-ressources-logement-social/#simulateur">Vérifier votre éligibilité</a></p></details>';
-  if(o.z&&P.lli[o.z]!=null)h+='<details><summary>Logement intermédiaire (LLI)</summary><p>'+e(P.lliZones[o.z]||o.z)+'&nbsp;: plafond de <strong>'+fnb(P.lli[o.z])+'&nbsp;€</strong> pour une personne seule. <a href="/guides/logement-intermediaire/">Le guide du logement intermédiaire</a></p></details>';
+  if(o.z&&P.lli[o.z]!=null)h+='<details><summary>Logement intermédiaire (LLI)</summary><p>'+e(P.lliZones[o.z]||o.z)+'&nbsp;: plafond de <strong>'+fnb(P.lli[o.z])+'&nbsp;€</strong> pour une personne seule (barème '+e(F.mil.lli)+'). <a href="/guides/logement-intermediaire/">Le guide du logement intermédiaire</a></p></details>';
   var f=F.fsl[dep];
   if(f)h+='<details><summary>Le fonds de solidarité logement '+e(F.depPrep[dep])+'</summary><p>'+e(f.nom)+'. <a href="'+e(f.url)+'" rel="noopener">'+e(f.label)+'</a> · <a href="/guides/fonds-solidarite-logement/">Comment ça marche</a></p></details>';
   if(dep==='75')h+='<details><summary>Encadrement des loyers et aides de la Ville</summary><p>À Paris, les loyers du parc privé sont plafonnés quartier par quartier&nbsp;: <a href="/guides/encadrement-des-loyers-paris/#verifier">vérifier un loyer</a>. La Ville verse ses propres allocations&nbsp;: <a href="/guides/aides-logement-ville-de-paris/">Paris Logement et l\\'AILE</a>.</p></details>';
   h+='<p>Les aides qui dépendent de vous plutôt que du lieu (Visale, Mobili-Jeune, APL, Loca-Pass)&nbsp;: <a href="/diagnostic/">le diagnostic logement</a> les trie en 7 questions.</p>';
   if(o.x!=null)h+='<p><a href="#carte-delais">Voir '+nom+' sur la carte</a></p>';
-  h+='<p class="dl-src">Sources&nbsp;: '+e(F.mil.rpls)+'&nbsp;; résidences CROUS (CNOUS) et établissements FINESS, extraction du '+e(F.mil.res).replace(' ','&nbsp;')+'&nbsp;; barèmes '+e(F.mil.plaf)+'. Distances à vol d\\'oiseau depuis le centre de la commune ou de l\\'arrondissement, approximatives.</p>';
+  h+='<p class="dl-src">Sources&nbsp;: '+e(F.mil.rpls)+'&nbsp;; résidences CROUS (CNOUS) et établissements FINESS, extraction du '+e(F.mil.res).replace(' ','&nbsp;')+'&nbsp;; barèmes '+e(F.mil.bar)+'. Distances à vol d\\'oiseau depuis le centre de la commune ou de l\\'arrondissement, approximatives.</p>';
   fiche.innerHTML='<div class="dl-fiche">'+h+'</div>';
   poserPin(o);
 }
@@ -2906,7 +2915,8 @@ function plafondsWidget() {
   const dataJson = JSON.stringify({
     communes,
     hlm: { plafonds: P.hlm.plafonds, maj: P.hlm.majorationParPersonneSupp, types: P.hlm.types },
-    lli: { plafonds: P.lli.plafonds, maj: P.lli.majorationParPersonneSupp },
+    lli: { plafonds: P.lli.plafonds, maj: P.lli.majorationParPersonneSupp, mil: P.lli.millesime,
+      note: P.lli.millesime === P._meta.millesime ? '' : ` Le barème ${P._meta.millesime} du logement intermédiaire n'est pas encore publié : si vous dépassez de peu, posez la question à l'opérateur.` },
   }).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
   /* Deux questions, pas une : le barème distingue « deux personnes sans
    * personne à charge » (catégorie 2) de « une personne seule avec une
@@ -2921,7 +2931,7 @@ function plafondsWidget() {
   return `
 <section class="tool" id="simulateur" data-clarity-mask="true">
   <h2>Avez-vous droit à un logement social&nbsp;? Vérifiez en 30 secondes</h2>
-  <p>Renseignez votre commune, la taille de votre foyer et votre revenu fiscal de référence&nbsp;: l'outil compare aux barèmes officiels ${esc(P._meta.millesime)} et vous dit à quelle catégorie vous pouvez prétendre.</p>
+  <p>Renseignez votre commune, la taille de votre foyer et votre revenu fiscal de référence&nbsp;: l'outil compare aux barèmes officiels ${esc(BAREMES)} et vous dit à quelle catégorie vous pouvez prétendre.</p>
   <div class="tool-form">
     <div><label for="pl-c">Commune visée</label>
       <input id="pl-c" list="pl-communes" type="text" placeholder="Ex. : Massy (91)" autocomplete="off">
@@ -3001,8 +3011,8 @@ function calc(){
    +'<p>Avec '+eur(rfr)+' pour '+qui+' à '+nom+', vous êtes au-dessus du plafond le plus élevé du parc social, le PLS ('+eur(plsMax)+').</p>';
   if(pl!=null){
    html+= rfr<=pl
-    ? '<p class="pl-verdict pl-ok"><strong>En revanche, vous êtes éligible au logement intermédiaire (LLI).</strong></p><p>Le plafond LLI de cette commune est de '+eur(pl)+'. Loyers 10 à 15 % sous le marché, candidature directe auprès des opérateurs, sans numéro unique. <a href="/guides/logement-intermediaire/">Voir le guide du logement intermédiaire</a>.</p>'
-    : '<p>Vous dépassez aussi le plafond du logement intermédiaire ('+eur(pl)+') pour cette commune. Reste le parc privé&nbsp;: <a href="/guides/encadrement-des-loyers-paris/">vérifiez l\\'encadrement des loyers</a> avant de signer, et <a href="/guides/visale/">Visale</a> peut vous servir de garant.</p>';
+    ? '<p class="pl-verdict pl-ok"><strong>En revanche, vous êtes éligible au logement intermédiaire (LLI).</strong></p><p>Le plafond LLI de cette commune est de '+eur(pl)+' (barème '+D.lli.mil+'). Loyers 10 à 15 % sous le marché, candidature directe auprès des opérateurs, sans numéro unique. <a href="/guides/logement-intermediaire/">Voir le guide du logement intermédiaire</a>.</p>'
+    : '<p>Vous dépassez aussi le plafond du logement intermédiaire ('+eur(pl)+', barème '+D.lli.mil+') pour cette commune.'+D.lli.note+' Reste le parc privé&nbsp;: <a href="/guides/encadrement-des-loyers-paris/">vérifiez l\\'encadrement des loyers</a> avant de signer, et <a href="/guides/visale/">Visale</a> peut vous servir de garant.</p>';
   } else {
    html+='<p>Cette commune est en zone B2 pour le logement intermédiaire, où les opérations sont soumises à agrément préfectoral. Renseignez-vous auprès de l\\'<a href="/annuaire/">ADIL de votre département</a> avant d\\'écarter cette piste.</p>';
   }
@@ -3072,14 +3082,14 @@ function plafondsTables() {
     </tr>`;
   return `
 <section id="baremes">
-  <h2>Les barèmes ${esc(P._meta.millesime)} en Île-de-France, catégorie par catégorie</h2>
-  <p>Montants annuels de <strong>revenu fiscal de référence</strong> à ne pas dépasser, en vigueur depuis le ${esc(dateFrOf(P._meta.dateEffet))}, après une revalorisation de ${esc(P._meta.revalorisation)}. Le revenu pris en compte est celui de ${esc(P._meta.rfrAnnee)}, soit l'avis d'impôt reçu en ${esc(String(+P._meta.rfrAnnee + 1))}.</p>
+  <h2>Les barèmes ${esc(P._meta.millesime)} du logement social en Île-de-France, catégorie par catégorie</h2>
+  <p>Montants annuels de <strong>revenu fiscal de référence</strong> à ne pas dépasser, applicables à compter du ${esc(dateFrOf(P._meta.dateEffet))}, après une revalorisation de ${esc(P._meta.revalorisation)}. Le revenu pris en compte est celui de ${esc(P._meta.rfrAnnee)}, soit l'avis d'impôt reçu en ${esc(String(+P._meta.rfrAnnee + 1))}.</p>
   ${P.hlm.types.map((t2, i2) => tableHlm(t2) + (i2 === 1 ? rappelBloc(`<p>Inutile de chercher votre ligne&nbsp;: <a href="#simulateur">remontez au simulateur</a>, il choisit la catégorie et la zone pour vous.</p>`) : '')).join('')}
   ${rappelBloc(`<p>Au-dessus du PLS&nbsp;? Avant de lire le barème intermédiaire, <a href="#simulateur">le simulateur</a> vous dit si le LLI vous concerne.</p>`)}
   <h3 id="bareme-lli">Au-dessus des plafonds : le logement intermédiaire (LLI)</h3>
-  <p>Si vous dépassez le PLS, le logement locatif intermédiaire prend le relais. Attention, il ne suit pas le même découpage géographique&nbsp;: c'est le zonage A/B/C qui s'applique, plus large que « Paris et communes limitrophes ».</p>
+  <p>Si vous dépassez le PLS, le logement locatif intermédiaire prend le relais. Attention, il ne suit pas le même découpage géographique&nbsp;: c'est le zonage A/B/C qui s'applique, plus large que « Paris et communes limitrophes ». Les montants ci-dessous sont ceux du barème ${esc(P.lli.millesime)}${P.lli.millesime === P._meta.millesime ? '' : `, le dernier publié à la date du ${esc(dateFrOf(P.lli.verifieLe))}`}.</p>
   <div class="table-wrap"><table class="data nosort">
-    <caption class="visually-hidden">Plafonds de ressources du logement locatif intermédiaire, barème ${esc(P._meta.millesime)}</caption>
+    <caption class="visually-hidden">Plafonds de ressources du logement locatif intermédiaire, barème ${esc(P.lli.millesime)}</caption>
     <thead><tr><th scope="col">Composition du foyer</th><th scope="col" class="num">Zone A bis</th><th scope="col" class="num">Zone A</th><th scope="col" class="num">Zone B1</th></tr></thead>
     <tbody>${lliRows}</tbody>
   </table></div>
@@ -3314,7 +3324,7 @@ rendQ();
       url: '/guides/plafond-ressources-logement-social/#simulateur', icone: 'plafond-ressources-logement-social',
       titre: 'Simulateur de plafonds de ressources',
       accroche: 'Avez-vous droit au logement social ?',
-      desc: `Indiquez votre commune, votre foyer et votre revenu fiscal de référence : le simulateur applique les barèmes ${esc(PLAFONDS._meta.millesime)} et vous dit à quelle catégorie vous pouvez prétendre, du PLAI au logement intermédiaire.`,
+      desc: `Indiquez votre commune, votre foyer et votre revenu fiscal de référence : le simulateur applique les barèmes ${esc(BAREMES)} et vous dit à quelle catégorie vous pouvez prétendre, du PLAI au logement intermédiaire.`,
       quoi: ['Verdict PLAI, PLUS, PLS ou logement intermédiaire', 'Zonage appliqué automatiquement selon la commune', 'Barèmes officiels, tableaux complets sous l\'outil'],
     } : null,
     ENCADREMENT ? {
@@ -4685,7 +4695,7 @@ if (TENSION && TENSION._meta.region && CONTOURS) {
   if (Object.keys(fsl).length !== 8) throw new Error(`Fiche commune : ${Object.keys(fsl).length} FSL lus dans le guide, 8 attendus`);
   const H = PLAFONDS.hlm, L = PLAFONDS.lli;
   const fiche = {
-    mil: { rpls: LS_COMMUNES._meta.millesime, res: dateFrOf(CROUS._meta.collectedAt), plaf: PLAFONDS._meta.millesime, rfr: PLAFONDS._meta.rfrLibelle },
+    mil: { rpls: LS_COMMUNES._meta.millesime, res: dateFrOf(CROUS._meta.collectedAt), plaf: PLAFONDS._meta.millesime, lli: PLAFONDS.lli.millesime, bar: BAREMES, rfr: PLAFONDS._meta.rfrLibelle },
     lim: Object.keys(H.communesLimitrophes),
     plaf: {
       hlm: { paris: { 1: H.plafonds.PLUS.paris['1'], 3: H.plafonds.PLUS.paris['3'] }, idf: { 1: H.plafonds.PLUS.idf['1'], 3: H.plafonds.PLUS.idf['3'] } },

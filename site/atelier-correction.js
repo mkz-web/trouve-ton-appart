@@ -120,7 +120,10 @@ function grouperMilliers(chiffres, sep) {
 function variantes(valeur) {
   const out = new Set([valeur]);
   const chiffres = valeur.replace(/[^0-9]/g, '');
-  if (chiffres.length >= 3) {
+  /* Un nombre à virgule n'a pas de milliers à regrouper : « +0,87 % » devenait
+   * « 087 », retrouvé dans « 55 087 € », et ce faux reste fait renoncer la
+   * veille à publier (vu le 28/12/2026). */
+  if (chiffres.length >= 3 && !/\d,\d{1,2}(?!\d)/.test(valeur)) {
     out.add(chiffres);
     for (const sep of [' ', ESPACE_INSEC, ESPACE_ETROITE, ',', '.']) out.add(grouperMilliers(chiffres, sep));
   }
@@ -196,6 +199,7 @@ function autotest() {
   ok('variantes couvre la forme anglaise a virgule', vs.includes('1,940'));
   ok('variantes couvre l espace insecable', vs.includes('1' + ESPACE_INSEC + '940'));
   ok('variantes garde la forme d origine', vs.includes('1 940'));
+  ok('variantes laisse un pourcentage a virgule tel quel', variantes('+0,87 %').length === 1);
   ok('variantes ignore un texte sans chiffre', variantes('DALO').length === 1);
   ok('grouperMilliers sur 7 chiffres', grouperMilliers('1234567', ' ') === '1 234 567');
 

@@ -99,7 +99,8 @@ const donnees = {
   guides,
   communes: { ambigus, sansDiminutif: config.communes.sansDiminutif, alias: config.communes.alias },
   baremes: {
-    millesime: PLAFONDS._meta.millesime, rfr: PLAFONDS._meta.rfrLibelle, anneeAvis: String(Number(PLAFONDS._meta.rfrAnnee) + 1),
+    // Un millésime par barème : le logement intermédiaire paraît des semaines après le logement social.
+    millesime: PLAFONDS._meta.millesime, millesimeLli: PLAFONDS.lli.millesime, rfr: PLAFONDS._meta.rfrLibelle, anneeAvis: String(Number(PLAFONDS._meta.rfrAnnee) + 1),
     hlm: { plafonds: PLAFONDS.hlm.plafonds, maj: PLAFONDS.hlm.majorationParPersonneSupp, types: PLAFONDS.hlm.types.map((t) => ({ id: t.id, label: t.label, desc: t.desc })) },
     lli: { plafonds: PLAFONDS.lli.plafonds, maj: PLAFONDS.lli.majorationParPersonneSupp },
   },

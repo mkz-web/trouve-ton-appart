@@ -115,10 +115,13 @@ for (const g of Object.values(A.guides)) {
   }
   cas(`plafonds identiques au simulateur du guide (${compares} comparaisons)`, compares > 20000 && !ecarts.length, ecarts.slice(0, 4));
   cas("plafonds : presque toutes les communes du guide sont comparées", absentes <= 2, `${absentes} communes du guide absentes des délais`);
-  // Service-public F869, tableau « Au moins 1 personne a la carte mobilité inclusion invalidité », relu le 13/12/2026.
+  // Service-public F869 (relu le 13/12/2026) : la carte « invalidité » fait passer un foyer de 1 à 5 personnes à la
+  // catégorie au-dessus. Attendu lu dans plafonds.json, dont les montants ont leur propre garde : écrits en dur ici,
+  // ils faisaient rougir le banc à chaque 1er janvier.
+  const PLS = JSON.parse(fs.readFileSync(new URL("../data/plafonds.json", import.meta.url), "utf8")).hlm.plafonds.PLS;
   const pls = (zone, n) => R.plafondHlm(A.baremes, "PLS", zone, R.categorieHlm(n, 0, false, true));
-  egal("plafonds : carte invalidité, Paris, 1 à 5 personnes (F869)", [1, 2, 3, 4, 5].map((n) => pls("paris", n)), [52303, 68562, 81858, 97395, 109595]);
-  egal("plafonds : carte invalidité, Île-de-France, 1 à 5 personnes (F869)", [1, 2, 3, 4, 5].map((n) => pls("idf", n)), [52303, 62871, 75309, 89150, 100322]);
+  egal("plafonds : carte invalidité, Paris, catégorie au-dessus (règle F869)", [1, 2, 3, 4, 5].map((n) => pls("paris", n)), [2, 3, 4, 5, 6].map((c) => PLS.paris[c]));
+  egal("plafonds : carte invalidité, Île-de-France, catégorie au-dessus (règle F869)", [1, 2, 3, 4, 5].map((n) => pls("idf", n)), [2, 3, 4, 5, 6].map((c) => PLS.idf[c]));
   egal("plafonds : foyer sans adulte refusé", R.calculerPlafonds(A.baremes, { zoneHlm: "paris", zoneLli: "Abis", occupants: 2, charges: 2, rfr: 1 }).etat, "incoherent");
 }
 for (const [q, attendu] of P.plafonds) egal(`question de plafonds : « ${q} »`, R.estQuestionPlafonds(q), attendu);

@@ -93,13 +93,13 @@ async function plafonds(acces, e) {
   if (rfr === undefined) L.push(`Plafonds de ressources pour ce foyer, ${nomCommune(c)} (zone « ${F.plaf.zones[zone]} ») :`);
   else if (r.etat === "hlm") L.push(`Revenu de ${euros(rfr)} : sous les plafonds du logement social à ${nomCommune(c)}. Premier plafond respecté : ${r.atteint.label}, ${r.atteint.desc.charAt(0).toLowerCase()}${r.atteint.desc.slice(1).replace(/\.$/, "")}.`, "Une demande peut être déposée. Cela ne garantit pas l'attribution d'un logement, qui dépend du parc disponible et de la commission.");
   else if (r.etat === "lli") L.push(`Revenu de ${euros(rfr)} : au-dessus des plafonds du logement social à ${nomCommune(c)}, mais sous celui du logement intermédiaire.`);
-  else if (r.etat === "au-dela") L.push(`Revenu de ${euros(rfr)} : au-dessus des plafonds du logement social et du logement intermédiaire à ${nomCommune(c)}. Reste le parc privé.`);
+  else if (r.etat === "au-dela") L.push(`Revenu de ${euros(rfr)} : au-dessus des plafonds du logement social et du logement intermédiaire à ${nomCommune(c)}.${B.millesimeLli === B.millesime ? "" : ` Le barème ${B.millesime} du logement intermédiaire n'est pas encore publié : si vous dépassez de peu, posez la question à l'opérateur.`} Reste le parc privé.`);
   else L.push(`Revenu de ${euros(rfr)} : au-dessus des plafonds du logement social à ${nomCommune(c)}. Pour le logement intermédiaire, le site ne publie pas de plafond dans cette commune : l'ADIL du département peut répondre.`);
   L.push(...r.plafonds.map((p) => `- ${p.label} : ${euros(p.montant)}`));
-  if (r.lli != null) L.push(`- Logement intermédiaire (LLI) : ${euros(r.lli)}`);
+  if (r.lli != null) L.push(`- Logement intermédiaire (LLI) : ${euros(r.lli)} (barème ${B.millesimeLli})`);
   L.push(...ligneAutres(t.autres));
   if (occupants === 2 && charges === 0 && jeune === undefined) L.push("Pour un couple dont la somme des âges ne dépasse pas 55 ans, les plafonds sont plus hauts : précisez jeune_menage.");
-  L.push(`Montants annuels, barème ${B.millesime}, comparés au ${B.rfr}. Résultat indicatif : seul l'organisme qui instruit la demande décide.`);
+  L.push(`Montants annuels, barème ${B.millesime} du logement social, comparés au ${B.rfr}. Résultat indicatif : seul l'organisme qui instruit la demande décide.`);
   L.push(`Détail et simulateur : ${SITE}/guides/plafond-ressources-logement-social/`);
   const suite = rfr === undefined ? "" : r.etat === "hlm" ? "Déposer une demande : /guides/demande-logement-social/" : r.etat === "lli" ? "Candidater : /guides/logement-intermediaire/" : r.etat === "au-dela" ? "Louer sans garant : /guides/visale/" : "";
   if (suite) L.push(suite.replace(": /", `: ${SITE}/`));
