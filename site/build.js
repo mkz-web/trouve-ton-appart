@@ -4111,6 +4111,10 @@ main p,main li{text-wrap:pretty}
  * lignes : un inline-block posé sur la ligne de base y mettait le marqueur
  * sur sa dernière ligne (sources, sommaire). */
 li a:not(.pill):not(.btn){vertical-align:top}
+/* Un inline-block se laisse couper de ses voisins, même après « ( » ou « l' » :
+ * le lien collé à un signe (repéré par typoFr) redevient un lien de texte et
+ * garde sa zone à toucher (78 coupures mesurées de 320 à 430 px, 24/12/2026). */
+li a[data-phrase]:not(.pill):not(.btn){display:inline;vertical-align:baseline}
 /* Rappels d'action (cadence du parcours, tenue par les gabarits). */
 .rappel{background:var(--fond2);border-left:4px solid var(--bleu2);border-radius:12px;padding:12px 22px 12px 18px;margin:1.7rem 0;max-width:72ch}
 .rappel p{margin:0}
@@ -4536,11 +4540,16 @@ function typoFr(html) {
   // Dans une balise protégée, on saute directement à sa balise fermante : un
   // « i<j.communes » de script ressemble à une balise et avalait le </script>
   // (pied de page de l'Observatoire resté sans typographie, vu à la lecture).
-  let out = '', dernier = 0, m;
+  let out = '', dernier = 0, listes = 0, m;
   while ((m = re.exec(html))) {
-    out += texte(html.slice(dernier, m.index)) + m[0];
-    dernier = re.lastIndex;
     const nom = m[2] && m[2].toLowerCase();
+    if (nom === 'li') listes += m[1] ? -1 : 1;
+    // Lien de liste collé au signe qui le précède ou qui le suit : marqué pour
+    // la règle CSS a[data-phrase], qui l'empêche d'en être séparé.
+    const colle = nom === 'a' && !m[1] && listes > 0 && (/[^\s>]/.test(html[m.index - 1])
+      || /^(?:&nbsp;|[^\s<]| [?!;:·])/.test(html.slice(html.indexOf('</a>', re.lastIndex) + 4, re.lastIndex + 4000)));
+    out += texte(html.slice(dernier, m.index)) + (colle ? m[0].replace(/>$/, ' data-phrase>') : m[0]);
+    dernier = re.lastIndex;
     if (nom && !m[1] && PROTEGE.test(nom) && !m[0].endsWith('/>')) {
       const fin = html.toLowerCase().indexOf('</' + nom, dernier);
       const borne = fin < 0 ? html.length : fin;
