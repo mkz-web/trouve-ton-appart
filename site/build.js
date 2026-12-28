@@ -1618,11 +1618,11 @@ for (const g of GUIDES) {
      * (priorités P1→P4, dispositif générique avant ses déclinaisons…), le trier
      * détruirait l'information. Tri désactivé par défaut, activable au cas par
      * cas avec "triable": true si un guide porte un vrai tableau de données. */
-    if (s.table) html += `<div class="table-wrap"><table class="data${s.table.triable ? '' : ' nosort'}">
+    if (s.table) html += tableauGuide(`<div class="table-wrap"><table class="data${s.table.triable ? '' : ' nosort'}">
   <caption class="visually-hidden">${esc(s.table.caption)}</caption>
   <thead><tr>${s.table.headers.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
   <tbody>${s.table.rows.map(r => `<tr>${r.map(c => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody>
-</table></div>`;
+</table></div>`, s.table.rows);
     if (s.encadre) html += encadrePartenaire(s.encadre, false);
     cumulTexte += html.replace(/<[^>]+>/g, ' ').length;
     /* Pas de rappel collé à un encadré de service privé : il attend la section suivante. */
@@ -2482,6 +2482,8 @@ if (PLACE_IDS_SERVIS.size !== PLACE_IDS.size) {
 
 /* ---- Le logement social en chiffres : hub + 1 page par département ---- */
 if (LS_COMMUNES) {
+  /* La source écrit « Demandes au… » : minuscule quand la mention suit une parenthèse. */
+  const dateRef = TENSION ? TENSION._meta.dateReference.replace(/^./, (c) => c.toLowerCase()) : '';
   const recs = LS_COMMUNES.records;
   const communesOf = (d) => recs.filter(r => r.dep === d && (d === '75' ? r.arrondissement || r.code === '75056' : !r.arrondissement));
   const parcOf = (rows) => rows.filter(r => !r.arrondissement).reduce((s, r) => s + (r.nbLogementsSociaux || 0), 0);
@@ -2530,7 +2532,7 @@ if (LS_COMMUNES) {
     const deficitaires = rows.filter(r => r.deficitaire).length;
     const tn = depTension(d);
     return `<tr>
-      <td><a href="/logement-social/chiffres/${DEP_SLUGS[d]}/">${esc(DEP_NOMS[d])} (${d})</a></td>
+      <td><a href="/logement-social/chiffres/${DEP_SLUGS[d]}/">${esc(DEP_NOMS[d])}&nbsp;(${d})</a></td>
       <td class="num">${fmt(parc)}</td>
       <td class="num">${d === '75' ? 1 : rows.length}</td>
       <td class="num">${fmt(deficitaires)}</td>
@@ -2549,12 +2551,12 @@ if (LS_COMMUNES) {
   </div>
   ${illu('illu-chiffres', 'Illustration : des immeubles et des barres de graphique, le logement social en chiffres')}
 </header>
-<div class="table-wrap"><table class="data">
+${enFiches(`<div class="table-wrap"><table class="data">
   <caption class="visually-hidden">Logement social par département en Île-de-France (RPLS au 1ᵉʳ janvier 2024)</caption>
   <thead><tr><th scope="col">Département</th><th scope="col" class="num">Parc social (RPLS)</th><th scope="col" class="num">Communes couvertes</th><th scope="col" class="num">Communes déficitaires (SRU)</th>${TENSION ? '<th scope="col" class="num">Délai médian</th><th scope="col" class="num">Demandes / attribution</th>' : ''}</tr></thead>
   <tbody>${depRows}</tbody>
-</table></div>
-${TENSION && TENSION._meta.region ? `<p>En Île-de-France, le délai médian d'attribution est de <strong>${fmt(TENSION._meta.region.delaiMois)} mois</strong> et l'on compte <strong>${fmt(TENSION._meta.region.tension, 1)} demandes en cours pour une attribution</strong> (${esc(TENSION._meta.dateReference)}, source DRIHL). <a href="/logement-social/delais/">Ouvrir l'observatoire des délais et le classement des communes →</a></p>` : ''}
+</table></div>`, 'lignes')}
+${TENSION && TENSION._meta.region ? `<p>En Île-de-France, le délai médian d'attribution est de <strong>${fmt(TENSION._meta.region.delaiMois)} mois</strong> et l'on compte <strong>${fmt(TENSION._meta.region.tension, 1)} demandes en cours pour une attribution</strong> (${esc(dateRef)}, source DRIHL). <a href="/logement-social/delais/">Ouvrir l'observatoire des délais et le classement des communes →</a></p>` : ''}
 <p>Choisissez un département pour le détail commune par commune, ou utilisez la <a href="/recherche/">recherche</a> pour aller directement à votre commune.</p>
 ${legende}
 <p class="pills"><strong>Guides utiles&nbsp;:</strong> <a class="pill" href="/guides/demande-logement-social/">Demande de logement social</a> <a class="pill" href="/guides/recours-dalo/">Recours DALO</a> <a class="pill" href="/guides/logement-intermediaire/">Logement intermédiaire</a></p>`;
@@ -2657,20 +2659,20 @@ ${ressourcesDep(d, 'logement-social/chiffres')}
     };
     /* Tri sur la valeur non arrondie : l'affichage reste en mois entiers. */
     const dExact = (t) => (t.delaiMoisExact != null ? t.delaiMoisExact : t.delaiMois);
-    const rangee = (t, i) => `<tr>
-      <td class="num rank">${i + 1}</td>
-      <td>${lien(t.code, nomDe.get(t.code) || t.nom)}${t.dep ? ` <small>(${esc(t.dep)})</small>` : ''}</td>
-      <td class="num">${fmt(t.delaiMois)}&nbsp;mois</td>
-      <td class="num">${fmt(t.tension, 1)}</td>
-      <td class="num">${fmt(t.attributions)}</td>
+    const rangee = (t, i) => `<tr role="row">
+      <td role="cell" class="num rank">${i + 1}</td>
+      <td role="cell">${lien(t.code, nomDe.get(t.code) || t.nom)}${t.dep ? `&nbsp;<small>(${esc(t.dep)})</small>` : ''}</td>
+      <td role="cell" class="num">${fmt(t.delaiMois)}&nbsp;mois</td>
+      <td role="cell" class="num">${fmt(t.tension, 1)}</td>
+      <td role="cell" class="num">${fmt(t.attributions)}</td>
     </tr>`;
     const rapides = classables.slice().sort((a, b) => dExact(a) - dExact(b) || b.attributions - a.attributions).slice(0, 20);
     const lentes = classables.slice().sort((a, b) => dExact(b) - dExact(a) || b.attributions - a.attributions).slice(0, 20);
-    const tete = `<thead><tr><th scope="col" class="num rank"><abbr title="Rang dans le classement par délai médian">Rang</abbr></th><th scope="col">Commune</th><th scope="col" class="num">Délai médian</th><th scope="col" class="num">Demandes / attribution</th><th scope="col" class="num">Attributions ${TENSION._meta.millesime}</th></tr></thead>`;
+    const tete = `<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader" class="num rank"><abbr title="Rang dans le classement par délai médian">Rang</abbr></th><th scope="col" role="columnheader">Commune</th><th scope="col" role="columnheader" class="num">Délai médian</th><th scope="col" role="columnheader" class="num">Demandes&nbsp;/ attribution</th><th scope="col" role="columnheader" class="num">Attributions ${TENSION._meta.millesime}</th></tr></thead>`;
     const depRowsDelai = (TENSION._meta.departements || []).slice()
       .sort((a, b) => (a.delaiMois ?? 999) - (b.delaiMois ?? 999))
       .map(x => `<tr>
-        <td><a href="/logement-social/chiffres/${DEP_SLUGS[x.code]}/">${esc(x.nom)} (${esc(x.code)})</a></td>
+        <td><a href="/logement-social/chiffres/${DEP_SLUGS[x.code]}/">${esc(x.nom)}&nbsp;(${esc(x.code)})</a></td>
         <td class="num">${x.delaiMois != null ? fmt(x.delaiMois) + '&nbsp;mois' : 'n.d.'}</td>
         <td class="num">${x.tension != null ? fmt(x.tension, 1) : 'n.d.'}</td>
         <td class="num">${fmt(x.demandes)}</td>
@@ -2718,32 +2720,32 @@ ${CARTE_DELAIS ? `<section>
   <figure class="carte-delais" id="carte-delais"><div class="carte-cadre">
     <img src="/${CARTE_DELAIS_FICHIER}" alt="Carte des communes d'Île-de-France colorées selon le délai médian d'attribution d'un logement social (millésime ${TENSION._meta.millesime}) : du beige clair pour moins de 20 mois au brun foncé pour 40 mois et plus. Les communes sans donnée fiable sont en gris. Le détail chiffré figure dans les tableaux de cette page." width="1000" height="${CARTE_DELAIS.H}" loading="lazy">
     <span class="dl-pin" hidden aria-hidden="true"></span></div>
-    <figcaption>Délai médian d'attribution par commune (${esc(TENSION._meta.dateReference)}). En gris&nbsp;: moins de ${SEUIL} attributions dans l'année ou valeurs masquées par la source, un délai médian n'y serait pas un signal fiable. Paris est représenté par sa valeur départementale. La carte est <a href="/${CARTE_DELAIS_FICHIER}" download>téléchargeable en SVG</a> et librement réutilisable avec la mention «&nbsp;${esc(SITE.name)}&nbsp;» (fond de carte&nbsp;: IGN-Insee via l'API Géo, Etalab).</figcaption>
+    <figcaption>Délai médian d'attribution par commune (${esc(dateRef)}). En gris&nbsp;: moins de ${SEUIL} attributions dans l'année ou valeurs masquées par la source, un délai médian n'y serait pas un signal fiable. Paris est représenté par sa valeur départementale. La carte est <a href="/${CARTE_DELAIS_FICHIER}" download>téléchargeable en SVG</a> et librement réutilisable avec la mention «&nbsp;${esc(SITE.name)}&nbsp;» (fond de carte&nbsp;: IGN-Insee via l'API Géo, Etalab).</figcaption>
   </figure>
 </section>` : ''}
 <section>
   <h2>Les 20 communes où l'attente est la plus courte</h2>
   <p>Communes ayant attribué au moins ${SEUIL} logements en ${TENSION._meta.millesime}, classées par délai médian croissant. À délai affiché identique, les communes sont ordonnées par nombre d'attributions décroissant.</p>
-  <div class="table-wrap"><table class="data">
+  <div class="table-wrap"><table class="data" data-classement role="table">
     <caption class="visually-hidden">Communes d'Île-de-France où le délai médian d'attribution est le plus court (${TENSION._meta.millesime})</caption>
-    ${tete}<tbody>${rapides.map(rangee).join('')}</tbody>
+    ${tete}<tbody role="rowgroup">${rapides.map(rangee).join('')}</tbody>
   </table></div>
 </section>
 <section>
   <h2>Les 20 communes où l'attente est la plus longue</h2>
-  <div class="table-wrap"><table class="data">
+  <div class="table-wrap"><table class="data" data-classement role="table">
     <caption class="visually-hidden">Communes d'Île-de-France où le délai médian d'attribution est le plus long (${TENSION._meta.millesime})</caption>
-    ${tete}<tbody>${lentes.map(rangee).join('')}</tbody>
+    ${tete}<tbody role="rowgroup">${lentes.map(rangee).join('')}</tbody>
   </table></div>
 </section>
 ${PLAFONDS && LS_COMMUNES ? rappelBloc(`<p>Pendant l'attente, sécurisez le dossier&nbsp;: <a href="/guides/plafond-ressources-logement-social/#simulateur">vérifiez vos plafonds avec le simulateur</a>, et gardez votre demande à jour.</p>`) : rappelBloc(RAPPELS_MILIEU[0])}
 <section>
   <h2>Département par département</h2>
-  <div class="table-wrap"><table class="data">
+  ${enFiches(`<div class="table-wrap"><table class="data">
     <caption class="visually-hidden">Délai médian et pression de la demande par département francilien (${TENSION._meta.millesime})</caption>
     <thead><tr><th scope="col">Département</th><th scope="col" class="num">Délai médian</th><th scope="col" class="num">Demandes / attribution</th><th scope="col" class="num">Demandes en cours</th><th scope="col" class="num">Attributions</th></tr></thead>
     <tbody>${depRowsDelai}</tbody>
-  </table></div>
+  </table></div>`, 'lignes')}
 </section>
 <section class="notice">
   <h2>Comment lire ces chiffres (et ce qu'ils ne disent pas)</h2>
@@ -3074,11 +3076,11 @@ function plafondsTables() {
   const tableHlm = (t) => `
 <h3 id="bareme-${t.id.toLowerCase()}">${esc(t.label)} : ${esc(t.nom)}</h3>
 <p>${esc(t.desc)}</p>
-<div class="table-wrap"><table class="data nosort">
+${enFiches(`<div class="table-wrap"><table class="data nosort">
   <caption class="visually-hidden">Plafonds de ressources ${esc(t.label)} en Île-de-France, barème ${esc(P._meta.millesime)}</caption>
   <thead><tr><th scope="col">Composition du foyer</th><th scope="col" class="num">Paris et communes limitrophes</th><th scope="col" class="num">Reste de l'Île-de-France</th></tr></thead>
   <tbody>${lignes(t.id)}</tbody>
-</table></div>`;
+</table></div>`, 'lignes')}`;
   const lliRows = P.lli.categories.map(cat => `<tr>
       <td>${esc(cat.label)}</td>
       ${['Abis', 'A', 'B1'].map(z => `<td class="num">${fmt(P.lli.plafonds[z][cat.id])}&nbsp;€</td>`).join('')}
@@ -3094,11 +3096,11 @@ function plafondsTables() {
   ${rappelBloc(`<p>Au-dessus du PLS&nbsp;? Avant de lire le barème intermédiaire, <a href="#simulateur">le simulateur</a> vous dit si le LLI vous concerne.</p>`)}
   <h3 id="bareme-lli">Au-dessus des plafonds : le logement intermédiaire (LLI)</h3>
   <p>Si vous dépassez le PLS, le logement locatif intermédiaire prend le relais. Attention, il ne suit pas le même découpage géographique&nbsp;: c'est le zonage A/B/C qui s'applique, plus large que « Paris et communes limitrophes ». Les montants ci-dessous sont ceux du barème ${esc(P.lli.millesime)}${P.lli.millesime === P._meta.millesime ? '' : `, le dernier publié à la date du ${esc(dateFrOf(P.lli.verifieLe))}`}.</p>
-  <div class="table-wrap"><table class="data nosort">
+  ${enFiches(`<div class="table-wrap"><table class="data nosort">
     <caption class="visually-hidden">Plafonds de ressources du logement locatif intermédiaire, barème ${esc(P.lli.millesime)}</caption>
     <thead><tr><th scope="col">Composition du foyer</th><th scope="col" class="num">Zone A bis</th><th scope="col" class="num">Zone A</th><th scope="col" class="num">Zone B1</th></tr></thead>
     <tbody>${lliRows}</tbody>
-  </table></div>
+  </table></div>`, 'lignes')}
   <p class="maj">Sources&nbsp;: ${P._meta.sources.map(s => `<a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.label)}</a>`).join(' · ')}. Barème vérifié le ${esc(dateFrOf(P._meta.verifieLe))}. Les plafonds sont revalorisés par arrêté chaque 1ᵉʳ janvier.</p>
 </section>`;
 }
@@ -3945,6 +3947,7 @@ main:focus{outline:none}
 .cta-arrow{display:inline-block;transition:transform .24s cubic-bezier(.34,1.4,.5,1)}
 .card:hover .cta-arrow,.card:focus-visible .cta-arrow,a:hover>.cta-arrow,a:focus-visible>.cta-arrow{transform:translateX(5px)}
 .grid-suite .card:last-child:nth-child(odd){grid-column:1/-1}
+@media(max-width:979px){.grid-outils .card:last-child:nth-child(odd){grid-column:1/-1}}
 .guide-body .pills>strong{flex-basis:100%}
 .grid-guides{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 .card-guide{display:flex;gap:14px;align-items:flex-start}
@@ -4103,7 +4106,10 @@ main p a:not([class]):hover,main li a:not([class]):hover,main p a:not([class]):f
 main .js-cookies{padding:8px 0;margin:-8px 0;color:var(--bleu2)}
 .dl-aide,.carte-delais figcaption{max-width:60ch}
 .card-outil h3+.outil-accroche{margin-top:.35rem}
-@media(max-width:767px){.data td:first-child,.data th:first-child{min-width:8.5rem}}
+@media(max-width:767px){.data td:first-child:not(.rank),.data th:first-child:not(.rank){min-width:8.5rem}}
+/* Un numéro de téléphone ne se coupe pas (« 09 70 25 10 / 16 », 28/12/2026). */
+main a[href^="tel:"]{white-space:nowrap}
+table[data-classement] td a{display:inline}
 .js-cookies:hover,.consent-txt a:hover,.carte-delais figcaption a:hover{text-decoration-thickness:2px;text-decoration-color:var(--accent)}
 li a:not(.pill):not(.btn),td a,.dir-links a,.dir-meta a,.result-list a{display:inline-block;padding:.3rem 0;margin:-.3rem 0}
 /* Mesure de ligne. Piège de l'unité ch mesuré ici : le « 0 » de Segoe UI est
@@ -4312,6 +4318,44 @@ table.data{border-collapse:collapse;width:100%;font-size:.92rem;background:var(-
 .data tbody tr:hover td{background:var(--fond2)}
 .data td.num,.data th.num{text-align:right;font-variant-numeric:tabular-nums}
 .data td.bar{background-image:linear-gradient(90deg,var(--tbg,var(--ciel)) var(--pct,0%),transparent 0);background-origin:content-box;background-repeat:no-repeat}
+/* Petite tablette, téléphone couché : en-têtes en minuscules, assez étroits
+ * pour que six colonnes tiennent encore. */
+@media(min-width:640px) and (max-width:767px){.data th{text-transform:none;letter-spacing:0}}
+@media(min-width:640px){table[data-classement] td:nth-child(2){white-space:nowrap}table[data-classement] th.rank{padding-bottom:14px}}
+/* Téléphone : fiches (enFiches) et classement sur deux lignes. Les cellules se
+ * touchent et portent seules les marges, sinon le fond alterné se troue. */
+@media(max-width:639px){
+table[data-fiches],table[data-fiches] tbody,table[data-fiches] tr,table[data-fiches] td{display:block}
+table[data-fiches] thead{display:none}
+table[data-fiches] tr{border-top:1px solid var(--bord)}
+table[data-fiches] tr:first-child{border-top:0}
+table[data-fiches] td,table[data-fiches] td:first-child{border-top:0;min-width:0;padding:3px 14px}
+table[data-fiches] td:first-child{padding-top:12px;font-weight:650}
+table[data-fiches] td:last-child{padding-bottom:12px}
+table[data-fiches] td[data-colonne]::before{content:attr(data-colonne);color:var(--gris);font-weight:400;text-align:left}
+table[data-fiches=lignes] td[data-colonne]{display:flex;justify-content:space-between;align-items:baseline;gap:14px;text-align:right;white-space:nowrap}
+table[data-fiches=lignes] td[data-colonne]::before{white-space:normal}
+table[data-fiches=blocs] td[data-colonne]::before{display:block}
+table[data-fiches=blocs] td[data-colonne]{padding-top:5px;padding-bottom:5px}
+table[data-fiches=blocs] td:last-child{padding-bottom:12px}
+table[data-classement],table[data-classement] thead,table[data-classement] tbody{display:block}
+table[data-classement] tr{display:grid;grid-template-columns:2.6rem minmax(4.5rem,.8fr) minmax(0,1.15fr) minmax(0,1.15fr);border-top:1px solid var(--bord)}
+table[data-classement] thead tr{border-top:0}
+table[data-classement] td{border-top:0;padding:0 8px 10px}
+table[data-classement] .rank{grid-row:1/3}
+table.data[data-classement] thead th.rank{height:auto}
+table[data-classement] td.rank{padding:10px 0 0;color:var(--gris);text-align:center}
+table[data-classement] td:nth-child(2){grid-column:2/-1;padding:10px 8px 2px;font-weight:650}
+table[data-classement] td:nth-child(3){grid-column:2/3;font-weight:650;text-align:left;padding-right:0;white-space:nowrap}
+table[data-classement] th{display:flex;align-items:center;text-transform:none;letter-spacing:0;border-bottom:0;background:var(--fond2)}
+table[data-classement] th.rank{justify-content:center;align-items:flex-start;padding-top:14px;padding-left:0;padding-right:0}
+table[data-classement] th:nth-child(2){grid-column:2/-1}
+table[data-classement] th:nth-child(3){grid-column:2/3}
+table[data-classement] .th-sort{padding:6px 8px;gap:.25em}
+table[data-classement] th:nth-child(n+4) .th-sort{padding-left:0}
+table[data-classement] th:nth-child(3) .th-sort{justify-content:flex-start;text-align:left;padding-right:5px}
+}
+@media(max-width:339px){table[data-classement] .th-ind{display:none}}
 /* Jauges animées : --pct enregistrée pour être interpolable ; la classe
  * jauge-anim (posée par JS, donc jamais en no-JS ni reduced-motion) met les
  * barres à zéro et in-view les libère. Le !important est nécessaire pour
@@ -4508,6 +4552,35 @@ if (CARTE_DELAIS) {
  * partaient encore dans le source public de deux guides. Un <!-- en milieu
  * de ligne (chaîne JS, exemple dans du texte) n'est pas touché ; le site
  * n'émet aucun commentaire conditionnel. */
+/* Tableau lisible sur téléphone sans le faire glisser (28/12/2026) : sous 640 px,
+ * chaque ligne devient une fiche, la première cellule en titre, chaque autre
+ * valeur précédée du nom de sa colonne (attribut lu par le CSS). Mode
+ * « lignes » : nom à gauche et valeur à droite, pour des valeurs courtes. Mode
+ * « blocs » : nom au-dessus, pour du texte. Mesuré à 360 px avant : 23 tableaux
+ * sur 26 cachaient de 36 à 544 px, montants et délais compris. */
+function enFiches(table, mode) {
+  const noms = [...table.matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/g)].map(m => typoFr(m[1].replace(/<[^>]+>/g, '').trim()));
+  const corps = table.indexOf('<tbody>');
+  if (corps < 0 || !noms.length) throw new Error('enFiches : tableau sans en-tête ou sans corps.');
+  return table.slice(0, corps).replace(/<table class="([^"]*)"/, (_, c) => `<table class="${c}" data-fiches="${mode}"`)
+    + table.slice(corps).replace(/<tr\b[^>]*>[\s\S]*?<\/tr>/g, (tr) => {
+      let i = -1;
+      return tr.replace(/<td\b/g, (td) => {
+        i++;
+        if (i >= noms.length) throw new Error('enFiches : cellule sans colonne.');
+        return i ? `${td} data-colonne="${noms[i]}"` : td;
+      });
+    });
+}
+/* Un tableau de guide reste un tableau s'il tient à 320 px : deux colonnes, ou
+ * des cellules toutes courtes. La règle vaut pour les guides à venir. */
+function tableauGuide(html, rows) {
+  const net = (c) => c.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+  const court = (cellules) => cellules.every(c => net(c).length <= 20);
+  html = html.replace(/(<td\b[^>]*>)\+ (?=\d)/g, '$1+&nbsp;');
+  if (rows[0].length < 3 || rows.every(court)) return html;
+  return enFiches(html, rows.every(r => court(r.slice(1))) ? 'lignes' : 'blocs');
+}
 /* Typographie française du texte servi (16/11/2026, contrôle design TYP-07) :
  * insécable avant « ? ! ; : », à l'intérieur des guillemets, entre un nombre
  * et « % » ou « € », dans les milliers ; apostrophe typographique entre deux
