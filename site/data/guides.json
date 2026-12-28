@@ -2548,8 +2548,8 @@
       "logement-intermediaire",
       "demande-logement-social"
     ],
-    "title": "Bail réel solidaire (BRS) en Île-de-France : le guide 2026",
-    "metaDescription": "Ce qu'on achète vraiment, les plafonds de ressources 2026, la redevance et la revente encadrée : le guide honnête du BRS, avantages et limites compris.",
+    "title": "Bail réel solidaire (BRS) en Île-de-France : le guide 2027",
+    "metaDescription": "Ce qu'on achète vraiment, les plafonds de ressources 2027, la redevance et la revente encadrée : le guide honnête du BRS, avantages et limites compris.",
     "h1": "Bail réel solidaire : acheter son logement sans acheter le terrain",
     "intro": "Le bail réel solidaire, ou BRS, permet de devenir propriétaire de son logement en zone tendue à un prix inférieur au marché. Le principe : vous achetez les murs, un organisme agréé garde le terrain et vous le loue. La décote réelle est plus modeste que ne le laissent croire les brochures, et en contrepartie la revente est encadrée et la plus-value limitée. Nous ne vendons pas de BRS : voici ce que le dispositif apporte, ce qu'il coûte réellement en Île-de-France, et dans quels cas il vaut mieux rester locataire.",
     "sections": [
@@ -2566,10 +2566,10 @@
         "h2": "Qui peut acheter en BRS ? Les plafonds de ressources",
         "paragraphs": [
           "Les plafonds applicables sont ceux du PSLA, le prêt social location-accession. Ils reposent sur votre revenu fiscal de référence de l'avant-dernière année, comme pour le logement social, mais ce sont des montants différents et nettement plus élevés que ceux du parc HLM classique.",
-          "L'essentiel de l'Île-de-France relève des zones A et A bis, donc de la première colonne, mais pas la totalité : plusieurs communes, notamment en Seine-et-Marne, sont classées en zone B1, où les plafonds divergent à partir de trois personnes. Vérifiez le classement de votre commune avant de vous fier à une colonne, le zonage ayant encore été modifié en septembre 2025 puis en juin 2026. Ces plafonds sont par ailleurs revalorisés chaque année : ceux ci-dessous résultent de l'arrêté du 24 février 2026."
+          "L'essentiel de l'Île-de-France relève des zones A et A bis, donc de la première colonne, mais pas la totalité : plusieurs communes, notamment en Seine-et-Marne, sont classées en zone B1, où les plafonds divergent à partir de trois personnes. Vérifiez le classement de votre commune avant de vous fier à une colonne, le zonage ayant encore été modifié en septembre 2025 puis en juin 2026. Ces plafonds sont par ailleurs revalorisés chaque année : ceux ci-dessous résultent de l'arrêté du 22 décembre 2026 et s'appliquent à compter du 1er janvier 2027."
         ],
         "table": {
-          "caption": "Plafonds de ressources pour acheter en bail réel solidaire (barème PSLA, arrêté du 24 février 2026)",
+          "caption": "Plafonds de ressources pour acheter en bail réel solidaire (barème PSLA 2027, arrêté du 22 décembre 2026)",
           "headers": [
             "Composition du foyer",
             "Zones A bis et A",
@@ -2579,45 +2579,45 @@
           "rows": [
             [
               "Une personne",
-              "38 844 €",
-              "38 844 €",
-              "33 771 €"
+              "39 454 €",
+              "39 454 €",
+              "34 302 €"
             ],
             [
               "Deux personnes sans personne à charge, hors jeune ménage, ou une personne en situation de handicap",
-              "58 057 €",
-              "58 057 €",
-              "45 100 €"
+              "58 969 €",
+              "58 969 €",
+              "45 809 €"
             ],
             [
               "Trois personnes, ou un jeune ménage sans personne à charge",
-              "76 105 €",
-              "69 786 €",
-              "54 235 €"
+              "77 301 €",
+              "70 882 €",
+              "55 087 €"
             ],
             [
               "Quatre personnes",
-              "90 863 €",
-              "83 594 €",
-              "65 476 €"
+              "92 290 €",
+              "84 907 €",
+              "66 505 €"
             ],
             [
               "Cinq personnes",
-              "108 107 €",
-              "98 956 €",
-              "77 023 €"
+              "109 805 €",
+              "100 511 €",
+              "78 233 €"
             ],
             [
               "Six personnes",
-              "121 650 €",
-              "111 359 €",
-              "86 805 €"
+              "123 561 €",
+              "113 108 €",
+              "88 169 €"
             ],
             [
               "Par personne supplémentaire",
-              "+ 13 557 €",
-              "+ 12 408 €",
-              "+ 9 683 €"
+              "+ 13 770 €",
+              "+ 12 603 €",
+              "+ 9 835 €"
             ]
           ]
         }
@@ -2625,7 +2625,7 @@
       {
         "h2": "Combien ça coûte réellement : le prix, puis la redevance",
         "paragraphs": [
-          "Le prix de vente au mètre carré est plafonné par le même arrêté : 5 837 € en zone A bis et 4 423 € en zone A, hors taxes. La surface de référence est la surface habitable augmentée de la moitié des surfaces annexes. Mais le plafond n'est pas le prix pratiqué : dans la Métropole du Grand Paris, le prix médian constaté est de 3 900 €/m² habitable toutes taxes comprises, dans une fourchette de 3 231 à 5 350 € (Apur, octobre 2025). À Paris, la Ville a commercialisé 230 logements à moins de 5 000 €/m² en septembre 2025, dans les 18e, 19e et 20e arrondissements.",
+          "Le prix de vente au mètre carré est plafonné par le même arrêté, à compter du 1er janvier 2027 : 5 885 € en zone A bis et 4 459 € en zone A, hors taxes. La surface de référence est la surface habitable augmentée de la moitié des surfaces annexes. Mais le plafond n'est pas le prix pratiqué : dans la Métropole du Grand Paris, le prix médian constaté est de 3 900 €/m² habitable toutes taxes comprises, dans une fourchette de 3 231 à 5 350 € (Apur, octobre 2025). À Paris, la Ville a commercialisé 230 logements à moins de 5 000 €/m² en septembre 2025, dans les 18e, 19e et 20e arrondissements.",
           "À ce prix s'ajoute la redevance foncière, tous les mois, pendant toute la durée du bail. Elle n'est pas encadrée par la loi : son montant dépend du montage de l'opération. Dans la Métropole du Grand Paris, l'Apur relève une redevance moyenne de 2,30 €/m² habitable par mois, qu'il donne égale à la médiane, dans une fourchette de 1,40 à 3,60 € selon les opérations (données au 31 décembre 2024). C'est nettement plus qu'à l'échelle nationale, où la médiane des programmes livrés en zones A et A bis s'établit à 1,3 €/m² (observatoire Foncier Solidaire France, données au 31 décembre 2025) : comptez donc plutôt 138 € par mois pour 60 m² en petite couronne que 78 €. À Paris, la Foncière de la Ville de Paris applique 2,65 €/m² par mois, soit environ 133 € pour 50 m².",
           "Trois opérations franciliennes fichées par l'Apur donnent des repères concrets : Unisson, à Noisy-le-Grand et Villiers-sur-Marne (48 logements livrés en mars 2024), 3 115 €/m² et 1,37 €/m² de redevance ; Les Séquentielles, à Bry-sur-Marne (38 logements, mars 2024), 3 794 €/m² et 2,70 €/m² ; Les Météores, à Saint-Denis (22 logements, janvier 2025), 3 814 €/m² et 1,90 €/m². L'écart de redevance du simple au double entre deux programmes voisins n'a rien d'anormal : il dépend du montage financier de l'OFS.",
           "Le calcul à faire est donc celui de la charge totale : mensualité de crédit plus redevance. Un repère utile : quand l'organisme finance le terrain surtout par l'emprunt, sans autre effort public ou privé, la redevance descend rarement sous 2,50 €/m² par mois (Apur, octobre 2025). À l'inverse, certaines communes posent un plafond dans leur charte, comme Villiers-sur-Marne à 2,00 €/m². Ces deux repères encadrent ce qui se pratique.",
@@ -2688,7 +2688,7 @@
       },
       {
         "q": "Qui peut bénéficier d'un BRS ?",
-        "a": "Toute personne dont le revenu fiscal de référence reste sous les plafonds du PSLA, soit 38 844 € pour une personne seule en zones A et A bis en 2026, et qui occupera le logement comme résidence principale. Ces plafonds sont sensiblement plus élevés que ceux du logement social classique."
+        "a": "Toute personne dont le revenu fiscal de référence reste sous les plafonds du PSLA, soit 39 454 € pour une personne seule en zones A et A bis en 2027, et qui occupera le logement comme résidence principale. Ces plafonds sont sensiblement plus élevés que ceux du logement social classique."
       },
       {
         "q": "Peut-on louer un logement acheté en BRS ?",
@@ -2725,8 +2725,8 @@
         "url": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074096/LEGISCTA000032919234/"
       },
       {
-        "label": "Plafonds de ressources et de prix du PSLA 2026 (ANIL)",
-        "url": "https://www.anil.org/aj-accession-sociale-psla-zones-anru-plafonds-2026/"
+        "label": "Arrêté du 22 décembre 2026 fixant les plafonds de ressources et de prix du PSLA pour 2027 (Légifrance)",
+        "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055348146"
       }
     ],
     "tldr": [
