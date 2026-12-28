@@ -245,6 +245,15 @@ async function onglet(port) {
   return p;
 }
 
+async function portDe(profil, essais = 120) {
+  const f = path.join(profil, 'DevToolsActivePort');
+  for (let i = 0; i < essais; i++) {
+    try { const p = Number(fs.readFileSync(f, 'utf8').split('\n')[0]); if (p > 0) return p; } catch { /* pas encore écrit */ }
+    await new Promise(r => setTimeout(r, 250));
+  }
+  return 0;
+}
+
 async function attendre(port, essais = 60) {
   for (let i = 0; i < essais; i++) {
     try { await getJson(port, '/json/version'); return true; } catch { await new Promise(r => setTimeout(r, 250)); }
@@ -263,12 +272,15 @@ function client(url) {
     if (permanents.has(m.method)) permanents.get(m.method)(m.params || {});
     if (surEvenement.has(m.method)) { surEvenement.get(m.method)(); surEvenement.delete(m.method); }
   });
+  /* Navigateur perdu en route : échec net, jamais une attente sans fin. */
+  let voulu = false;
+  ws.addEventListener('close', () => { if (!voulu) { console.error('✗ Le navigateur s\'est fermé pendant le contrôle.'); process.exit(1); } });
   return {
     pret: new Promise(r => ws.addEventListener('open', r)),
     envoyer: (method, params = {}) => new Promise(r => { const n = ++id; attente.set(n, r); ws.send(JSON.stringify({ id: n, method, params })); }),
     attendreEvenement: (m, ms = 12000) => new Promise(r => { surEvenement.set(m, r); setTimeout(r, ms); }),
     sur: (m, cb) => permanents.set(m, cb),
-    fermer: () => ws.close(),
+    fermer: () => { voulu = true; ws.close(); },
   };
 }
 
@@ -339,9 +351,8 @@ function client(url) {
 
   const srv = await serveur();
   const profil = fs.mkdtempSync(path.join(require('os').tmpdir(), 'tta-rendu-'));
-  const portCdp = 9222 + Math.floor(Math.random() * 500);
   const nav = spawn(exe, [
-    '--headless=new', `--remote-debugging-port=${portCdp}`, `--user-data-dir=${profil}`,
+    '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profil}`,
     '--no-first-run', '--no-default-browser-check', '--disable-gpu', '--hide-scrollbars',
     '--disable-extensions', '--mute-audio', 'about:blank',
   ], { stdio: 'ignore' });
@@ -353,7 +364,11 @@ function client(url) {
   };
   process.on('exit', nettoyer);
 
-  if (!await attendre(portCdp)) { console.error('✗ Le navigateur n\'a pas répondu.'); nettoyer(); process.exit(1); }
+  /* Port choisi par le navigateur et lu dans son profil : tiré au hasard, deux
+   * contrôles menés de front tombaient parfois sur le même, et l'un attendait
+   * sans fin un navigateur déjà fermé (28/12/2026). */
+  const portCdp = await portDe(profil);
+  if (!portCdp || !await attendre(portCdp)) { console.error('✗ Le navigateur n\'a pas répondu.'); nettoyer(); process.exit(1); }
 
   const cible = await onglet(portCdp);
   const c = client(cible.webSocketDebuggerUrl);
