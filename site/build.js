@@ -635,8 +635,14 @@ const CREDIT_EN = '<p class="footer-credit">Website designed and published by <a
  * document.prerendering posée sur le bootstrap consentement (ne jamais
  * charger Clarity ni afficher le bandeau pour une page jamais montrée). */
 /* /go/* exclu : ce sont les redirections vers les partenaires ; un prérendu au
- * survol compterait un clic qui n'a pas eu lieu et chargerait le site tiers. */
-const SPECULATION = '<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/go/*"}}]},"eagerness":"moderate"}]}</script>';
+ * survol compterait un clic qui n'a pas eu lieu et chargerait le site tiers.
+ *
+ * Barre initiale des motifs écrite en échappement JSON (28/12/2026) : Google
+ * prenait "/*" et "/go/*" pour des liens et les visitait (404 et « bloquée par
+ * robots.txt » dans la Search Console). Le navigateur lit la même règle. */
+const SPECULATION = `<script type="speculationrules">${JSON.stringify({
+  prerender: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/go/*' } }] }, eagerness: 'moderate' }],
+}).split('"/').join('"' + String.fromCharCode(92) + 'u002f')}</script>`;
 
 /* Page « Qui fait ce site ? » (E-E-A-T) : PRÊTE MAIS NON PUBLIÉE, décision du
  * 07/08/2026. Tant que ce drapeau est à false, la page n'est ni générée, ni
@@ -4910,7 +4916,11 @@ fs.writeFileSync(path.join(DIST, 'sitemap.xml'), sitemap);
  *
  * Le « pourquoi » reste ici, en commentaire JS. Seules les définitions
  * normatives partent dans le fichier servi (règle du 26/07 : un raisonnement de
- * build n'a rien à faire dans la sortie publique). */
+ * build n'a rien à faire dans la sortie publique).
+ *
+ * /go/ n'est pas bloqué ici (28/12/2026) : bloquée, une adresse liée peut entrer
+ * dans l'index sans que Google lise son noindex, et c'est arrivé. Le noindex
+ * est posé sur ces redirections par _headers, plus bas. */
 fs.writeFileSync(path.join(DIST, 'robots.txt'), `# Content-Signal (contentsignals.org) : aucune restriction n'est exprimée.
 # search   : indexation et résultats de recherche
 # ai-input : usage comme source d'une réponse générative
@@ -4918,7 +4928,6 @@ fs.writeFileSync(path.join(DIST, 'robots.txt'), `# Content-Signal (contentsignal
 User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
-Disallow: /go/
 
 Sitemap: ${SITE.baseUrl}/sitemap.xml
 
@@ -4970,6 +4979,9 @@ fs.writeFileSync(path.join(DIST, '_headers'), `/*
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'inline-speculation-rules' https://*.clarity.ms; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.clarity.ms https://c.bing.com; connect-src 'self' https://*.clarity.ms https://c.bing.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/go/*
+  X-Robots-Tag: noindex, nofollow
 
 https://:project.pages.dev/*
   X-Robots-Tag: noindex
