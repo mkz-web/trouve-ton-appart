@@ -1,14 +1,14 @@
 {
-  "date": "2026-09-09T07:50:45.126Z",
+  "date": "2026-12-30T14:36:27.239Z",
   "origine": "https://trouve-ton-appart.fr",
   "qualite": 82,
   "captures": [
     {
       "fichier": "accueil-1280.webp",
-      "octets": 57104,
+      "octets": 68678,
       "innerWidth": 1280,
       "scrollWidth": 1280,
-      "h1": "Le logement en Île-de-France, enfin dans le bon ordre.",
+      "h1": "Se loger en France, enfin dans le bon ordre.",
       "bandeau": "masque",
       "imagesEnEchec": 0,
       "clarity": "undefined",
@@ -19,10 +19,10 @@
     },
     {
       "fichier": "accueil-375.webp",
-      "octets": 64934,
+      "octets": 68238,
       "innerWidth": 375,
       "scrollWidth": 375,
-      "h1": "Le logement en Île-de-France, enfin dans le bon ordre.",
+      "h1": "Se loger en France, enfin dans le bon ordre.",
       "bandeau": "masque",
       "imagesEnEchec": 0,
       "clarity": "undefined",
@@ -33,10 +33,10 @@
     },
     {
       "fichier": "observatoire-1280.webp",
-      "octets": 78466,
+      "octets": 71114,
       "innerWidth": 1280,
       "scrollWidth": 1280,
-      "h1": "L'Observatoire des délais du logement social en Île-de-France",
+      "h1": "L’Observatoire des délais du logement social en Île‑de‑France",
       "bandeau": "masque",
       "imagesEnEchec": 0,
       "clarity": "undefined",

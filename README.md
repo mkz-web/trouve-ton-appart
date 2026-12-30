@@ -31,7 +31,7 @@
 <p align="center"><sub>Ce README est en français. <a href="#in-english">English summary at the end.</a></sub></p>
 
 <p align="center">
-  <img src=".github/readme/accueil-1280.webp" alt="Accueil de trouve-ton-appart.fr à 1 280 px : titre « Le logement en Île-de-France, enfin dans le bon ordre. », bouton « Faire le diagnostic (2 min) », bouton « Voir tous nos outils », skyline dessinée à droite" width="640">
+  <img src=".github/readme/accueil-1280.webp" alt="Accueil de trouve-ton-appart.fr à 1 280 px : titre « Se loger en France, enfin dans le bon ordre. », bouton « Faire le diagnostic (2 min) », bouton « Voir tous nos outils », skyline dessinée à droite" width="640">
   <img src=".github/readme/accueil-375.webp" alt="Le même accueil à 375 px : menu complet empilé, titre, texte et les deux boutons dans le premier écran, aucun défilement horizontal" width="185">
 </p>
 <p align="center"><sub>Accueil en production, capturé le 09/09/2026 à 1 280 px et à 375 px par <code>site/capturer-readme.js</code>, consentement refusé avant le chargement (aucun bandeau, aucun script de mesure).</sub></p>

@@ -61,9 +61,9 @@ if (!(opts.qualite >= 1 && opts.qualite <= 100)) { console.error('--qualite entr
  * build : un H1 différent veut dire qu'on ne capture pas la page qu'on croit). */
 const CAPTURES = [
   { fichier: 'accueil-1280.webp', chemin: '/', largeur: 1280, hauteur: 800, dpr: 1.25,
-    h1: 'Le logement en Île-de-France, enfin dans le bon ordre.' },
+    h1: 'Se loger en France, enfin dans le bon ordre.' },
   { fichier: 'accueil-375.webp', chemin: '/', largeur: 375, hauteur: 812, dpr: 2, mobile: true,
-    h1: 'Le logement en Île-de-France, enfin dans le bon ordre.' },
+    h1: 'Se loger en France, enfin dans le bon ordre.' },
   { fichier: 'observatoire-1280.webp', chemin: '/logement-social/delais/', largeur: 1280, hauteur: 800, dpr: 1.25,
     h1: "L'Observatoire des délais du logement social en Île-de-France" },
 ];
@@ -123,7 +123,7 @@ async function capturer(port, spec) {
       userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Mobile Safari/537.36',
     });
   }
-  await c.envoyer('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'light' }] });
+  await c.envoyer('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'light' }, { name: 'prefers-reduced-motion', value: 'reduce' }] });
   await c.envoyer('Page.navigate', { url });
   let pret = false;
   for (let i = 0; i < 120 && !pret; i++) {
@@ -150,7 +150,10 @@ async function capturer(port, spec) {
   const defauts = [];
   if (releve.innerWidth !== spec.largeur) defauts.push(`innerWidth ${releve.innerWidth} au lieu de ${spec.largeur}`);
   if (releve.scrollWidth > spec.largeur) defauts.push(`débordement horizontal : scrollWidth ${releve.scrollWidth}`);
-  if (releve.h1 !== spec.h1) defauts.push(`H1 « ${releve.h1} » au lieu de « ${spec.h1} »`);
+  /* Le build pose l'apostrophe courbe (U+2019) et le trait d'union insécable (U+2011) : même titre. */
+  const nu = (s) => String(s).split(String.fromCharCode(0x2019)).join("'").split(String.fromCharCode(0x2011)).join('-')
+    .split(String.fromCharCode(160)).join(' ');
+  if (nu(releve.h1) !== nu(spec.h1)) defauts.push(`H1 « ${releve.h1} » au lieu de « ${spec.h1} »`);
   if (releve.bandeau !== 'masque') defauts.push('bandeau de consentement ' + releve.bandeau);
   if (releve.imagesEnEchec > 0) defauts.push(releve.imagesEnEchec + ' image(s) non chargée(s)');
   if (releve.clarity !== 'undefined') defauts.push('un script de mesure a été chargé malgré le refus');
