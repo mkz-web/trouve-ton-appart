@@ -10,16 +10,16 @@
       "garant-location",
       "bail-mobilite"
     ],
-    "title": "Garantie Visale : conditions et démarches en Île-de-France",
-    "metaDescription": "La garantie Visale remplace gratuitement un garant pour louer. Qui y a droit, comment l'obtenir, quels plafonds à Paris et en Île-de-France.",
-    "h1": "Garantie Visale : le garant gratuit pour louer en Île-de-France",
-    "intro": "Pas de garant ? La garantie Visale d'Action Logement se porte caution gratuitement pour votre location. C'est le dispositif le plus puissant, et le plus recherché, pour débloquer un dossier de location, en particulier à Paris où les bailleurs exigent presque toujours une caution solide.",
+    "title": "Garantie Visale : conditions, plafonds et démarches",
+    "metaDescription": "La garantie Visale remplace gratuitement un garant pour louer. Qui y a droit, comment l'obtenir, quel loyer maximal en Île-de-France et ailleurs.",
+    "h1": "Garantie Visale : le garant gratuit pour louer partout en France",
+    "intro": "Pas de garant ? La garantie Visale d'Action Logement se porte caution gratuitement pour votre location. C'est le dispositif le plus puissant, et le plus recherché, pour débloquer un dossier de location, en particulier dans les grandes villes, où les bailleurs exigent presque toujours une caution solide.",
     "sections": [
       {
         "h2": "Qu'est-ce que la garantie Visale ?",
         "paragraphs": [
           "Visale est une caution locative gratuite accordée par Action Logement. Concrètement, si vous ne payez plus votre loyer, Action Logement rembourse le bailleur (loyers et charges impayés, dans la limite de 36 mois d'impayés durant les 3 premières années du bail dans le parc privé, et de 9 mois déduction faite des aides au logement dans le parc social), puis se retourne vers vous pour échelonner le remboursement. Au-delà des 3 premières années du bail, il faut déposer une nouvelle demande pour rester couvert.",
-          "Pour le propriétaire, c'est une sécurité équivalente, souvent supérieure, à un garant familial. De plus en plus de bailleurs franciliens l'acceptent, et certaines plateformes l'exigent même par défaut."
+          "Pour le propriétaire, c'est une sécurité équivalente, souvent supérieure, à un garant familial. De plus en plus de bailleurs l'acceptent, et certaines plateformes l'exigent même par défaut."
         ]
       },
       {
@@ -31,7 +31,7 @@
           "Les étudiants et chercheurs étrangers en mobilité, sous conditions de titre de séjour."
         ],
         "paragraphs": [
-          "Le logement doit être votre résidence principale, situé en France, et le loyer charges comprises ne doit pas dépasser un plafond qui dépend de la commune : jusqu'à 1 940 € en Île-de-France, 1 575 € ou 1 365 € ailleurs (Service-public.fr, janvier 2026). Vérifiez le plafond exact de votre commune sur le simulateur officiel de visale.fr avant de candidater."
+          "Le logement doit être votre résidence principale, situé en France, et le loyer charges comprises ne doit pas dépasser un plafond qui dépend de la commune : jusqu'à 1 940 € en Île-de-France, 1 575 € ou 1 365 € ailleurs (Service-public.fr, janvier 2026). Un étudiant ou un alternant de moins de 30 ans qui ne justifie pas de ses ressources est couvert jusqu'à 1 000 € en Île-de-France, 840 € ou 680 € ailleurs. Vérifiez le plafond exact de votre commune sur le simulateur officiel de visale.fr avant de candidater."
         ]
       },
       {
@@ -76,8 +76,8 @@
         "a": "Oui, totalement gratuite pour le locataire comme pour le bailleur. Le dispositif est financé par Action Logement (cotisations des entreprises)."
       },
       {
-        "q": "Quel est le plafond de loyer couvert par Visale à Paris ?",
-        "a": "Le plafond dépend de la commune. En Île-de-France, Visale peut couvrir un loyer jusqu'à 1 940 € charges comprises selon votre situation et vos ressources (1 000 € pour un étudiant ou un alternant sans justificatifs de ressources). Le simulateur officiel de visale.fr donne le plafond exact de votre commune."
+        "q": "Quel est le plafond de loyer couvert par Visale ?",
+        "a": "Le plafond dépend de la commune. En Île-de-France, Visale peut couvrir un loyer jusqu'à 1 940 € charges comprises selon votre situation et vos ressources (1 000 € pour un étudiant ou un alternant de moins de 30 ans sans justificatifs de ressources). Ailleurs, le maximum est de 1 575 € ou de 1 365 € selon la commune (840 € ou 680 € sans justificatifs). Le simulateur officiel de visale.fr donne le plafond exact de votre commune."
       },
       {
         "q": "Combien de temps faut-il pour obtenir son visa Visale ?",
@@ -119,16 +119,17 @@
       "recours-dalo",
       "logement-fonctionnaire"
     ],
-    "title": "Demande de logement social en Île-de-France : le guide 2026",
-    "metaDescription": "Demande de logement social à Paris et en Île-de-France : dossier unique en ligne, plafonds, délais réels, DALO et erreurs à éviter.",
-    "h1": "Demande de logement social en Île-de-France : le guide complet",
-    "intro": "Une seule demande en ligne suffit pour candidater auprès de tous les bailleurs sociaux d'Île-de-France. Mais entre le dépôt du dossier, les plafonds de ressources, les délais réels et les canaux d'accélération méconnus (Action Logement, DALO), le parcours reste opaque. Voici comment le prendre dans le bon ordre.",
+    "title": "Demande de logement social : dossier, plafonds et délais",
+    "metaDescription": "Demande de logement social : où la déposer, un dossier par département ou un seul en Île-de-France, plafonds, délais réels, DALO et erreurs à éviter.",
+    "h1": "Demande de logement social : le guide complet",
+    "intro": "Un seul dossier suffit pour candidater auprès de tous les bailleurs sociaux d'un département, et de toute la région en Île-de-France. Mais entre le dépôt du dossier, les plafonds de ressources, les délais réels et les canaux d'accélération méconnus (Action Logement, DALO), le parcours reste opaque. Voici comment le prendre dans le bon ordre.",
     "sections": [
       {
-        "h2": "Étape 1 : déposer votre demande unique en ligne",
+        "h2": "Étape 1 : déposer votre demande en ligne",
         "paragraphs": [
-          "La demande se fait une seule fois sur demande-logement-social.gouv.fr (ou via le formulaire Cerfa n°14069 en mairie). Vous obtenez un Numéro Unique Régional (NUR) : en Île-de-France, il vous rend visible de tous les bailleurs sociaux de la région, pas seulement de votre commune.",
-          "Pièces indispensables : pièce d'identité ou titre de séjour en cours de validité, avis d'imposition N-2, justificatifs de ressources. Plus votre dossier est complet, plus il est examinable rapidement en commission d'attribution."
+          "La demande se fait sur demande-logement-social.gouv.fr (ou avec le formulaire Cerfa n°14069, à déposer dans un guichet enregistreur, souvent la mairie). Vous recevez un numéro unique, qui prouve que votre demande est enregistrée et fait courir son ancienneté.",
+          "Combien de dossiers ? En Île-de-France, un seul vaut pour les huit départements. Partout ailleurs, il en faut un par département : pour viser Lyon et Grenoble, vous en déposez deux. Dans certains départements, la demande en ligne passe par un site local : la [fiche de Service-public](https://www.service-public.gouv.fr/particuliers/vosdroits/F10007) donne le bon, département par département.",
+          "Pour déposer la demande, il faut au minimum une pièce d'identité ou un titre de séjour en cours de validité. Joignez aussi, dès que possible, vos justificatifs de ressources et votre avis d'imposition (pour une demande faite en 2027, l'avis reçu en 2026, sur les revenus de 2025). Plus votre dossier est complet, plus il est examinable rapidement en commission d'attribution."
         ],
         "bullets": [
           "À ne pas oublier : la demande doit être renouvelée chaque année, sinon elle est radiée et vous perdez toute votre ancienneté. C'est l'erreur la plus coûteuse du parcours."
@@ -137,15 +138,16 @@
       {
         "h2": "Les plafonds de ressources : PLAI, PLUS, PLS",
         "paragraphs": [
-          "L'accès au logement social dépend de [plafonds de revenus](/guides/plafond-ressources-logement-social/) (revenu fiscal de référence N-2) selon la composition du foyer et le type de financement du logement : PLAI (très social), PLUS (HLM classique, la majorité du parc), PLS (intermédiaire supérieur). Les plafonds franciliens sont plus élevés qu'en région : beaucoup de salariés, y compris des classes moyennes, sont éligibles sans le savoir.",
+          "L'accès au logement social dépend de [plafonds de revenus](/guides/plafond-ressources-logement-social/) (revenu fiscal de référence N-2) selon la composition du foyer et le type de financement du logement : PLAI (très social), PLUS (HLM classique, la majorité du parc), PLS (intermédiaire supérieur). Les plafonds sont plus élevés en Île-de-France qu'ailleurs, mais beaucoup de salariés passent sous le plafond, partout en métropole : en 2027, la limite du HLM classique pour une personne seule est de 27 343 € de revenu fiscal de référence en Île-de-France, et de 23 771 € dans les autres régions de métropole.",
           "Au-dessus des plafonds HLM, pensez au [logement locatif intermédiaire (LLI)](/guides/logement-intermediaire/) : loyers 10 à 15 % sous le marché, plafonds nettement plus hauts. Voir notre guide dédié."
         ]
       },
       {
         "h2": "Délais réels et leviers d'accélération",
         "paragraphs": [
-          "Soyons honnêtes : en Île-de-France, l'attente se compte en années, car le parc tourne peu (environ 5 % des logements sociaux changent de locataire chaque année). D'où l'importance d'activer tous les canaux en parallèle :",
-          "Un repère chiffré avant de choisir vos communes : la moitié des ménages logés en 2025 avaient déposé leur demande depuis 31 mois ou moins, mais ce délai médian varie de 10 à 57 mois selon la ville (DRIHL, Infocentre SNE). Nous publions [le détail commune par commune](/logement-social/delais/) : à situation égale, viser les bons secteurs pèse réellement sur votre attente. Les ménages prioritaires pèsent lourd, eux aussi : en 2025, 35 % des attributions franciliennes, soit 23 776 ménages, sont allées à des ménages reconnus DALO ou labellisés prioritaires par l'État (DRIHL). Si votre situation relève d'un critère de priorité, faites-le reconnaître."
+          "L'attente dépend d'abord du lieu. Le délai médian (la moitié des ménages logés en 2025 ont attendu moins, l'autre moitié plus) va de 7 à 22 mois selon le département hors Île-de-France, et de 26 à 35 mois selon le département en Île-de-France. Ces délais par département sont notre calcul, à partir des données du ministère chargé du logement (portail national de la demande, mise à jour du 27 mars 2026).",
+          "En Île-de-France, où le parc tourne peu (environ 5 % des logements sociaux changent de locataire chaque année), la moitié des ménages logés en 2025 avaient déposé leur demande depuis 31 mois ou moins, mais ce délai médian varie de 10 à 57 mois selon la ville (DRIHL, Infocentre SNE). Nous publions [le détail des communes franciliennes](/logement-social/delais/) : à situation égale, viser les bons secteurs pèse réellement sur votre attente. Les ménages prioritaires pèsent lourd, eux aussi : en 2025, 35 % des attributions franciliennes, soit 23 776 ménages, sont allées à des ménages reconnus DALO ou labellisés prioritaires par l'État (DRIHL). Si votre situation relève d'un critère de priorité, faites-le reconnaître.",
+          "Où que vous cherchiez, activez tous les canaux en parallèle :"
         ],
         "bullets": [
           "AL'in (al-in.fr) : si vous êtes salarié d'une entreprise privée cotisante, Action Logement dispose de son propre contingent de logements réservés, un canal souvent plus rapide que le circuit classique.",
@@ -168,6 +170,10 @@
         "a": "Il n'y a pas de délai garanti. À Paris, la moitié des ménages logés en 2025 avaient déposé leur demande depuis 2 ans et 10 mois ou moins, mais 29 % d'entre eux avaient attendu 5 ans ou plus, et l'on compte une attribution pour 22 demandes (DRIHL). Activer les canaux parallèles (AL'in pour les salariés, Bienvéo, candidatures directes bailleurs) et signaler les critères de priorité raccourcit réellement le parcours."
       },
       {
+        "q": "Peut-on demander un logement social dans plusieurs départements ?",
+        "a": "Oui. En Île-de-France, un seul dossier couvre les huit départements. Ailleurs, il faut un dossier par département : chaque demande a sa propre ancienneté et se renouvelle chaque année."
+      },
+      {
         "q": "L'APL couvre-t-elle le loyer d'un logement social ?",
         "a": "Pas entièrement, et de moins en moins. L'aide est calculée sur un loyer plafonné, et selon le Haut Comité pour le droit au logement (avis du 1er septembre 2026, données du ministère chargé du logement), la part des logements sociaux dont le loyer dépasse ce plafond est passée de 39 % en 2012 à 55 % en 2020 et approche 60 % en 2024. Avant d'accepter une proposition, simulez votre APL sur caf.fr avec le loyer réel du logement."
       },
@@ -177,7 +183,7 @@
       },
       {
         "q": "Puis-je faire une demande si je travaille ?",
-        "a": "Oui. Les plafonds de ressources franciliens (PLUS, PLS) couvrent une large partie des salariés, et en 2025, 78 % des ménages qui ont obtenu un logement social en Île-de-France avaient un emploi (DRIHL). Et au-dessus des plafonds HLM, le logement intermédiaire (LLI) prend le relais."
+        "a": "Oui. Les plafonds de ressources (PLUS, PLS) couvrent une large partie des salariés. En 2025, 78 % des ménages qui ont obtenu un logement social en Île-de-France avaient un emploi (DRIHL). Et au-dessus des plafonds HLM, le logement intermédiaire (LLI) prend le relais."
       },
       {
         "q": "Qu'est-ce que le DALO ?",
@@ -188,6 +194,10 @@
       {
         "label": "demande-logement-social.gouv.fr (demande et renouvellement)",
         "url": "https://www.demande-logement-social.gouv.fr"
+      },
+      {
+        "label": "Faire une demande de logement social, en Île-de-France et ailleurs (Service-public.fr)",
+        "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F10007"
       },
       {
         "label": "AL'in, l'offre Action Logement pour les salariés",
@@ -212,11 +222,15 @@
       {
         "label": "Les attributions de logement social en 2025 à Paris (DRIHL, septembre 2026)",
         "url": "https://www.drihl.ile-de-france.developpement-durable.gouv.fr/infographie-les-attributions-de-logement-social-en-a1535.html"
+      },
+      {
+        "label": "Statistiques de la demande de logement social par département (ministère chargé du logement)",
+        "url": "https://www.data.logement.gouv.fr/statistiques/"
       }
     ],
     "tldr": [
-      "La demande de logement social se dépose une seule fois en ligne et rend le candidat visible de tous les bailleurs sociaux d'Île-de-France via le Numéro Unique Régional.",
-      "En Île-de-France, la moitié des ménages ayant obtenu un logement social en 2025 attendaient depuis 31 mois ou moins, un délai médian de 10 à 57 mois selon la ville.",
+      "La demande de logement social se dépose en ligne : un seul dossier pour toute l'Île-de-France, un dossier par département ailleurs.",
+      "En Île-de-France, la moitié des ménages logés en 2025 attendaient depuis 31 mois ou moins (DRIHL) ; ailleurs en métropole, ce délai va de 7 à 22 mois selon le département, d'après notre calcul.",
       "La demande se fait sur demande-logement-social.gouv.fr et doit être renouvelée chaque année, sous peine de radiation et de perte de toute l'ancienneté acquise."
     ]
   },
@@ -232,8 +246,8 @@
       "dossierfacile"
     ],
     "title": "Bail mobilité : durée, conditions, loyers (guide 2026)",
-    "metaDescription": "Le bail mobilité : un meublé de 1 à 10 mois sans dépôt de garantie. Conditions, encadrement des loyers à Paris, compatibilité Visale.",
-    "h1": "Bail mobilité : louer un meublé de 1 à 10 mois en Île-de-France",
+    "metaDescription": "Le bail mobilité : un meublé de 1 à 10 mois sans dépôt de garantie. Conditions, encadrement des loyers à Paris, Lyon ou Lille, compatibilité Visale.",
+    "h1": "Bail mobilité : louer un meublé de 1 à 10 mois",
     "intro": "Stage, alternance, mission, mutation, semestre d'échange : le bail mobilité est le contrat taillé pour les séjours de 1 à 10 mois en meublé, sans dépôt de garantie. Il représente désormais près d'un quart des locations meublées signées en Île-de-France. Voici comment il fonctionne, et ses pièges.",
     "sections": [
       {
@@ -255,13 +269,13 @@
           "Durée de 1 à 10 mois, modifiable une fois par avenant mais sans jamais dépasser 10 mois au total, car le contrat n'est pas renouvelable. Au-delà, il faut basculer sur un bail meublé classique (1 an, ou 9 mois étudiant).",
           "Aucun dépôt de garantie ne peut être exigé : c'est la loi. Le bailleur peut en revanche demander une caution, et c'est là que [Visale](/guides/visale/) entre en jeu (éligible sans condition d'âge sur ce bail).",
           "Préavis locataire : 1 mois, à tout moment. Le bailleur, lui, ne peut pas rompre le bail en cours.",
-          "À Paris et dans certaines communes de la Métropole du Grand Paris, l'[encadrement des loyers](/guides/encadrement-des-loyers-paris/) s'applique aussi au bail mobilité : vérifiez le loyer de référence majoré de votre quartier avant de signer."
+          "Dans les villes où les loyers sont encadrés, le plafond s'applique aussi au bail mobilité : vérifiez le loyer de référence majoré avant de signer. C'est le cas à [Paris](/guides/encadrement-des-loyers-paris/), à Est Ensemble et à Plaine Commune en Seine-Saint-Denis, à Lyon et Villeurbanne, Lille, Bordeaux, Montpellier, dans une partie de l'agglomération de Grenoble et dans 24 communes du Pays basque, dont Bayonne, Anglet et Biarritz (Service-public.fr, novembre 2026)."
         ]
       },
       {
-        "h2": "Où trouver un bail mobilité en Île-de-France ?",
+        "h2": "Où trouver un bail mobilité ?",
         "paragraphs": [
-          "L'offre se concentre chez les spécialistes du meublé (Lodgis, Paris Attitude, plateformes de moyenne durée) et monte en puissance chez les opérateurs de coliving et de résidences. Les loyers meublés parisiens sont élevés (autour de 38 €/m² en moyenne) : élargir la recherche en petite couronne bien desservie change radicalement le budget.",
+          "L'offre se concentre chez les spécialistes du meublé (Lodgis et Paris Attitude à Paris, plateformes de moyenne durée ailleurs) et monte en puissance chez les opérateurs de coliving et de résidences. Les loyers meublés parisiens sont élevés (autour de 38 €/m² en moyenne) : élargir la recherche en petite couronne bien desservie change radicalement le budget. Dans les autres grandes villes, élargissez de même aux communes reliées par le métro, le tramway ou le train.",
           "Bon à savoir : depuis 2025, dans certaines « résidences à vocation d'emploi », la durée peut être portée jusqu'à 18 mois, utile pour les missions longues."
         ]
       }
@@ -276,8 +290,8 @@
         "a": "Non, c'est interdit par la loi. En revanche, une caution (garant physique ou Visale) peut être demandée."
       },
       {
-        "q": "L'encadrement des loyers s'applique-t-il au bail mobilité à Paris ?",
-        "a": "Oui. À Paris et dans les communes appliquant l'encadrement, le loyer du bail mobilité doit respecter le loyer de référence majoré de la zone."
+        "q": "L'encadrement des loyers s'applique-t-il au bail mobilité ?",
+        "a": "Oui, dans les territoires qui l'appliquent : Paris, Est Ensemble, Plaine Commune, Lyon et Villeurbanne, Lille, Bordeaux, Montpellier, une partie de l'agglomération de Grenoble et 24 communes du Pays basque, dont Bayonne, Anglet et Biarritz. Le loyer du bail mobilité doit y respecter le loyer de référence majoré de la zone."
       },
       {
         "q": "Quelles aides puis-je toucher avec un bail mobilité ?",
@@ -294,6 +308,10 @@
         "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F34759"
       },
       {
+        "label": "Encadrement des loyers en zone tendue : les territoires concernés (Service-public.fr)",
+        "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1314"
+      },
+      {
         "label": "L'encadrement des loyers sur Paris.fr",
         "url": "https://www.paris.fr/pages/l-encadrement-des-loyers-parisiens-en-vigueur-le-1er-aout-2712"
       },
@@ -305,7 +323,7 @@
     "tldr": [
       "Le bail mobilité permet de louer un meublé de 1 à 10 mois sans dépôt de garantie, pour les personnes en formation, études, stage, service civique, mutation ou mission.",
       "Le bail mobilité n'est pas renouvelable : il est modifiable une fois par avenant sans dépasser 10 mois au total, avec un préavis locataire de 1 mois à tout moment.",
-      "L'offre de bail mobilité se concentre chez les spécialistes du meublé ; à Paris, vérifier avant de signer que le loyer respecte le loyer de référence majoré du quartier."
+      "L'offre de bail mobilité se concentre chez les spécialistes du meublé ; à Paris, Lyon, Lille ou Bordeaux, vérifier avant de signer que le loyer respecte le loyer de référence majoré."
     ]
   },
   {
@@ -323,7 +341,7 @@
     "title": "Garant de location : solutions et alternatives (2026)",
     "metaDescription": "Pas de garant pour louer ? Visale gratuite, garants payants, caution bancaire : les solutions comparées pour faire accepter votre dossier.",
     "h1": "Garant de location : solutions et alternatives quand on n'en a pas",
-    "intro": "À Paris et en Île-de-France, un dossier sans garant part avec un handicap majeur. Bonne nouvelle : le garant familial n'est plus la seule option. Tour d'horizon des solutions, de la plus économique à la plus coûteuse.",
+    "intro": "Là où les candidats sont nombreux, à Paris comme dans les autres grandes villes, un dossier sans garant part avec un handicap majeur. Bonne nouvelle : le garant familial n'est plus la seule option. Tour d'horizon des solutions, de la plus économique à la plus coûteuse.",
     "sections": [
       {
         "h2": "Option 1 : la garantie Visale, gratuite et à tester en premier",
@@ -367,7 +385,7 @@
         "bullets": [
           "Préparez un dossier complet au format DossierFacile.logement.gouv.fr (service public gratuit) : pièces certifiées, dossier infalsifiable, lien partageable. Les agences en raffolent.",
           "Demandez votre visa Visale ou votre certificat de garant AVANT les visites : un dossier pré-validé passe devant.",
-          "Ne payez jamais pour visiter, et ne versez jamais d'argent au propriétaire ou à l'agence avant la signature du bail : c'est le schéma d'arnaque le plus courant en Île-de-France."
+          "Ne payez jamais pour visiter, et ne versez jamais d'argent au propriétaire ou à l'agence avant la signature du bail : c'est un schéma d'arnaque très courant."
         ]
       }
     ],
@@ -568,7 +586,7 @@
       },
       {
         "q": "La CAF peut-elle se porter garante pour une location ?",
-        "a": "La CAF verse des aides au logement ; la caution gratuite s'appelle Visale et vient d'Action Logement. Dans certains départements, le fonds de solidarité pour le logement (FSL) peut aussi se porter garant, selon ses propres conditions. En Île-de-France, la demande se prépare avec un travailleur social."
+        "a": "La CAF verse des aides au logement ; la caution gratuite s'appelle Visale et vient d'Action Logement. Dans certains départements, le fonds de solidarité pour le logement (FSL) peut aussi se porter garant, selon ses propres conditions. Le plus souvent, la demande se prépare avec un travailleur social."
       }
     ],
     "sourcesOfficielles": [
@@ -623,9 +641,9 @@
       "/diagnostic/"
     ],
     "title": "Aides au logement étudiant : APL, Loca-Pass, Mobili-Jeune",
-    "metaDescription": "APL, ALS, avance Loca-Pass, aide Mobili-Jeune, FSL : toutes les aides au logement étudiant en Île-de-France et comment les cumuler.",
+    "metaDescription": "APL, ALS, avance Loca-Pass, aide Mobili-Jeune, FSL : toutes les aides au logement étudiant et comment les cumuler.",
     "h1": "Aides au logement étudiant : ce que vous pouvez vraiment toucher",
-    "intro": "Entre la CAF, Action Logement et les dispositifs régionaux, un étudiant francilien peut réduire son coût de logement de plusieurs centaines d'euros par an, à condition de connaître les guichets et l'ordre des démarches. Le point, aide par aide.",
+    "intro": "Entre la CAF, Action Logement et les aides locales, un étudiant peut réduire son coût de logement de plusieurs centaines d'euros par an, à condition de connaître les guichets et l'ordre des démarches. Le point, aide par aide.",
     "sections": [
       {
         "h2": "APL et ALS : l'aide mensuelle de la CAF",
@@ -647,9 +665,9 @@
         ]
       },
       {
-        "h2": "Les autres leviers franciliens",
+        "h2": "Les autres leviers, partout en France",
         "bullets": [
-          "Le [logement CROUS](/residences-crous/) : loyers très inférieurs au marché ; demande via le Dossier Social Étudiant (DSE) sur messervices.etudiant.gouv.fr entre mars et mai (au plus tard le 31 mai en 2026), puis vœux sur trouverunlogement.lescrous.fr : phase principale de mai à fin juin (du 5 mai au 29 juin en 2026, en trois cycles, en priorité pour les boursiers et fermée aux étudiants internationaux), puis phase complémentaire ouverte à tous dès début juillet (le 7 juillet en 2026).",
+          "Le logement CROUS (en Île-de-France, voir [notre annuaire des résidences](/residences-crous/)) : loyers très inférieurs au marché ; demande via le Dossier Social Étudiant (DSE) sur messervices.etudiant.gouv.fr entre mars et mai (au plus tard le 31 mai en 2026), puis vœux sur trouverunlogement.lescrous.fr : phase principale de mai à fin juin (du 5 mai au 29 juin en 2026, en trois cycles, en priorité pour les boursiers et fermée aux étudiants internationaux), puis phase complémentaire ouverte à tous dès début juillet (le 7 juillet en 2026).",
           "Le [FSL (Fonds de Solidarité Logement)](/guides/fonds-solidarite-logement/) de votre département : aide ponctuelle pour le dépôt de garantie, le premier loyer ou les dettes locatives, selon ressources.",
           "La [garantie Visale](/guides/visale/) (voir notre guide) : pas une aide financière directe, mais elle débloque les dossiers sans garant, souvent le vrai obstacle.",
           "Les aides locales et d'écoles : certaines collectivités et établissements ont leurs propres coups de pouce. Renseignez-vous auprès du service vie étudiante."
@@ -670,7 +688,7 @@
         "a": "Oui, les deux aides sont cumulables. C'est la combinaison la plus avantageuse pour un alternant."
       },
       {
-        "q": "Comment obtenir un logement CROUS en Île-de-France ?",
+        "q": "Comment obtenir un logement CROUS ?",
         "a": "Constituez votre Dossier Social Étudiant (DSE) entre mars et mai sur messervices.etudiant.gouv.fr (au plus tard le 31 mai en 2026), puis candidatez sur trouverunlogement.lescrous.fr. La phase principale va de mai à fin juin (du 5 mai au 29 juin en 2026), en trois cycles de vœux, jusqu'à 10 vœux par cycle, en priorité pour les boursiers et fermée aux étudiants internationaux ; la phase complémentaire, ouverte à tous, boursiers ou non, français ou internationaux, démarre début juillet (le 7 juillet en 2026) et des offres sont mises en ligne tout l'été au fil des désistements. Un logement attribué se confirme sous 5 jours, avec une avance sur loyer de 70 € déduite du premier loyer."
       }
     ],
@@ -705,7 +723,7 @@
       }
     ],
     "tldr": [
-      "Un étudiant francilien peut réduire son coût de logement de plusieurs centaines d'euros par an en combinant l'APL de la CAF, les aides d'Action Logement et le CROUS.",
+      "Un étudiant peut réduire son coût de logement de plusieurs centaines d'euros par an en combinant l'APL de la CAF, les aides d'Action Logement et le CROUS.",
       "L'aide Mobili-Jeune couvre jusqu'à 100 € de loyer par mois pour les alternants et l'avance Loca-Pass prête le dépôt de garantie à 0 %, remboursable sur 25 mois maximum.",
       "La demande d'APL se fait sur caf.fr après l'emménagement et l'aide n'est pas rétroactive au-delà du mois de demande : un dossier à déposer sans tarder."
     ]
@@ -722,31 +740,31 @@
       "bail-reel-solidaire"
     ],
     "title": "Logement intermédiaire (LLI) : pour qui, où candidater ?",
-    "metaDescription": "Le logement locatif intermédiaire : des loyers 10 à 15 % sous le marché. Plafonds, opérateurs franciliens (in'li, CDC Habitat), candidature.",
+    "metaDescription": "Le logement locatif intermédiaire : des loyers 10 à 15 % sous le marché. Plafonds, villes concernées, opérateurs (in'li, CDC Habitat), candidature.",
     "h1": "Logement intermédiaire : le chaînon manquant entre HLM et marché libre",
-    "intro": "Trop de revenus pour le logement social, pas assez pour le marché libre parisien : c'est exactement la cible du logement locatif intermédiaire (LLI). Loyers 10 à 15 % sous le marché, immeubles récents, et des plafonds de ressources qui couvrent une grande partie des salariés franciliens, souvent sans qu'ils le sachent.",
+    "intro": "Trop de revenus pour le logement social, pas assez pour le marché libre des grandes villes : c'est exactement la cible du logement locatif intermédiaire (LLI). Loyers 10 à 15 % sous le marché, immeubles récents, et des plafonds de ressources qui couvrent une grande partie des salariés, souvent sans qu'ils le sachent.",
     "sections": [
       {
         "h2": "Le principe du LLI",
         "paragraphs": [
-          "Le logement intermédiaire est un parc locatif réglementé, situé en zones tendues (toute la petite couronne et une large part de l'Île-de-France), avec des loyers plafonnés entre le HLM et le marché. Il est financé par des investisseurs institutionnels et géré par des opérateurs dédiés.",
+          "Le logement intermédiaire est un parc locatif réglementé, situé surtout dans les zones tendues, classées A bis, A et B1 : Paris, la petite couronne et une large part de l'Île-de-France, mais aussi Lyon, Marseille, Toulouse, Bordeaux, Lille, Nantes, Rennes, Montpellier, Nice ou Grenoble, toutes en zone A. Il est loué avec des loyers plafonnés entre le HLM et le marché. Il est financé par des investisseurs institutionnels et géré par des opérateurs dédiés.",
           "Contrairement au logement social, il n'y a pas de numéro unique ni de commission d'attribution départementale : vous candidatez directement auprès des opérateurs, sur des annonces précises, comme dans le privé mais avec des plafonds."
         ]
       },
       {
         "h2": "Êtes-vous éligible ?",
         "paragraphs": [
-          "Les [plafonds de ressources](/guides/plafond-ressources-logement-social/) du LLI sont nettement plus élevés que ceux du HLM : ils correspondent peu ou prou aux plafonds du dispositif fiscal intermédiaire (revenu fiscal de référence N-2, selon composition du foyer et zone). En Île-de-France, un célibataire cadre ou un couple bi-actif avec enfant rentrent très souvent dans les clous.",
+          "Les [plafonds de ressources](/guides/plafond-ressources-logement-social/) du LLI sont nettement plus élevés que ceux du HLM : ils correspondent peu ou prou aux plafonds du dispositif fiscal intermédiaire (revenu fiscal de référence N-2, selon composition du foyer et zone). Une personne seule passe sous le plafond jusqu'à 44 344 € de revenu fiscal de référence en zones A bis et A, et jusqu'à 36 144 € en zone B1 (barème 2026, le dernier publié). Dans ces zones, [notre simulateur](/guides/plafond-ressources-logement-social/#simulateur) vous dit si vous avez droit au logement intermédiaire quand vos revenus dépassent les plafonds du logement social. Dans les autres communes, demandez le plafond à l'opérateur qui propose le logement, ou à l'[ADIL](https://www.anil.org/qui-sommes-nous/reseau-des-adil/) si votre département en a une.",
           "Le logement doit être votre résidence principale, et votre dossier (revenus stables, taux d'effort) est examiné comme dans le privé."
         ]
       },
       {
-        "h2": "Où candidater en Île-de-France ?",
+        "h2": "Où candidater ?",
         "bullets": [
-          "in'li (groupe Action Logement) : le premier opérateur francilien du logement intermédiaire, avec annonces et candidature directe sur inli.fr.",
-          "CDC Habitat : grand parc intermédiaire en Île-de-France, annonces sur cdc-habitat.fr.",
+          "in'li (groupe Action Logement) : le premier opérateur francilien du logement intermédiaire, présent aussi dans d'autres régions, avec annonces et candidature directe sur inli.fr.",
+          "CDC Habitat : grand parc intermédiaire en Île-de-France et dans les autres régions, annonces par ville, département ou région sur cdc-habitat.fr.",
           "AL'in (al-in.fr) : si vous êtes salarié d'une entreprise cotisante, des logements intermédiaires y sont aussi proposés via votre employeur.",
-          "Les programmes neufs des bailleurs et foncières (annonces locales) : le parc LLI croît vite, surtout en petite couronne."
+          "Les programmes neufs des bailleurs et foncières (annonces locales)."
         ]
       }
     ],
@@ -766,7 +784,7 @@
     ],
     "sourcesOfficielles": [
       {
-        "label": "in'li, opérateur du logement intermédiaire en Île-de-France",
+        "label": "in'li, opérateur du logement intermédiaire",
         "url": "https://www.inli.fr"
       },
       {
@@ -776,6 +794,10 @@
       {
         "label": "Le logement locatif intermédiaire sur le site du ministère chargé du Logement",
         "url": "https://www.ecologie.gouv.fr/politiques-publiques/logement-locatif-intermediaire-institutionnel"
+      },
+      {
+        "label": "Zonage A bis, A, B1, B2 et C des communes (ministère chargé du logement)",
+        "url": "https://www.ecologie.gouv.fr/politiques-publiques/zonage-b-c"
       }
     ],
     "tldr": [
@@ -798,7 +820,7 @@
     "title": "DossierFacile : le dossier de location certifié par l'État",
     "metaDescription": "DossierFacile certifie gratuitement votre dossier de location : pièces vérifiées, filigrane anti-fraude, lien partageable. Mode d'emploi complet.",
     "h1": "DossierFacile : le dossier de location certifié qui rassure les bailleurs",
-    "intro": "À Paris, une annonce attire des dizaines de candidatures en quelques heures. DossierFacile, le service public gratuit du ministère du Logement, transforme vos pièces justificatives en dossier numérique vérifié, filigrané et partageable en un lien. Avec un garant Visale, c'est l'autre moitié du dossier qui passe devant les autres.",
+    "intro": "Dans les villes où le logement manque, une annonce attire vite de nombreuses candidatures. DossierFacile, le service public gratuit du ministère du Logement, transforme vos pièces justificatives en dossier numérique vérifié, filigrané et partageable en un lien. Avec un garant Visale, c'est l'autre moitié du dossier qui passe devant les autres. Attention : le service a été suspendu le 16 décembre 2026, par mesure de sécurité, et prévoit de rouvrir le 7 janvier 2027. Pendant la fermeture, les liens déjà partagés ne s'ouvrent plus : envoyez vos pièces directement au propriétaire ou à l'agence, après y avoir ajouté un filigrane, par exemple avec le service public gratuit filigrane.beta.gouv.fr.",
     "sections": [
       {
         "h2": "Qu'est-ce que DossierFacile ?",
@@ -832,10 +854,10 @@
         ]
       },
       {
-        "h2": "Pourquoi ça change vos candidatures, surtout en Île-de-France",
+        "h2": "Pourquoi ça change vos candidatures, surtout dans les grandes villes",
         "paragraphs": [
-          "Les agences et bailleurs franciliens trient des piles de dossiers : un dossier certifié par l'État se lit en quelques secondes, sans pièce manquante ni doute sur l'authenticité. Plusieurs réseaux d'agences le recommandent ou l'exigent désormais.",
-          "Le combo gagnant en Île-de-France : DossierFacile pour la forme, Visale pour la caution. Les deux sont gratuits, publics, et se préparent avant même la première visite. Votre candidature arrive complète quand les autres commencent à rassembler leurs papiers."
+          "Là où la demande est forte, agences et bailleurs trient des piles de dossiers : un dossier certifié par l'État se lit en quelques secondes, sans pièce manquante ni doute sur l'authenticité. Plusieurs réseaux d'agences le recommandent ou l'exigent désormais.",
+          "Le combo gagnant : DossierFacile pour la forme, Visale pour la caution. Les deux sont gratuits, publics, et se préparent avant même la première visite. Votre candidature arrive complète quand les autres commencent à rassembler leurs papiers."
         ]
       }
     ],
@@ -882,7 +904,7 @@
     "tldr": [
       "DossierFacile, service public gratuit du ministère chargé du Logement, transforme les pièces justificatives en dossier certifié, filigrané et partageable en un lien.",
       "L'équipe DossierFacile vérifie chaque dossier sous 72 heures ouvrées au maximum, souvent plus vite, avec une demande de correction précise si une pièce pose problème.",
-      "Tout se passe en ligne sur dossierfacile.logement.gouv.fr : créer un compte, téléverser ses pièces, puis coller le lien du dossier certifié dans chaque candidature."
+      "Le service, suspendu le 16 décembre 2026, prévoit de rouvrir le 7 janvier 2027 ; ensuite, tout se fait en ligne : créer un compte, téléverser ses pièces, partager le lien du dossier."
     ]
   },
   {
@@ -917,7 +939,7 @@
           "Votre demande de logement social dépasse le « délai anormalement long » de votre département sans proposition adaptée."
         ],
         "paragraphs": [
-          "Le délai anormalement long est fixé par chaque préfecture ; en Île-de-France, il se compte en années et figure parmi les plus longs de France. Condition commune à tous les motifs : être de bonne foi et avoir fait les démarches préalables, à commencer par une [demande de logement social](/guides/demande-logement-social/) à jour."
+          "Le délai anormalement long est fixé par chaque préfecture : celui de votre département figure en annexe de la notice d'information de la demande de logement social. En Île-de-France, il se compte en années et figure parmi les plus longs de France. Condition commune à tous les motifs : être de bonne foi et avoir fait les démarches préalables, à commencer par une [demande de logement social](/guides/demande-logement-social/) à jour."
         ]
       },
       {
@@ -926,7 +948,7 @@
           "1. Remplissez le formulaire de recours amiable (Cerfa) et joignez toutes les pièces qui documentent votre situation.",
           "2. Déposez le dossier auprès de la commission de médiation (COMED) de votre département.",
           "3. La commission statue, en principe sous 3 mois, et notifie sa décision.",
-          "4. Si vous êtes reconnu prioritaire et urgent, le préfet dispose d'un délai de 3 mois, pouvant être porté à 6 mois dans les départements les plus tendus, pour vous proposer un logement adapté.",
+          "4. Si vous êtes reconnu prioritaire et urgent, le préfet doit vous faire une proposition adaptée. Il a 6 mois en Île-de-France et dans les départements qui comptent une agglomération de plus de 300 000 habitants, ou une partie d'une telle agglomération (par exemple le Rhône, le Nord, la Gironde, les Bouches-du-Rhône, la Haute-Garonne ou le Var), et 3 mois dans les autres départements de métropole. En cas de doute, demandez quel délai s'applique chez vous à l'ADIL, ou à la commission de médiation si votre département n'a pas d'ADIL, avant de saisir le tribunal.",
           "5. Sans proposition dans le délai : recours en injonction devant le tribunal administratif, qui peut condamner l'État sous astreinte."
         ],
         "paragraphs": [
@@ -947,7 +969,7 @@
         "paragraphs": [
           "La commission de médiation de Paris a reçu 17 574 recours en 2025 (16 126 au titre du DALO et 1 448 au titre du DAHO), soit 22,5 % des recours reçus en Île-de-France. Elle a reconnu 6 058 ménages prioritaires au titre du DALO, un taux de reconnaissance de 42 %, contre 31,7 % au niveau national (DRIHL, bilan 2025 publié en septembre 2026).",
           "Le motif qui pèse le plus n'est pas celui qu'on croit : à Paris, le « délai anormalement long » ne représente que 5,7 % des décisions favorables DALO de 2025, loin derrière l'absence de logement (30,6 %). Documentez chaque motif qui s'applique à votre situation, pas seulement l'ancienneté de votre demande.",
-          "Être reconnu prioritaire n'est pas encore être relogé. En 2025, 3 144 ménages reconnus par la commission de Paris ont été relogés ; fin 2025, 18 012 ménages parisiens reconnus au titre du DALO attendaient toujours, avec une demande de logement social active, dont 1 568 reconnus entre 2008 et 2017. Le délai de 3 à 6 mois laissé au préfet est une obligation, pas un délai constaté : s'il est dépassé, le recours devant le tribunal administratif existe pour ça."
+          "Être reconnu prioritaire n'est pas encore être relogé. En 2025, 3 144 ménages reconnus par la commission de Paris ont été relogés ; fin 2025, 18 012 ménages parisiens reconnus au titre du DALO attendaient toujours, avec une demande de logement social active, dont 1 568 reconnus entre 2008 et 2017. Le délai de 6 mois laissé au préfet à Paris est une obligation, pas un délai constaté : s'il est dépassé, le recours devant le tribunal administratif existe pour ça."
         ]
       }
     ],
@@ -958,11 +980,11 @@
       },
       {
         "q": "Combien de temps prend un recours DALO ?",
-        "a": "La commission statue en principe sous 3 mois. En cas de décision favorable, le préfet a ensuite 3 mois, jusqu'à 6 mois selon les départements, pour proposer un logement."
+        "a": "La commission statue en principe sous 3 mois. Si elle vous reconnaît prioritaire, le préfet a ensuite 6 mois pour proposer un logement en Île-de-France et dans les départements qui comptent une agglomération de plus de 300 000 habitants, ou une partie d'une telle agglomération (Rhône, Nord, Gironde, Bouches-du-Rhône ou Var, par exemple), et 3 mois dans les autres départements de métropole."
       },
       {
-        "q": "Le DALO fonctionne-t-il vraiment en Île-de-France ?",
-        "a": "Oui, mais l'attente y est longue : à Paris, des milliers de ménages reconnus prioritaires attendent encore un relogement. Un dossier bien documenté sur un motif prioritaire reste l'outil juridique le plus puissant pour l'obtenir."
+        "q": "Le DALO fonctionne-t-il vraiment ?",
+        "a": "Oui, mais l'attente peut rester longue : à Paris, des milliers de ménages reconnus prioritaires attendent encore un relogement. Un dossier bien documenté sur un motif prioritaire reste l'outil juridique le plus puissant pour l'obtenir."
       },
       {
         "q": "Quelle différence entre DALO et DAHO ?",
@@ -985,11 +1007,15 @@
       {
         "label": "Bilan 2025 de la commission de médiation et du bureau DALO de Paris (DRIHL, septembre 2026)",
         "url": "https://www.drihl.ile-de-france.developpement-durable.gouv.fr/bilan-2025-de-la-commission-de-mediation-et-du-a1544.html"
+      },
+      {
+        "label": "Article R441-16-1 du code de la construction et de l'habitation : le délai laissé au préfet, sur Légifrance",
+        "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033700734"
       }
     ],
     "tldr": [
       "Le DALO (droit au logement opposable) permet au demandeur prioritaire dont les démarches échouent de saisir une commission pouvant obliger le préfet à le reloger.",
-      "Après un recours DALO, la commission statue en principe sous 3 mois, puis le préfet a 3 mois, jusqu'à 6 mois selon les départements, pour proposer un logement.",
+      "Après un recours DALO, la commission statue en principe sous 3 mois, puis le préfet a 3 ou 6 mois selon le département pour proposer un logement.",
       "Le recours DALO se dépose par formulaire Cerfa à la commission de médiation du département, gratuitement et sans avocat, avec une demande de logement social à jour."
     ]
   },
@@ -1012,7 +1038,7 @@
         "h2": "Qu'est-ce que l'aide Mobili-Jeune ?",
         "paragraphs": [
           "Mobili-Jeune est une subvention d'Action Logement (ce n'est pas un prêt : rien à rembourser) destinée aux jeunes en formation en alternance. Elle couvre une partie du loyer qui reste à votre charge après déduction de l'[aide au logement de la CAF](/guides/aide-logement-etudiant/), de 10 € à 100 € par mois, sur 11 mensualités par année de formation.",
-          "Sur une année de formation, cela représente jusqu'à 1 100 € : de quoi changer l'équation d'un studio francilien. L'aide peut être sollicitée sur deux années de formation au maximum, consécutives ou non, soit deux fois 11 mensualités.",
+          "Sur une année de formation, cela représente jusqu'à 1 100 € : de quoi changer le budget d'un premier logement. L'aide peut être sollicitée sur deux années de formation au maximum, consécutives ou non, soit deux fois 11 mensualités.",
           "Le calcul se fait sur le loyer charges comprises (ou votre quote-part en colocation), après déduction des aides au logement déjà perçues. Si ce qui reste à votre charge descend sous 10 € par mois, l'aide n'est pas attribuée : c'est le plancher du dispositif."
         ]
       },
@@ -1205,14 +1231,14 @@
       "/diagnostic/"
     ],
     "title": "Fonds de solidarité logement (FSL) : qui y a droit en 2026 ?",
-    "metaDescription": "Caution, premier loyer, dettes de loyer, factures d'énergie : le FSL peut les payer, en subvention ou en prêt à 0 %. Conditions et démarches en Île-de-France.",
+    "metaDescription": "Caution, premier loyer, dettes de loyer, factures d'énergie : le FSL peut les payer, en subvention ou en prêt à 0 %. Conditions et démarches par département.",
     "h1": "FSL : le fonds de solidarité logement, dernier filet avant la rupture",
-    "intro": "Dépôt de garantie impossible à réunir, premier loyer trop lourd, dette locative qui s'accumule, facture d'énergie impayée : le Fonds de solidarité logement existe précisément pour ces moments-là. Chaque département gère le sien, avec ses règles propres. Voici comment ça marche en Île-de-France, et comment le demander.",
+    "intro": "Dépôt de garantie impossible à réunir, premier loyer trop lourd, dette locative qui s'accumule, facture d'énergie impayée : le Fonds de solidarité logement existe précisément pour ces moments-là. Il est géré par le département ou, dans plusieurs grandes agglomérations, par la métropole, chacun avec ses règles propres. Voici comment ça marche, comment le demander, et où s'adresser dans chaque département d'Île-de-France.",
     "sections": [
       {
         "h2": "Le FSL, c'est quoi ?",
         "paragraphs": [
-          "Le FSL est un fonds départemental qui accorde des aides financières, sous forme de subvention ou de prêt selon les situations, aux ménages qui rencontrent des difficultés pour accéder à un logement ou s'y maintenir.",
+          "Le FSL est un fonds local, géré par le département ou, dans plusieurs grandes agglomérations, par la métropole, qui accorde des aides financières, sous forme de subvention ou de prêt selon les situations, aux ménages qui rencontrent des difficultés pour accéder à un logement ou s'y maintenir.",
           "Il intervient sur deux fronts : l'accès (dépôt de garantie, premier loyer, frais d'agence, assurance habitation, mobilier de première nécessité, frais de déménagement) et le maintien (dettes de loyers et de charges, et selon les départements, factures d'énergie et d'eau)."
         ]
       },
@@ -1222,18 +1248,18 @@
           "Locataires et sous-locataires, dans le parc privé comme dans le parc social.",
           "Personnes hébergées en [résidence sociale](/guides/residence-sociale/) ou en foyer.",
           "Propriétaires occupants en difficulté, dans certains départements.",
-          "Sous conditions de ressources : chaque département fixe ses plafonds et son règlement intérieur."
+          "Sous conditions de ressources : chaque fonds fixe ses plafonds et son règlement intérieur."
         ],
         "paragraphs": [
-          "En Île-de-France, chaque département (Paris, Hauts-de-Seine, Seine-Saint-Denis, Val-de-Marne, Seine-et-Marne, Yvelines, Essonne, Val-d'Oise) a son propre FSL : montants, plafonds et pièces varient. Le principe, lui, est partout le même."
+          "Montants, plafonds et pièces varient d'un fonds à l'autre. Il y en a un par département, mais dans plusieurs grandes agglomérations c'est la métropole qui le gère pour ses habitants : c'est le cas notamment à Lyon, Lille, Toulouse et Montpellier. Le principe, lui, est partout le même."
         ]
       },
       {
         "h2": "Comment déposer une demande",
         "bullets": [
-          "1. Prenez contact avec un travailleur social : services sociaux du département, CCAS de votre commune, service social de votre bailleur ou de la CAF. C'est la porte d'entrée obligatoire : les huit départements franciliens décrivent tous une demande instruite par un professionnel, et non déposée seul par le ménage.",
+          "1. Prenez contact avec un travailleur social : services sociaux du département, CCAS de votre commune, service social de votre bailleur ou de la CAF. C'est la porte d'entrée habituelle, et la seule en Île-de-France, où les huit départements décrivent tous une demande instruite par un professionnel. Certaines métropoles acceptent aussi une demande faite par le ménage lui-même : à Lyon, l'aide à l'entrée dans un logement peut se demander en ligne ou par courrier.",
           "2. Constituez le dossier avec ses pièces : ressources, charges, bail ou proposition de logement, justificatifs de la difficulté (dette, courriers…).",
-          "3. La commission FSL du département statue et notifie l'aide accordée (subvention, prêt, ou les deux)."
+          "3. La commission du fonds statue et notifie l'aide accordée (subvention, prêt, ou les deux)."
         ],
         "paragraphs": [
           "Pour une dette de loyer, n'attendez pas l'assignation : plus la demande part tôt, plus la commission a de marges pour éviter la spirale de l'expulsion. Le calendrier est court : tout bail conclu ou renouvelé depuis le 29 juillet 2023 doit comporter une clause résolutoire, qui permet de le résilier de plein droit en cas de loyer ou de charges impayés après un commandement de payer resté sans effet pendant 6 semaines. Les modèles de bail en vigueur à partir du 1er octobre 2026 l'intègrent. Pour les baux de résidence principale conclus ou renouvelés depuis le 18 octobre 2026, une nouvelle notice d'information doit aussi être annexée au bail (arrêté du 9 octobre 2026) ; elle porte notamment sur les impayés de loyer, la clause résolutoire et la prévention des expulsions."
@@ -1255,11 +1281,11 @@
         ]
       },
       {
-        "h2": "Le FSL de votre département en Île-de-France",
+        "h2": "Où s'adresser : le FSL de votre département",
         "paragraphs": [
-          "Le FSL est départemental : le règlement intérieur, les plafonds de ressources, les montants et jusqu'au nom du dispositif changent d'un département à l'autre. Voici la porte d'entrée officielle des huit départements franciliens, chaque page vérifiée le 14 août 2026.",
-          "Premier piège, purement lexical : dans le Val-de-Marne, le fonds ne s'appelle pas FSL mais Fonds de solidarité habitat (FSH). Chercher « FSL 94 » peut donc ne rien donner alors que le dispositif existe bien. Le département y prend en charge la dette de loyer, les charges locatives et les frais de procédure, en subvention ou en prêt sans intérêt, dans la limite de 5 340 €, versés directement au bailleur.",
-          "Second point commun aux huit départements : la demande ne se dépose pas seul. Elle est montée par un travailleur social qui la transmet à la commission, qu'il exerce dans une maison départementale des solidarités, un centre communal d'action sociale, le service social de votre bailleur, à la CAF ou dans une association d'insertion. C'est ce professionnel qui connaît le règlement en vigueur cette année-là."
+          "Le règlement intérieur, les plafonds de ressources, les montants et jusqu'au nom du dispositif changent d'un fonds à l'autre. Hors Île-de-France, cherchez « FSL » suivi du nom de votre département ou de votre métropole, ou demandez à votre CCAS : c'est le site du département ou de la métropole qui fait foi. Pour l'Île-de-France, voici la porte d'entrée officielle des huit départements, chaque page vérifiée le 14 août 2026.",
+          "Un piège francilien, purement lexical : dans le Val-de-Marne, le fonds ne s'appelle pas FSL mais Fonds de solidarité habitat (FSH). Chercher « FSL 94 » peut donc ne rien donner alors que le dispositif existe bien. Le département y prend en charge la dette de loyer, les charges locatives et les frais de procédure, en subvention ou en prêt sans intérêt, dans la limite de 5 340 €, versés directement au bailleur.",
+          "Dans les huit départements franciliens, vous ne déposez pas la demande vous-même. Elle est montée par un travailleur social qui la transmet à la commission, qu'il exerce dans une maison départementale des solidarités, un centre communal d'action sociale, le service social de votre bailleur, à la CAF ou dans une association d'insertion. C'est ce professionnel qui connaît le règlement en vigueur cette année-là."
         ],
         "table": {
           "caption": "Les huit fonds de solidarité logement d'Île-de-France et leur page officielle",
@@ -1324,11 +1350,11 @@
     "faq": [
       {
         "q": "Le FSL est-il un prêt ou une subvention ?",
-        "a": "Les deux existent : selon votre situation et le règlement de votre département, l'aide est versée en subvention (rien à rembourser), en prêt sans intérêt, ou en combinaison des deux."
+        "a": "Les deux existent : selon votre situation et le règlement du fonds dont dépend votre logement, l'aide est versée en subvention (rien à rembourser), en prêt sans intérêt, ou en combinaison des deux."
       },
       {
         "q": "Qui décide de l'attribution du FSL ?",
-        "a": "La commission FSL de votre département, sur la base de son règlement intérieur : plafonds de ressources, nature de la difficulté, cohérence loyer/ressources."
+        "a": "La commission du fonds dont dépend votre logement (département ou métropole), sur la base de son règlement intérieur : plafonds de ressources, nature de la difficulté, cohérence loyer/ressources."
       },
       {
         "q": "Le FSL peut-il payer des dettes de loyer ?",
@@ -1344,11 +1370,11 @@
       },
       {
         "q": "Où trouver le FSL de mon département ?",
-        "a": "Le tableau de ce guide donne la page officielle des huit départements franciliens, de Paris au Val-d'Oise. Chaque département publie son propre règlement intérieur, qui fixe les plafonds et les montants de l'année."
+        "a": "Sur le site de votre département, ou de votre métropole quand c'est elle qui gère le fonds (Lyon, Lille, Toulouse, Montpellier notamment). Pour l'Île-de-France, le tableau de ce guide donne la page officielle des huit départements. Chaque fonds publie son propre règlement intérieur, qui fixe les plafonds et les montants de l'année."
       },
       {
         "q": "Combien de temps après un commandement de payer le bail peut-il être résilié ?",
-        "a": "Six semaines. Tout bail conclu ou renouvelé depuis le 29 juillet 2023 doit comporter une clause résolutoire : si le loyer, les charges ou le dépôt de garantie ne sont pas payés, le bail peut être résilié de plein droit après un commandement de payer resté sans effet pendant 6 semaines. N'attendez pas ce commandement pour saisir le FSL : la demande passe par un travailleur social, et plus elle part tôt, plus la commission a de marges."
+        "a": "Six semaines. Tout bail conclu ou renouvelé depuis le 29 juillet 2023 doit comporter une clause résolutoire : si le loyer, les charges ou le dépôt de garantie ne sont pas payés, le bail peut être résilié de plein droit après un commandement de payer resté sans effet pendant 6 semaines. N'attendez pas ce commandement pour saisir le FSL : la demande passe le plus souvent par un travailleur social, et plus elle part tôt, plus la commission a de marges."
       },
       {
         "q": "La trêve hivernale efface-t-elle les dettes de loyer ?",
@@ -1403,12 +1429,16 @@
       {
         "label": "Loyers impayés et aides au logement : les règles vont évoluer, sur Service-public.fr (mis à jour le 8 décembre 2026)",
         "url": "https://www.service-public.gouv.fr/particuliers/actualites/A18832"
+      },
+      {
+        "label": "Métropole de Lyon : les aides à l'accès et au maintien dans le logement",
+        "url": "https://grandlyon.com/mes-services-au-quotidien/se-loger-ameliorer-ou-louer-son-logement/les-aides-a-lacces-et-au-maintien-dans-le-logement"
       }
     ],
     "tldr": [
-      "Le Fonds de solidarité logement (FSL) est un fonds départemental qui aide les ménages en difficulté : dépôt de garantie, premier loyer, dettes de loyers et de charges.",
-      "L'aide est versée en subvention (rien à rembourser), en prêt sans intérêt ou en combinaison des deux ; chaque département fixe ses plafonds et son règlement.",
-      "La demande passe par un travailleur social (services sociaux du département, CCAS ou service social de la CAF), sans attendre l'assignation en cas de dette de loyer."
+      "Le Fonds de solidarité logement (FSL) est un fonds local, géré par le département ou la métropole, qui aide les ménages en difficulté : dépôt de garantie, premier loyer, dettes de loyers et de charges.",
+      "L'aide est versée en subvention (rien à rembourser), en prêt sans intérêt ou en combinaison des deux ; chaque fonds fixe ses plafonds et son règlement.",
+      "La demande passe le plus souvent par un travailleur social (services sociaux du département, CCAS ou service social de la CAF), sans attendre l'assignation en cas de dette de loyer."
     ]
   },
   {
@@ -1422,34 +1452,34 @@
       "residence-sociale"
     ],
     "title": "Foyer de jeunes travailleurs : logement meublé à petit prix",
-    "metaDescription": "Les foyers de jeunes travailleurs logent les 16-25 ans (jusqu'à 30) en meublé tout compris, APL possible. Conditions, prix et candidature en Île-de-France.",
+    "metaDescription": "Les foyers de jeunes travailleurs logent les 16-25 ans (jusqu'à 30) en meublé tout compris, APL possible. Conditions, prix et candidature.",
     "h1": "Foyer de jeunes travailleurs (FJT) : le meublé tout compris pour démarrer",
-    "intro": "Premier emploi, alternance, stage long, arrivée en Île-de-France sans garant ni mobilier : le foyer de jeunes travailleurs, rebaptisé résidence Habitat Jeunes, est souvent la solution la plus rapide et la plus économique pour les jeunes de moins de 30 ans. Studio ou chambre meublée, redevance tout compris, APL applicable, et une vraie vie collective. Encore faut-il savoir où candidater.",
+    "intro": "Premier emploi, alternance, stage long, arrivée dans une nouvelle ville sans garant ni mobilier : le foyer de jeunes travailleurs, rebaptisé résidence Habitat Jeunes, est souvent la solution la plus rapide et la plus économique pour les jeunes de moins de 30 ans. Studio ou chambre meublée, redevance tout compris, APL applicable, et une vraie vie collective. Encore faut-il savoir où candidater.",
     "sections": [
       {
         "h2": "Un FJT, c'est quoi exactement ?",
         "paragraphs": [
           "Les foyers de jeunes travailleurs sont des résidences meublées destinées aux jeunes qui démarrent leur vie active. On y loue une chambre ou un studio avec une « redevance » mensuelle qui inclut le loyer, les charges, et souvent l'accès à des espaces collectifs (cuisine, laverie, salles communes).",
-          "La redevance est éligible à l'[APL](/guides/aide-logement-etudiant/), ce qui ramène le coût réel bien en dessous du marché francilien. Les résidences proposent aussi un accompagnement (budget, démarches, recherche du logement suivant) : un vrai sas vers le logement autonome."
+          "La redevance est éligible à l'[APL](/guides/aide-logement-etudiant/), ce qui ramène le coût réel bien en dessous du marché. Les résidences proposent aussi un accompagnement (budget, démarches, recherche du logement suivant) : un vrai sas vers le logement autonome."
         ]
       },
       {
         "h2": "Qui peut y vivre ?",
         "bullets": [
           "Les jeunes de 16 à 25 ans, et jusqu'à 30 ans dans de nombreuses résidences : salariés, alternants, stagiaires, intérimaires, demandeurs d'emploi.",
-          "Les étudiants peuvent être admis dans certaines résidences, en minorité : au moins 65 % des places vont aux jeunes actifs de 16 à 25 ans, et les 26 à 30 ans comme les étudiants non salariés se partagent au plus 35 % des places (DRIHL, guide régional 2026).",
+          "Les étudiants peuvent être admis dans certaines résidences, en minorité : dans les foyers financés par la CAF, au moins 65 % des places vont aux jeunes actifs de 16 à 25 ans, et les 26 à 30 ans comme les étudiants non salariés se partagent au plus 35 % des places (circulaire de la CNAF du 14 octobre 2020).",
           "Pas de condition de [garant](/guides/garant-location/) dans la plupart des résidences : le contrat est une convention d'occupation, plus souple qu'un bail classique.",
-          "Durée d'accueil : un contrat d'un mois renouvelable, pour une durée indicative de deux ans, le temps de stabiliser sa situation ; le séjour cumulé est limité à 3 ans (DRIHL, guide régional 2026, d'après une circulaire de la CNAF de 2020)."
+          "Durée d'accueil : un contrat d'un mois, reconduit automatiquement si vous souhaitez rester. La réglementation nationale ne fixe pas de durée maximale, mais le séjour reste temporaire, le temps de stabiliser sa situation (CNAF). En Île-de-France, le guide régional 2026 de la DRIHL indique une durée de deux ans et un séjour cumulé limité à 3 ans : demandez la règle au foyer."
         ]
       },
       {
-        "h2": "Où candidater en Île-de-France",
+        "h2": "Où candidater ?",
         "bullets": [
-          "L'ALJT, principal opérateur francilien, gère des dizaines de résidences en région parisienne : candidature directe en ligne sur aljt.com.",
-          "Le réseau national Habitat Jeunes (UNHAJ) recense les résidences par ville sur habitatjeunes.org.",
+          "Le réseau national Habitat Jeunes (UNHAJ) recense les résidences par ville, partout en France, sur habitatjeunes.org. Vous pouvez aussi demander les coordonnées des foyers à votre mairie.",
+          "En Île-de-France, [notre annuaire](/foyers-jeunes-travailleurs/) donne l'adresse et le téléphone de chaque foyer. L'ALJT, principal opérateur de la région, y gère des dizaines de résidences : candidature directe en ligne sur aljt.com.",
           "Certaines résidences sont accessibles via AL'in (Action Logement) si vous êtes salarié d'une entreprise cotisante.",
           "Candidatez sur plusieurs résidences à la fois : les listes d'attente varient fortement d'un site à l'autre.",
-          "30 % des places de chaque FJT sont réservées à l'État et attribuées sur orientation du SIAO : si un travailleur social vous accompagne, demandez-lui d'activer ce canal."
+          "En Île-de-France, 30 % des places de chaque FJT sont réservées à l'État et attribuées sur orientation du SIAO : si un travailleur social vous accompagne, demandez-lui d'activer ce canal."
         ],
         "paragraphs": [
           "Préparez les mêmes pièces qu'une location classique (identité, situation, ressources) : un dossier complet accélère nettement l'admission."
@@ -1458,7 +1488,7 @@
       {
         "h2": "FJT, CROUS ou studio privé : comment choisir ?",
         "paragraphs": [
-          "Le [CROUS](/residences-crous/) reste imbattable sur le prix mais cible prioritairement les étudiants boursiers. Le studio privé offre l'indépendance mais exige garant, dépôt et mobilier. Le FJT se situe entre les deux : meublé, sans garant, tout compris, avec un accompagnement, idéal pour une première installation ou une alternance.",
+          "Le CROUS ([annuaire des résidences d'Île-de-France](/residences-crous/)) reste imbattable sur le prix mais cible prioritairement les étudiants boursiers. Le studio privé offre l'indépendance mais exige garant, dépôt et mobilier. Le FJT se situe entre les deux : meublé, sans garant, tout compris, avec un accompagnement, idéal pour une première installation ou une alternance.",
           "Pensez au cumul avec les aides : APL sur la redevance, [Mobili-Jeune](/guides/aide-mobili-jeune/) si vous êtes alternant, et [avance Loca-Pass](/guides/avance-loca-pass/) si un dépôt est demandé. Le coût mensuel réel peut descendre très bas."
         ]
       }
@@ -1466,7 +1496,7 @@
     "faq": [
       {
         "q": "Quel est le prix d'un foyer de jeunes travailleurs ?",
-        "a": "La redevance varie selon la résidence et le logement (chambre ou studio), charges comprises. L'APL s'y applique, ce qui réduit nettement le coût réel par rapport au marché francilien."
+        "a": "La redevance varie selon la résidence et le logement (chambre ou studio), charges comprises. L'APL s'y applique, ce qui réduit nettement le coût réel par rapport au marché."
       },
       {
         "q": "Faut-il un garant pour entrer en FJT ?",
@@ -1478,12 +1508,12 @@
       },
       {
         "q": "Combien de temps peut-on rester en FJT ?",
-        "a": "L'accueil est transitoire : le contrat est d'un mois renouvelable, la durée indicative est de deux ans et le séjour cumulé est limité à 3 ans, avec un accompagnement pour préparer le logement suivant."
+        "a": "L'accueil est transitoire, avec un accompagnement pour préparer le logement suivant. Le contrat est d'un mois, reconduit automatiquement, et la réglementation nationale ne fixe pas de durée maximale. En Île-de-France, le guide régional 2026 indique une durée de deux ans et un séjour cumulé limité à 3 ans."
       }
     ],
     "sourcesOfficielles": [
       {
-        "label": "ALJT, principal opérateur francilien",
+        "label": "ALJT, principal opérateur en Île-de-France",
         "url": "https://www.aljt.com"
       },
       {
@@ -1497,12 +1527,16 @@
       {
         "label": "Guide régional du logement social en Île-de-France 2026 (DRIHL)",
         "url": "https://www.drihl.ile-de-france.developpement-durable.gouv.fr/guide-regional-du-logement-social-en-idf-2026-a1387.html"
+      },
+      {
+        "label": "Questions et réponses de la CNAF sur les foyers de jeunes travailleurs : publics accueillis et durée de séjour (PDF)",
+        "url": "https://caf.fr/sites/default/files/medias/171/Documents/Offre%20de%20service/Logement/FAQ%20PS%20Fjt_%20v20201126%20.pdf"
       }
     ],
     "tldr": [
       "Le foyer de jeunes travailleurs (FJT), rebaptisé résidence Habitat Jeunes, loge en meublé les jeunes en début de vie active : redevance tout compris, éligible à l'APL.",
-      "Les FJT accueillent les jeunes de 16 à 25 ans, et jusqu'à 30 ans dans de nombreuses résidences, pour une durée indicative de deux ans et un séjour cumulé limité à 3 ans.",
-      "Candidature directe en ligne sur aljt.com (principal opérateur francilien), résidences recensées sur habitatjeunes.org : viser plusieurs résidences à la fois."
+      "Les FJT accueillent les jeunes de 16 à 25 ans, et jusqu'à 30 ans dans certaines résidences, par contrats d'un mois reconduits, pour un séjour temporaire (3 ans au plus en Île-de-France).",
+      "Les résidences de toute la France sont recensées sur habitatjeunes.org, celles d'Île-de-France dans notre annuaire : viser plusieurs résidences à la fois."
     ]
   },
   {
@@ -1553,7 +1587,7 @@
           "L'ADIL de Paris vous conseille gratuitement à chaque étape."
         ],
         "paragraphs": [
-          "À noter : l'encadrement existe aussi ailleurs en Île-de-France, notamment sur les territoires d'Est Ensemble et de Plaine Commune. Le réflexe de vérification vaut au-delà du périphérique."
+          "À noter : l'encadrement existe aussi hors de Paris : sur les territoires d'Est Ensemble et de Plaine Commune, à Lyon et Villeurbanne, Lille, Bordeaux, Montpellier, dans une partie de l'agglomération de Grenoble et dans 24 communes du Pays basque, dont Bayonne, Anglet et Biarritz. Chaque territoire a sa grille : la [fiche de Service-public](https://www.service-public.gouv.fr/particuliers/vosdroits/F1314) mène au simulateur ou à l'arrêté de chacun."
         ]
       }
     ],
@@ -1572,7 +1606,7 @@
       },
       {
         "q": "L'encadrement existe-t-il en dehors de Paris ?",
-        "a": "Oui, notamment sur les territoires d'Est Ensemble et de Plaine Commune en Seine-Saint-Denis. Chaque territoire a ses propres références : vérifiez le simulateur local."
+        "a": "Oui : Est Ensemble et Plaine Commune en Seine-Saint-Denis, Lyon et Villeurbanne, Lille, Bordeaux, Montpellier, une partie de l'agglomération de Grenoble et 24 communes du Pays basque, dont Bayonne, Anglet et Biarritz. Chaque territoire a ses propres références : vérifiez le simulateur local."
       }
     ],
     "sourcesOfficielles": [
@@ -1583,6 +1617,10 @@
       {
         "label": "Paris : le montant du loyer encadré, sur Service-public.fr",
         "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F34407"
+      },
+      {
+        "label": "Encadrement des loyers en zone tendue : tous les territoires concernés (Service-public.fr)",
+        "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1314"
       },
       {
         "label": "L'ADIL de Paris, conseil juridique gratuit",
@@ -1641,15 +1679,15 @@
       {
         "h2": "Le SIAO : le service qui décide derrière le 115",
         "paragraphs": [
-          "Dans chaque département, un Service intégré d'accueil et d'orientation centralise toutes les demandes d'hébergement et de logement adapté, recense les places et décide des orientations. Le 115 en est la porte d'entrée « urgence ». Le même service gère aussi le volet « insertion », celui qui mène vers un hébergement stable puis un logement. L'Île-de-France compte huit SIAO, un par département, coordonnés par la DRIHL.",
+          "Partout en France, un Service intégré d'accueil et d'orientation, un par département, centralise toutes les demandes d'hébergement et de logement adapté, recense les places et décide des orientations. Le 115 en est la porte d'entrée « urgence ». Le même service gère aussi le volet « insertion », celui qui mène vers un hébergement stable puis un logement. L'Île-de-France compte huit SIAO, un par département, coordonnés par la DRIHL.",
           "Le SI-SIAO, dont vous croiserez le nom, est la plateforme informatique nationale où vivent les demandes. Vous n'y accédez pas vous-même : c'est un travailleur social qui crée et met à jour votre dossier. « Faire une demande SIAO » signifie donc concrètement : prendre rendez-vous avec un travailleur social (CCAS de votre commune, service social départemental, accueil de jour, association agréée) pour qu'il enregistre et documente votre situation."
         ]
       },
       {
         "h2": "Qui est prioritaire pour une place ?",
         "paragraphs": [
-          "En Île-de-France, un cadre unifié, en vigueur depuis le 1er janvier 2024 (DRIHL), définit l'ordre dans lequel le 115 attribue les mises à l'abri. Les places disponibles vont d'abord aux situations les plus vulnérables.",
-          "Être en priorité 3 ou 4 ne signifie pas « aucune chance », mais une attente plus longue. D'où l'importance de faire évaluer précisément votre situation : une vulnérabilité de santé documentée, par exemple, peut changer votre niveau de priorité."
+          "En Île-de-France, un cadre unifié, en vigueur depuis le 1er janvier 2024 (DRIHL), définit l'ordre dans lequel le 115 attribue les mises à l'abri. Les places disponibles vont d'abord aux situations les plus vulnérables. Ce classement ne vaut que pour l'Île-de-France : ailleurs, les critères peuvent différer, et c'est l'écoutant du 115 qui évalue votre situation.",
+          "En Île-de-France, être en priorité 3 ou 4 ne signifie pas « aucune chance », mais une attente plus longue. D'où l'importance de faire évaluer précisément votre situation : une vulnérabilité de santé documentée, par exemple, peut changer votre niveau de priorité."
         ],
         "table": {
           "caption": "Ordre de priorité des mises à l'abri par le 115 en Île-de-France (cadre unifié des SIAO franciliens, en vigueur depuis le 1er janvier 2024, détaillé par le SIAO 95 en juillet 2024)",
@@ -1706,7 +1744,7 @@
           "L'hébergement d'urgence est une mise à l'abri, pas une destination. La sortie par le haut s'appelle le volet insertion du SIAO : un dossier, monté avec un travailleur social, qui vous oriente vers un hébergement stable ou un logement adapté : CHRS (hébergement avec accompagnement social), hébergement de stabilisation, résidence sociale ou logement-foyer, pension de famille, intermédiation locative (ministère du Logement).",
           "Ce dossier est votre levier principal, pour trois raisons. Il est examiné en continu, pas seulement le soir de l'appel. Il documente votre situation, donc votre niveau de priorité. Et il vous inscrit dans les objectifs officiels de sortie vers le logement : l'instruction interministérielle du 24 juillet 2025 vise 7 % des attributions de logements sociaux d'Île-de-France pour les ménages hébergés, contre 6,4 % réalisés en 2024.",
           "Le réflexe complémentaire : déposez ou renouvelez votre [demande de logement social](/guides/demande-logement-social/) en parallèle. Les deux démarches se renforcent : l'ancienneté de la demande compte, et un dossier SIAO solide appuie une labellisation prioritaire.",
-          "Vous avez moins de 30 ans et une activité, une alternance ou un parcours d'insertion ? Les [foyers de jeunes travailleurs](/foyers-jeunes-travailleurs/) sont une porte de sortie fréquente de l'urgence, avec candidature directe auprès de chaque foyer."
+          "Vous avez moins de 30 ans et une activité, une alternance ou un parcours d'insertion ? Les [foyers de jeunes travailleurs](/guides/foyer-jeune-travailleur/) sont une porte de sortie fréquente de l'urgence, avec candidature directe auprès de chaque foyer."
         ]
       },
       {
@@ -1726,9 +1764,10 @@
         ]
       },
       {
-        "h2": "Votre SIAO en Île-de-France, département par département",
+        "h2": "Trouver votre SIAO : le 115 partout, et les huit SIAO d'Île-de-France",
         "paragraphs": [
-          "Le contact usager universel reste le 115, gratuit et ouvert 24h/24 : aucun SIAO francilien ne prend de demande d'hébergement directement via son site. Les sites ci-dessous servent à comprendre le dispositif de votre département ; la demande, elle, passe par le 115 (urgence) ou par un travailleur social (insertion)."
+          "Où que vous soyez en France, le contact est le 115, gratuit et ouvert 24h/24 : il vous met en relation avec le SIAO de votre département. L'annuaire national des SIAO s'adresse aux professionnels. Pour connaître le vôtre, demandez au CCAS de votre commune, ou cherchez « SIAO » sur le site de votre préfecture.",
+          "En Île-de-France, aucun SIAO ne prend de demande d'hébergement directement via son site. Les sites ci-dessous servent à comprendre le dispositif de votre département ; la demande, elle, passe par le 115 (urgence) ou par un travailleur social (insertion)."
         ],
         "table": {
           "caption": "Les huit SIAO d'Île-de-France : opérateurs et sites officiels (vérifiés en juillet 2026)",
@@ -1795,7 +1834,7 @@
         "paragraphs": [
           "Si vous avez demandé un hébergement et n'avez reçu aucune proposition adaptée, le droit à l'hébergement opposable (DAHO) permet de saisir la commission de médiation de votre département. C'est le cousin du DALO, appliqué à l'hébergement : pas de condition de ressources et, pour une structure d'hébergement classique, pas de titre de séjour à fournir (fiche Service-public F20343, vérifiée en novembre 2025).",
           "La commission se prononce sous 6 semaines. Si elle vous reconnaît prioritaire et que rien ne suit, vous pouvez saisir le tribunal administratif dans un délai de 4 mois ; il statue sous 2 mois et peut ordonner votre hébergement sous astreinte. La démarche est gratuite et gagne à être accompagnée : notre [guide du recours DALO](/guides/recours-dalo/) détaille le fonctionnement de cette même commission.",
-          "Enfin, la sortie durable passe par le logement. Gardez votre demande de logement social à jour, mobilisez le [Fonds de solidarité logement](/guides/fonds-solidarite-logement/) pour financer dépôt de garantie et premier loyer au moment de l'entrée dans un logement, et repérez où le parc social est le plus accessible avec [nos chiffres commune par commune](/logement-social/chiffres/)."
+          "Enfin, la sortie durable passe par le logement. Gardez votre demande de logement social à jour, mobilisez le [Fonds de solidarité logement](/guides/fonds-solidarite-logement/) pour financer dépôt de garantie et premier loyer au moment de l'entrée dans un logement, et repérez où le parc social est le plus accessible avec, pour l'Île-de-France, [nos chiffres commune par commune](/logement-social/chiffres/)."
         ]
       }
     ],
@@ -1806,7 +1845,7 @@
       },
       {
         "q": "Qui est prioritaire au 115 ?",
-        "a": "En Île-de-France, le cadre unifié des SIAO place en priorité 1 les familles avec un enfant de moins de 3 mois, les femmes enceintes de plus de 6 mois et les personnes victimes de violences en danger immédiat. Viennent ensuite les familles avec enfants de moins de 3 ans, les jeunes de 18 à 25 ans à la rue et les situations de santé préoccupantes."
+        "a": "Les situations les plus vulnérables passent d'abord. En Île-de-France, le cadre unifié des SIAO place en priorité 1 les familles avec un enfant de moins de 3 mois, les femmes enceintes de plus de 6 mois et les personnes victimes de violences en danger immédiat. Viennent ensuite les familles avec enfants de moins de 3 ans, les jeunes de 18 à 25 ans à la rue et les situations de santé préoccupantes."
       },
       {
         "q": "Quelle est la différence entre le Samu social et le 115 ?",
@@ -1853,7 +1892,7 @@
     ],
     "tldr": [
       "Le 115, numéro d'urgence gratuit ouvert 24h/24, oriente les personnes sans abri : le SIAO de chaque département attribue les places d'hébergement d'urgence disponibles.",
-      "Le 115 de Paris a reçu en 2025 environ 3 100 appels par jour en moyenne, pour environ 740 traités ; l'Île-de-France compte huit SIAO, un par département.",
+      "Il y a un SIAO par département, joint partout par le 115. À Paris, le 115 a reçu en 2025 environ 3 100 appels par jour en moyenne, pour environ 740 traités.",
       "La demande d'hébergement stable (dossier SIAO) se monte obligatoirement avec un travailleur social : CCAS, service social, accueil de jour ou association agréée."
     ]
   },
@@ -2207,8 +2246,8 @@
       "plafond-ressources-logement-social"
     ],
     "title": "Logement fonctionnaire : qui a droit à quoi (guide 2026)",
-    "metaDescription": "BALAE, AIP, logement social, LLI : les solutions de logement fonctionnaire en Île-de-France selon votre versant, État, territorial ou hospitalier.",
-    "h1": "Logement fonctionnaire : les vraies portes d'entrée en Île-de-France",
+    "metaDescription": "Balae en Île-de-France, AIP partout en France, logement social, LLI : les solutions de logement fonctionnaire selon votre versant.",
+    "h1": "Logement fonctionnaire : les vraies portes d'entrée",
     "intro": "Contrairement à une idée répandue, il n'existe pas de parc « logement fonctionnaire » unique où il suffirait de candidater. Il existe des dispositifs, réels mais éclatés, selon votre fonction publique : d'État, territoriale ou hospitalière. Un agent de ministère muté à Paris ne frappe pas aux mêmes portes qu'un adjoint territorial ou qu'une infirmière. Voici qui a droit à quoi, où candidater, et ce qui ne fonctionne pas pour les agents publics.",
     "sections": [
       {
@@ -2267,10 +2306,10 @@
         "h2": "Balae : la bourse au logement des agents de l'État en Île-de-France",
         "paragraphs": [
           "Il existe des logements sociaux spécifiquement réservés aux agents de l'État en Île-de-France, quel que soit leur ministère (DRIHL, 2026). La bourse Balae les publie en ligne : vous candidatez vous-même sur les annonces, et un indice de priorité, calculé selon des règles identiques pour tous, départage les candidats.",
-          "Elle s'adresse aux agents publics de l'État affectés en Île-de-France, sous condition de ressources ; son extension à d'autres territoires est à l'étude (portail de la fonction publique, juillet 2026). L'accès se fait en trois étapes :"
+          "Elle s'adresse aux agents publics de l'État affectés en Île-de-France, sous condition de ressources ; son extension à d'autres territoires est à l'étude (portail de la fonction publique, juillet 2026). Si vous êtes affecté ailleurs, demandez à votre service des ressources humaines ou à la préfecture si des logements sont réservés aux agents de l'État dans votre département. En Île-de-France, l'accès se fait en trois étapes :"
         ],
         "bullets": [
-          "1. Déposez d'abord une demande de logement social classique, en ligne sur [demande-logement-social.gouv.fr](https://www.demande-logement-social.gouv.fr/) : elle vous attribue le numéro unique régional exigé par Balae. Elle est valable un an, à mettre à jour à chaque changement de situation (DRIHL, 2026).",
+          "1. Déposez d'abord une demande de logement social classique, en ligne sur [demande-logement-social.gouv.fr](https://www.demande-logement-social.gouv.fr/) : elle vous attribue le numéro unique exigé par Balae. Elle est valable un an, à mettre à jour à chaque changement de situation (DRIHL, 2026).",
           "2. Transmettez la « fiche de situation demandeur de logement, agent de l'État » au correspondant logement de votre ministère, avec les justificatifs : c'est lui qui ouvre vos droits d'accès à la bourse.",
           "3. Candidatez sur [balae.logement.gouv.fr](https://www.balae.logement.gouv.fr/) : la plateforme, modernisée le 22 juin 2026, affiche votre indice de priorité, vous notifie à chaque étape et permet d'annuler une candidature dans les 7 jours (DRIHL, juin 2026)."
         ]
@@ -2278,14 +2317,14 @@
       {
         "h2": "La demande de logement social : la voie principale, tous versants confondus",
         "paragraphs": [
-          "Beaucoup d'agents s'en croient exclus à tort. En 2027, une personne seule peut prétendre à un HLM classique (PLUS) à Paris et en Île-de-France jusqu'à 27 343 € de revenu fiscal de référence, un couple sans enfant jusqu'à 40 865 € (davantage pour un jeune couple dont la somme des âges ne dépasse pas 55 ans), selon l'[arrêté du 22 décembre 2026](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055348118) et sur les revenus de 2025. Le plafond du PLS, le haut du parc social, est supérieur de 30 % ([arrêté du 29 juillet 1987](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000294318)).",
-          "La démarche est la même pour tous les versants : notre [guide de la demande de logement social](/guides/demande-logement-social/) détaille le dossier, le renouvellement et les pièges à éviter. Pour cibler les communes où le parc est le plus développé, appuyez-vous sur [nos chiffres commune par commune](/logement-social/chiffres/) : taille du parc, loyers médians, vacance."
+          "Beaucoup d'agents s'en croient exclus à tort. En 2027, une personne seule peut prétendre à un HLM classique (PLUS) à Paris et en Île-de-France jusqu'à 27 343 € de revenu fiscal de référence, un couple sans enfant jusqu'à 40 865 € (davantage pour un jeune couple dont la somme des âges ne dépasse pas 55 ans). Dans les autres régions de métropole, ces plafonds sont de 23 771 € et 31 745 €, selon l'[arrêté du 22 décembre 2026](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055348118) et sur les revenus de 2025. Le plafond du PLS, le haut du parc social, est supérieur de 30 % ([arrêté du 29 juillet 1987](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000294318)).",
+          "La démarche est la même pour tous les versants : notre [guide de la demande de logement social](/guides/demande-logement-social/) détaille le dossier, le renouvellement et les pièges à éviter. Pour cibler les communes où le parc est le plus développé, appuyez-vous, en Île-de-France, sur [nos chiffres commune par commune](/logement-social/chiffres/) : taille du parc, loyers médians, vacance."
         ]
       },
       {
         "h2": "Au-dessus des plafonds HLM : le logement intermédiaire",
         "paragraphs": [
-          "Si vos revenus dépassent les plafonds du logement social, le logement locatif intermédiaire prend le relais : loyers 10 à 15 % sous le marché, plafonds nettement plus élevés, candidature directe auprès des opérateurs (in'li, CDC Habitat), sans numéro unique ni commission. Pour un agent de catégorie A ou un couple bi-actif en petite couronne, c'est souvent la piste la plus rapide : notre [guide du logement intermédiaire](/guides/logement-intermediaire/) détaille plafonds et opérateurs."
+          "Si vos revenus dépassent les plafonds du logement social, le logement locatif intermédiaire prend le relais : loyers 10 à 15 % sous le marché, plafonds nettement plus élevés, candidature directe auprès des opérateurs (in'li, CDC Habitat), sans numéro unique ni commission. Pour un agent de catégorie A ou un couple bi-actif dans une grande agglomération, c'est souvent la piste la plus rapide : notre [guide du logement intermédiaire](/guides/logement-intermediaire/) détaille plafonds et opérateurs."
         ]
       },
       {
@@ -2316,7 +2355,7 @@
           "Point d'attention : le site aip-fonctionpublique.fr a rouvert, et le dépôt des dossiers est de nouveau possible depuis le 7 octobre 2026. Le service annonce un traitement d'environ un mois à compter du dépôt, en raison de l'afflux de demandes attendu, et autorise à titre dérogatoire l'envoi du dossier par voie postale, à l'adresse DGAFP AIP, Service Back Office, TSA 51235, 57070 Metz (formulaire téléchargeable sur le site, ou envoyé par courrier sur demande), avec une plateforme téléphonique au 09 70 25 10 16 (AIP Fonction publique, octobre 2026) ; les délais prolongés ci-dessous restent valables le temps du rattrapage. L'AIP reste cumulable avec un prêt d'installation (préfecture de région, 2026)."
         ],
         "bullets": [
-          "Jusqu'à 1 500 € en zone tendue dite « ALUR », ce qui couvre l'agglomération parisienne, et pour l'AIP-Ville (quartiers prioritaires) ; jusqu'à 700 € ailleurs (préfecture de région, 2026).",
+          "Jusqu'à 1 500 € en zone tendue dite « ALUR », ce qui couvre notamment l'agglomération parisienne, et pour l'AIP-Ville (quartiers prioritaires) ; jusqu'à 700 € ailleurs (préfecture de région, 2026).",
           "Ouverte aux fonctionnaires et magistrats stagiaires et titulaires, et, depuis la circulaire du 11 août 2023, aux contractuels dont le contrat atteint au moins un an (SRIAS Île-de-France, 2026).",
           "Sous plafond de revenu fiscal de référence, celui de l'année n-2 : 28 047 € pour une part fiscale, 41 383 € pour deux parts (préfecture de région, montants constatés en juillet 2026).",
           "À demander dans les 24 mois suivant l'affectation et les 12 mois suivant la signature du bail ; délais temporairement portés à 28 et 16 mois après l'interruption du service, avant retour progressif aux délais habituels (AIP Fonction publique, octobre 2026)."
@@ -2341,12 +2380,12 @@
         ]
       },
       {
-        "h2": "Muté en Île-de-France : les solutions transitoires",
+        "h2": "Muté loin de chez vous : les solutions transitoires",
         "paragraphs": [
-          "Une mutation cumule deux urgences : un toit rapidement, et un dossier crédible sans historique francilien. Un point d'abord, qui évite de perdre des semaines : Action Logement (plateforme AL'in, avance Loca-Pass) est financé par les entreprises privées et réservé à leurs salariés ; un agent public titulaire n'y a en principe pas accès. Côté Action Logement, seule l'avance Loca-Pass reste ouverte aux moins de 30 ans en emploi non permanent, tous secteurs, donc à certains contractuels courts ; la garantie Visale, elle, fait exception (Service-public.fr, 2026). Trois outils fonctionnent :"
+          "Une mutation cumule deux urgences : un toit rapidement, et un dossier crédible dans une ville où vous n'avez pas d'historique. Un point d'abord, qui évite de perdre des semaines : Action Logement (plateforme AL'in, avance Loca-Pass) est financé par les entreprises privées et réservé à leurs salariés ; un agent public titulaire n'y a en principe pas accès. Côté Action Logement, seule l'avance Loca-Pass reste ouverte aux moins de 30 ans en emploi non permanent, tous secteurs, donc à certains contractuels courts ; la garantie Visale, elle, fait exception (Service-public.fr, 2026). Trois outils fonctionnent :"
         ],
         "bullets": [
-          "Un logement meublé temporaire du parc interministériel, accessible via Balae pour les agents de l'État (guide demandeur Balae, DRIHL) : le temps de chercher ensuite en connaissance de cause.",
+          "En Île-de-France, un logement meublé temporaire du parc interministériel, accessible via Balae pour les agents de l'État (guide demandeur Balae, DRIHL) : le temps de chercher ensuite en connaissance de cause.",
           "Le [bail mobilité](/guides/bail-mobilite/) : un bail meublé de 1 à 10 mois, sans dépôt de garantie, taillé pour une prise de poste ou une mutation.",
           "La [garantie Visale](/guides/visale/) : caution gratuite via Action Logement, ouverte à tous les statuts avant 30 ans, donc aux agents publics ; au-delà, réservée pour l'essentiel aux salariés du privé (Service-public.fr, 2026)."
         ]
@@ -2371,7 +2410,7 @@
       },
       {
         "q": "Qu'est-ce que la bourse Balae ?",
-        "a": "Balae est la plateforme officielle qui publie les logements sociaux réservés par l'État pour ses agents affectés en Île-de-France, tous ministères confondus. On y candidate soi-même, avec un indice de priorité calculé selon des règles identiques pour tous. Deux préalables : une demande de logement social active (numéro unique régional) et l'ouverture de vos droits d'accès par le correspondant logement de votre ministère."
+        "a": "Balae est la plateforme officielle qui publie les logements sociaux réservés par l'État pour ses agents affectés en Île-de-France, tous ministères confondus. On y candidate soi-même, avec un indice de priorité calculé selon des règles identiques pour tous. Deux préalables : une demande de logement social active (numéro unique) et l'ouverture de vos droits d'accès par le correspondant logement de votre ministère."
       },
       {
         "q": "Un fonctionnaire territorial a-t-il droit aux mêmes dispositifs ?",
@@ -2407,7 +2446,7 @@
     "tldr": [
       "Pour les agents publics, il n'existe pas de logement fonctionnaire unique : les dispositifs dépendent de la fonction publique, d'État, territoriale ou hospitalière.",
       "L'AIP rembourse aux agents de l'État jusqu'à 1 500 € de frais d'installation en zone tendue, et le CGOS propose aux hospitaliers une aide remboursable de 400 à 8 000 €.",
-      "En Île-de-France, les agents de l'État candidatent sur la bourse Balae, après le dépôt d'une demande de logement social qui leur attribue le numéro unique régional."
+      "En Île-de-France, les agents de l'État candidatent sur la bourse Balae, après le dépôt d'une demande de logement social qui leur attribue un numéro unique."
     ]
   },
   {
@@ -2422,7 +2461,7 @@
       "/logement-social/chiffres/"
     ],
     "title": "Plafond de ressources logement social 2027 : le calcul",
-    "metaDescription": "Vérifiez en 30 secondes si vos revenus passent sous le plafond PLAI, PLUS ou PLS. Barèmes 2027 pour Paris et l'Île-de-France, simulateur gratuit.",
+    "metaDescription": "Vérifiez en 30 secondes si vos revenus passent sous le plafond PLAI, PLUS ou PLS. Barèmes 2027 de toute la métropole, simulateur gratuit.",
     "h1": "Avez-vous droit à un logement social en 2027 ?",
     "intro": "Le logement social n'est pas réservé aux plus démunis : environ 70 % des ménages français passent sous le plus élevé des plafonds, celui du PLS, et plus de la moitié sous celui du PLUS, le HLM classique (ANCOLS, 2024). Encore faut-il savoir lesquels s'appliquent à vous, car ils dépendent de trois choses : la taille de votre foyer, votre commune, et la catégorie de logement visée. Le simulateur ci-dessous fait le calcul avec les barèmes officiels, et les tableaux complets suivent.",
     "sections": [
@@ -2435,10 +2474,10 @@
         ]
       },
       {
-        "h2": "Paris ou reste de l'Île-de-France : pourquoi les plafonds changent",
+        "h2": "Paris, Île-de-France ou autres régions : pourquoi les plafonds changent",
         "paragraphs": [
-          "Le barème du logement social distingue deux zones en Île-de-France : « Paris et communes limitrophes » d'un côté, le reste de la région de l'autre. Les communes limitrophes sont les 29 villes qui touchent physiquement Paris, de Boulogne-Billancourt à Vincennes en passant par Saint-Denis et Montreuil. Le simulateur ci-dessus applique le bon zonage automatiquement à partir de votre commune.",
-          "Détail qui surprend : pour une personne seule et pour deux personnes, les deux zones ont exactement le même plafond. L'écart n'apparaît qu'à partir de trois personnes, et il grandit ensuite. Ce n'est pas une erreur d'affichage.",
+          "Le barème du logement social distingue trois zones en métropole : « Paris et communes limitrophes », le reste de l'Île-de-France, et les autres régions, où le plafond est le même à Lyon et dans un village. Les communes limitrophes sont les 29 villes qui touchent physiquement Paris, de Boulogne-Billancourt à Vincennes en passant par Saint-Denis et Montreuil. Le simulateur ci-dessus applique la bonne zone à partir de votre commune. L'outre-mer a ses propres règles, que ce guide ne couvre pas.",
+          "Détail qui surprend : pour une personne seule et pour un couple sans personne à charge (hors jeune ménage et carte mobilité inclusion « invalidité »), les deux zones franciliennes ont exactement le même plafond. L'écart apparaît dès la catégorie suivante, celle de trois personnes, d'un parent seul avec un enfant ou d'un jeune ménage, et il grandit ensuite. Ce n'est pas une erreur d'affichage.",
           "Attention à ne pas confondre avec le zonage A/B/C, qui sert au logement intermédiaire et à de nombreux dispositifs fiscaux : il est bien plus large et ne se superpose pas à celui du logement social. Une commune peut être en zone A bis sans être limitrophe de Paris."
         ]
       },
@@ -2467,15 +2506,15 @@
       {
         "h2": "Où votre demande a-t-elle le plus de chances d'aboutir ?",
         "paragraphs": [
-          "Être sous les plafonds est une condition nécessaire, pas suffisante : l'attente dépend ensuite du parc disponible et de la pression locale. En Île-de-France, le délai médian d'attribution varie de 10 à 57 mois selon la commune.",
-          "Avant d'arrêter les communes de votre demande, regardez donc [les délais et la pression commune par commune](/logement-social/delais/) et [les chiffres du parc social](/logement-social/chiffres/). C'est le meilleur usage que vous puissiez faire de ces données : viser juste dès le dépôt."
+          "Être sous les plafonds est une condition nécessaire, pas suffisante : l'attente dépend ensuite du parc disponible et de la pression locale. En Île-de-France, le délai médian d'attribution varie de 10 à 57 mois selon la commune. Ailleurs, il va de 7 à 22 mois selon le département, d'après notre calcul sur les données 2025 du ministère chargé du logement.",
+          "Avant d'arrêter les communes de votre demande, regardez donc, pour l'Île-de-France, [les délais et la pression commune par commune](/logement-social/delais/) et [les chiffres du parc social](/logement-social/chiffres/). C'est le meilleur usage que vous puissiez faire de ces données : viser juste dès le dépôt."
         ]
       }
     ],
     "faq": [
       {
         "q": "Quel est le plafond à ne pas dépasser pour avoir droit à un logement social ?",
-        "a": "Il n'y a pas un plafond unique : il dépend de la taille de votre foyer, de votre commune et de la catégorie de logement. Pour une personne seule en Île-de-France en 2027, le plafond est de 15 044 € de revenu fiscal de référence en PLAI, 27 343 € en PLUS et 35 546 € en PLS. Le simulateur en haut de page fait le calcul pour votre situation exacte."
+        "a": "Il n'y a pas un plafond unique : il dépend de la taille de votre foyer, de votre commune et de la catégorie de logement. Pour une personne seule en Île-de-France en 2027, le plafond est de 15 044 € de revenu fiscal de référence en PLAI, 27 343 € en PLUS et 35 546 € en PLS. Dans les autres régions de métropole, il est de 13 072 €, 23 771 € et 30 902 €. Le simulateur en haut de page fait le calcul pour votre situation exacte."
       },
       {
         "q": "Quel salaire ne pas dépasser pour avoir un logement social ?",
@@ -2490,8 +2529,8 @@
         "a": "Ce sont quatre étages, du plus social au moins social. PLAI : les logements très sociaux, aux loyers les plus bas. PLUS : le HLM classique, l'essentiel du parc. PLS : le haut du parc social, loyers plus élevés. LLI : le logement intermédiaire, qui n'est pas du logement social, avec des plafonds plus hauts et une candidature directe auprès des opérateurs."
       },
       {
-        "q": "Les plafonds sont-ils les mêmes à Paris et en Île-de-France ?",
-        "a": "Non. Le barème distingue « Paris et communes limitrophes » du reste de la région, mais seulement à partir de trois personnes : pour une ou deux personnes, les montants sont identiques. Pour un foyer de quatre personnes en PLS, l'écart atteint 6 652 € de revenu fiscal de référence."
+        "q": "Les plafonds sont-ils les mêmes partout en France ?",
+        "a": "Non. Ils sont plus bas hors d'Île-de-France : 23 771 € en PLUS pour une personne seule, contre 27 343 € en Île-de-France. Dans la région, le barème distingue aussi « Paris et communes limitrophes » du reste. Les montants sont identiques pour une personne seule ou un couple sans personne à charge ; ils diffèrent à partir de trois personnes, et aussi pour un parent seul avec un enfant, un jeune ménage ou un couple dont l'un a la carte mobilité inclusion « invalidité ». Pour un foyer de quatre personnes en PLS, l'écart atteint 6 652 € de revenu fiscal de référence."
       },
       {
         "q": "Que se passe-t-il si mes revenus dépassent le plafond après l'attribution ?",
@@ -2516,7 +2555,7 @@
         "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F869"
       },
       {
-        "label": "Arrêté du 22 décembre 2026 fixant les plafonds de ressources HLM pour 2027 (Légifrance)",
+        "label": "Arrêté du 22 décembre 2026 modifiant l'arrêté du 29 juillet 1987 relatif aux plafonds de ressources HLM (Légifrance)",
         "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055348118"
       },
       {
@@ -2538,7 +2577,7 @@
     ],
     "tldr": [
       "L'accès au logement social dépend de plafonds de ressources : environ 70 % des ménages français passent sous le plafond du PLS, le plus élevé des trois.",
-      "Pour une personne seule en Île-de-France en 2027, le plafond est de 15 044 € de revenu fiscal de référence en PLAI, 27 343 € en PLUS et 35 546 € en PLS.",
+      "Pour une personne seule en Île-de-France en 2027, le plafond est de 15 044 € de revenu fiscal de référence en PLAI, 27 343 € en PLUS et 35 546 € en PLS ; dans les autres régions, 13 072 €, 23 771 € et 30 902 €.",
       "En 2027, l'éligibilité au logement social se calcule sur le revenu fiscal de référence de 2025, figurant sur l'avis d'impôt reçu en 2026, additionné pour tout le foyer."
     ]
   },
@@ -2629,7 +2668,7 @@
       {
         "h2": "Combien ça coûte réellement : le prix, puis la redevance",
         "paragraphs": [
-          "Le prix de vente au mètre carré est plafonné par le même arrêté, à compter du 1er janvier 2027 : 5 885 € en zone A bis et 4 459 € en zone A, hors taxes. La surface de référence est la surface habitable augmentée de la moitié des surfaces annexes. Mais le plafond n'est pas le prix pratiqué : dans la Métropole du Grand Paris, le prix médian constaté est de 3 900 €/m² habitable toutes taxes comprises, dans une fourchette de 3 231 à 5 350 € (Apur, octobre 2025). À Paris, la Ville a commercialisé 230 logements à moins de 5 000 €/m² en septembre 2025, dans les 18e, 19e et 20e arrondissements.",
+          "Le prix de vente au mètre carré est plafonné par le même arrêté, à compter du 1er janvier 2027 : 5 885 € en zone A bis, 4 459 € en zone A, 3 571 € en B1, 3 269 € en B2 et 2 857 € en C, hors taxes. La surface de référence est la surface habitable augmentée de la moitié des surfaces annexes. Mais le plafond n'est pas le prix pratiqué : dans la Métropole du Grand Paris, le prix médian constaté est de 3 900 €/m² habitable toutes taxes comprises, dans une fourchette de 3 231 à 5 350 € (Apur, octobre 2025). À Paris, la Ville a commercialisé 230 logements à moins de 5 000 €/m² en septembre 2025, dans les 18e, 19e et 20e arrondissements.",
           "À ce prix s'ajoute la redevance foncière, tous les mois, pendant toute la durée du bail. Elle n'est pas encadrée par la loi : son montant dépend du montage de l'opération. Dans la Métropole du Grand Paris, l'Apur relève une redevance moyenne de 2,30 €/m² habitable par mois, qu'il donne égale à la médiane, dans une fourchette de 1,40 à 3,60 € selon les opérations (données au 31 décembre 2024). C'est nettement plus qu'à l'échelle nationale, où la médiane des programmes livrés en zones A et A bis s'établit à 1,3 €/m² (observatoire Foncier Solidaire France, données au 31 décembre 2025) : comptez donc plutôt 138 € par mois pour 60 m² en petite couronne que 78 €. À Paris, la Foncière de la Ville de Paris applique 2,65 €/m² par mois, soit environ 133 € pour 50 m².",
           "Trois opérations franciliennes fichées par l'Apur donnent des repères concrets : Unisson, à Noisy-le-Grand et Villiers-sur-Marne (48 logements livrés en mars 2024), 3 115 €/m² et 1,37 €/m² de redevance ; Les Séquentielles, à Bry-sur-Marne (38 logements, mars 2024), 3 794 €/m² et 2,70 €/m² ; Les Météores, à Saint-Denis (22 logements, janvier 2025), 3 814 €/m² et 1,90 €/m². L'écart de redevance du simple au double entre deux programmes voisins n'a rien d'anormal : il dépend du montage financier de l'OFS.",
           "Le calcul à faire est donc celui de la charge totale : mensualité de crédit plus redevance. Un repère utile : quand l'organisme finance le terrain surtout par l'emprunt, sans autre effort public ou privé, la redevance descend rarement sous 2,50 €/m² par mois (Apur, octobre 2025). À l'inverse, certaines communes posent un plafond dans leur charte, comme Villiers-sur-Marne à 2,00 €/m². Ces deux repères encadrent ce qui se pratique.",
@@ -2641,7 +2680,7 @@
         "paragraphs": [
           "Les acteurs qui commercialisent du BRS n'ont pas intérêt à vous dire quand il n'est pas la bonne solution. Nous ne vendons pas de BRS et aucun organisme qui en commercialise ne nous rémunère : voici les cas où il a du sens, et ceux où il en a moins.",
           "Le BRS a du sens si vos revenus dépassent les plafonds du logement social ou si l'attente y est trop longue pour vous, si vous êtes certain de rester plusieurs années dans le même secteur, et si vous cherchez d'abord à vous loger durablement plutôt qu'à revendre au prix du marché.",
-          "Il en a beaucoup moins si votre situation professionnelle ou familiale est instable, car la revente est encadrée et le marché de seconde main étroit ; si vous comptez sur la revente pour financer un projet futur ; ou si vous êtes éligible au logement social dans une commune où l'attente reste raisonnable. Dans ce dernier cas, vérifiez d'abord vos plafonds avec notre [simulateur de plafonds de ressources](/guides/plafond-ressources-logement-social/) et regardez [les délais réels commune par commune](/logement-social/delais/) avant de vous engager.",
+          "Il en a beaucoup moins si votre situation professionnelle ou familiale est instable, car la revente est encadrée et le marché de seconde main étroit ; si vous comptez sur la revente pour financer un projet futur ; ou si vous êtes éligible au logement social dans une commune où l'attente reste raisonnable. Dans ce dernier cas, vérifiez d'abord vos plafonds avec notre [simulateur de plafonds de ressources](/guides/plafond-ressources-logement-social/) et, en Île-de-France, regardez [les délais réels commune par commune](/logement-social/delais/) avant de vous engager.",
           "Rester locataire garde tout son sens dans trois situations : quand votre horizon dans la commune est inférieur à quelques années, les frais d'acquisition n'étant alors pas amortis ; quand votre apport est trop faible pour absorber le cumul crédit et redevance sans tension budgétaire ; et quand vous visez un secteur où le parc social se libère vite, la location y restant la voie la plus rapide vers un logement durable et bien moins chère à l'entrée.",
           "Un dernier repère : rien ne vous oblige à choisir. Vous pouvez maintenir votre [demande de logement social](/guides/demande-logement-social/) pendant que vous étudiez un BRS, les deux démarches étant indépendantes."
         ]
@@ -2671,7 +2710,7 @@
       {
         "h2": "Où trouver un BRS en Île-de-France",
         "paragraphs": [
-          "La plateforme officielle de l'État, [BoRiS](https://boris.beta.gouv.fr/), recense les logements disponibles, les organismes agréés et propose un simulateur d'éligibilité. Nous y avons compté 94 entrées franciliennes en juillet 2026 (la plateforme recense les villes où des logements sont en vente, pas les programmes un par un), et une surprise : ce sont les Yvelines qui en comptent le plus, avec 23 entrées, devant le Val-de-Marne (18) et la Seine-Saint-Denis (17).",
+          "La plateforme officielle de l'État, [BoRiS](https://boris.beta.gouv.fr/), recense dans toute la France les logements disponibles, les organismes agréés et propose un simulateur d'éligibilité : c'est le point de départ si vous cherchez hors d'Île-de-France. Pour l'Île-de-France, nous y avons compté 94 entrées en juillet 2026 (la plateforme recense les villes où des logements sont en vente, pas les programmes un par un), et une surprise : ce sont les Yvelines qui en comptent le plus, avec 23 entrées, devant le Val-de-Marne (18) et la Seine-Saint-Denis (17).",
           "Les principaux organismes actifs en Île-de-France sont [la Coopérative Foncière Francilienne](https://coopfoncierefrancilienne.fr/) (toute la région), [la Foncière de la Ville de Paris](https://fonciere-ville-paris.fr/), créée par la Ville pour Paris intra-muros, à l'origine de 510 logements dans six arrondissements fin 2024 (Apur), [l'OFS de Plaine Commune](https://plainecommune.fr/ofs/) (les neuf villes de l'établissement public territorial, avec des programmes à Saint-Denis, Saint-Ouen-sur-Seine, Aubervilliers et L'Île-Saint-Denis) et [l'OFS des Yvelines](https://www.yvelines.fr/cadre-de-vie/logement/loffice-foncier-solidaire-des-yvelines/), porté par le Département.",
           "Gardez en tête l'échelle réelle du dispositif : dans la Métropole du Grand Paris, l'Apur recensait fin 2024 environ 2 800 logements BRS livrés ou en projet, dont 229 effectivement livrés, Paris et Plaine Commune concentrant 40 % du total. L'offre monte en puissance, avec environ 1 000 livraisons attendues en 2026, mais reste très inférieure à la demande : ne construisez pas votre projet de logement sur cette seule piste."
         ]

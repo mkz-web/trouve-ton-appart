@@ -88,15 +88,32 @@ for (const g of Object.values(A.guides)) {
   const html = lire("guides/plafond-ressources-logement-social/index.html");
   const script = html.split("<script>").map((s) => s.split("</script>")[0]).find((s) => s.includes("function categorie("));
   const champs = {};
-  for (const id of ["pl-c", "pl-n", "pl-k", "pl-r", "pl-jm", "pl-ph", "pl-out"]) champs[id] = { value: "", checked: false, innerHTML: "", addEventListener(t, f) { this.calc = f; } };
-  vm.runInNewContext(script, { document: { getElementById: (id) => champs[id] } });
+  for (const id of ["pl-c", "pl-n", "pl-k", "pl-r", "pl-jm", "pl-ph", "pl-out"]) champs[id] = { value: "", checked: false, innerHTML: "", addEventListener(t, f) { (this.suite = this.suite || []).push(f); this.calc = f; } };
+  // Communes hors d'Île-de-France : le simulateur les charge à la première frappe, comme dans la page.
+  const M = JSON.parse(lire("data/communes-plafonds.json"));
+  vm.runInNewContext(script, { document: { getElementById: (id) => champs[id] }, fetch: async () => ({ ok: true, json: async () => M }) });
+  champs["pl-c"].suite[0]();
+  await new Promise((r) => setTimeout(r, 20));
   const liste = JSON.parse(script.match(/var D=(\{.*?\});\s*\nvar c=/s)[1]).communes;
   const parNom = new Map(D.communes.map((c) => [`${c.n} (${c.d})`.toLowerCase(), c]));
+  // Le simulateur, sur les noms qui trompent : il demande au lieu de répondre pour la mauvaise commune.
+  Object.assign(champs["pl-n"], { value: "1" }); Object.assign(champs["pl-k"], { value: "0" }); Object.assign(champs["pl-r"], { value: "20000" });
+  for (const [saisie, attendu] of [["Évry", "Évry-Courcouronnes (91)"], ["Aix", "Aix-en-Provence (13)"], ["Saint-Ouen", "Saint-Ouen-sur-Seine (93)"], ["Saint-Ouen (93)", "Saint-Ouen-sur-Seine (93)"], ["Boulogne (62)", "Boulogne-sur-Mer (62)"], ["Vitry", "Vitry-sur-Seine (94)"], ["constructor", "non reconnue"], ["75020", "pas son code postal"]]) {
+    champs["pl-c"].value = saisie; champs["pl-c"].calc();
+    const s = champs["pl-out"].innerHTML;
+    cas(`simulateur : « ${saisie} » fait préciser`, !/pl-verdict/.test(s) && s.includes(attendu), s);
+  }
   let compares = 0;
   let absentes = 0;
   const ecarts = [];
-  for (const [nom] of liste) {
-    const c = parNom.get(nom.toLowerCase()) || (/^paris \(75\)$/i.test(nom) ? { c: "75056" } : null);
+  const ailleurs = ["Lyon", "Marseille (13)", "Nice", "Rennes", "Limoges", "Guéret", "Annecy", "Brest (29)", "Ajaccio", "Saint-Denis (11)", "L'Haÿ-les-Roses", "Œuilly (51)", "Lyon 3e", "le mans", "ST ETIENNE (42)"];
+  for (const [nom] of liste.concat(ailleurs.map((n) => [n]))) {
+    // Pierrefitte-sur-Seine a rejoint Saint-Denis en 2025 : encore au parc social, absente de la liste nationale.
+    const fusionnee = nom === "Pierrefitte-sur-Seine (93)";
+    const metropole = fusionnee ? [{ zh: "idf", zl: F.communes["93059"].z }] : R.communesMetropole(nom, M);
+    egal(`commune « ${nom} » reconnue une seule fois`, metropole.length, 1);
+    if (!metropole.length) continue;
+    const c = ailleurs.includes(nom) ? { c: "" } : parNom.get(nom.toLowerCase()) || (/^paris \(75\)$/i.test(nom) ? { c: "75056" } : null);
     if (!c) { absentes++; continue; }
     const code = /^751/.test(c.c) ? "75056" : c.c;
     for (const [occ, ch, jm, ph] of [[1, 0, 0, 0], [1, 0, 0, 1], [2, 0, 0, 0], [2, 0, 1, 0], [2, 0, 0, 1], [2, 1, 0, 1], [3, 1, 0, 0], [3, 1, 0, 1], [4, 3, 0, 0], [5, 3, 0, 1], [6, 4, 0, 1], [9, 7, 0, 0]]) {
@@ -105,9 +122,11 @@ for (const g of Object.values(A.guides)) {
         champs["pl-jm"].checked = !!jm; champs["pl-ph"].checked = !!ph;
         champs["pl-c"].calc();
         const sortie = champs["pl-out"].innerHTML;
-        const guide = /sous le plafond (PLAI|PLUS|PLS)/.test(sortie) && /pl-verdict pl-ok"><strong>Oui/.test(sortie) ? sortie.match(/sous le plafond (PLAI|PLUS|PLS)/)[1] : /éligible au logement intermédiaire/.test(sortie) ? "lli" : /dépassez aussi le plafond/.test(sortie) ? "au-dela" : /zone B2/.test(sortie) ? "sans-lli" : "?";
-        const r = R.calculerPlafonds(A.baremes, { zoneHlm: R.zoneHlm(code, F), zoneLli: (F.communes[code] || {}).z || "", occupants: occ, charges: ch, jeuneMenage: !!jm, handicap: !!ph, rfr });
+        const guide = /sous le plafond (PLAI|PLUS|PLS)/.test(sortie) && /pl-verdict pl-ok"><strong>Oui/.test(sortie) ? sortie.match(/sous le plafond (PLAI|PLUS|PLS)/)[1] : /éligible au logement intermédiaire/.test(sortie) ? "lli" : /dépassez aussi le plafond/.test(sortie) ? "au-dela" : /cette commune est en zone (B2|C)\./.test(sortie) ? "sans-lli" : "?";
+        const r = R.calculerPlafonds(A.baremes, { zoneHlm: metropole[0].zh, zoneLli: metropole[0].zl, occupants: occ, charges: ch, jeuneMenage: !!jm, handicap: !!ph, rfr });
         const ici = r.etat === "hlm" ? r.atteint.type : r.etat;
+        // Les réponses de la fenêtre sur une commune francilienne lisent, elles, la fiche commune : même zone exigée.
+        if (c.c && (R.zoneHlm(code, F) !== metropole[0].zh || ((F.communes[code] || {}).z || "") !== metropole[0].zl)) ecarts.push(`${nom} : zones différentes entre la fiche et la liste nationale`);
         compares++;
         if (ici !== guide) ecarts.push(`${nom} ${occ}/${ch} ${rfr} : guide ${guide}, assistant ${ici}`);
       }
@@ -121,6 +140,12 @@ for (const g of Object.values(A.guides)) {
   const PLS = JSON.parse(fs.readFileSync(new URL("../data/plafonds.json", import.meta.url), "utf8")).hlm.plafonds.PLS;
   const pls = (zone, n) => R.plafondHlm(A.baremes, "PLS", zone, R.categorieHlm(n, 0, false, true));
   egal("plafonds : carte invalidité, Paris, catégorie au-dessus (règle F869)", [1, 2, 3, 4, 5].map((n) => pls("paris", n)), [2, 3, 4, 5, 6].map((c) => PLS.paris[c]));
+  egal("plafonds : carte invalidité, autres régions, catégorie au-dessus (règle F869)", [1, 2, 3, 4, 5].map((n) => pls("autres", n)), [2, 3, 4, 5, 6].map((c) => PLS.autres[c]));
+  egal("communes : homonymes listés, départements distincts", new Set(R.communesMetropole("Sainte-Colombe", M).map((x) => x.d)).size > 5, true);
+  egal("communes : « Saint-Denis » propose d'abord celle de Seine-Saint-Denis", R.proposerMetropole("saint-denis", M, 3)[0].d, "93");
+  egal("communes : « Aix » signale Aix-en-Provence", R.communesVoisinesDeNom("Aix", R.communesMetropole("Aix", M)[0], M).some((x) => x.n === "Aix-en-Provence"), true);
+  egal("communes : « Lyon » n'a pas de voisine de nom plus tendue", R.communesVoisinesDeNom("Lyon", R.communesMetropole("Lyon", M)[0], M).length, 0);
+  egal("communes : nom inconnu", R.communesMetropole("Zzzville", M).length, 0);
   egal("plafonds : carte invalidité, Île-de-France, catégorie au-dessus (règle F869)", [1, 2, 3, 4, 5].map((n) => pls("idf", n)), [2, 3, 4, 5, 6].map((c) => PLS.idf[c]));
   egal("plafonds : foyer sans adulte refusé", R.calculerPlafonds(A.baremes, { zoneHlm: "paris", zoneLli: "Abis", occupants: 2, charges: 2, rfr: 1 }).etat, "incoherent");
 }

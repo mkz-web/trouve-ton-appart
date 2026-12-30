@@ -58,6 +58,7 @@ for (const jeu of [FJT, RES_AUTONOMIE]) for (const r of (jeu && jeu.records) || 
   for (const k of ['nom', 'adresse']) if (typeof r[k] === 'string') r[k] = r[k].split(String.fromCharCode(0x92)).join(String.fromCharCode(0x2019)).split(String.fromCharCode(0x96)).join('-');
 }
 const LS_COMMUNES = readOpen('logement-social-communes');
+const METROPOLE = readOpen('communes-metropole');
 const ENCADREMENT = readOpen('encadrement-loyers-paris');
 /* Etat de la grille servie contre l'arrete en vigueur.
  * Depuis le 04/09/2026 la grille servie EST celle de l'arrete en vigueur : elle
@@ -1058,7 +1059,7 @@ ${SPECULATION}
 <header class="site-header">
   <div class="container header-lang"><a class="lang-link" href="${enPath || '/en/'}" lang="en" hreflang="en">English</a></div>
   <div class="container">
-    <a class="brand" href="/" aria-label="${esc(SITE.name)}, accueil">${BRAND_MARK}<span class="brand-text" aria-hidden="true">${BRAND_HTML}<span class="brand-sub">Île-de-France</span></span></a>
+    <a class="brand" href="/" aria-label="${esc(SITE.name)}, accueil">${BRAND_MARK}<span class="brand-text" aria-hidden="true">${BRAND_HTML}<span class="brand-sub">Guide du logement</span></span></a>
     <nav class="main-nav">${nav}${navLink('/outils/', 'Outils')}${navLink('/annuaire/', 'Annuaire')}${navLink('/recherche/', 'Rechercher')}</nav>
   </div>
 </header>
@@ -1159,7 +1160,7 @@ ${SPECULATION}
 <header class="site-header">
   <div class="container header-lang"><a class="lang-link" href="${frPath}" lang="fr" hreflang="fr">Français</a></div>
   <div class="container">
-    <a class="brand" href="/en/" aria-label="${esc(SITE.name)}, home">${BRAND_MARK}<span class="brand-text" aria-hidden="true">${BRAND_HTML}<span class="brand-sub">Île-de-France</span></span></a>
+    <a class="brand" href="/en/" aria-label="${esc(SITE.name)}, home">${BRAND_MARK}<span class="brand-text" aria-hidden="true">${BRAND_HTML}<span class="brand-sub">Housing guide</span></span></a>
     <nav class="main-nav">${navLink('/en/', 'Home')}${navLink('/en/guides/', 'Guides')}</nav>
   </div>
 </header>
@@ -1171,7 +1172,7 @@ ${content}
   <div class="container footer-grid">
     <div>
       <p class="footer-brand">${esc(SITE.name)}</p>
-      <p>The single front door to housing in Paris and Île-de-France. An independent, free orientation service: no listings, no signup, no tracking without your consent. We point you to the official schemes and sources.</p>
+      <p>Finding a home in Paris and across France, one step at a time. An independent, free orientation service: no listings, no signup, no tracking without your consent. We point you to the official schemes and sources.</p>
     </div>
     <div>
       <p class="footer-title">Guides in English</p>
@@ -1324,7 +1325,7 @@ function addPage(urlPath, html, priority, lastmod) {
   const content = `
 <section class="hero">
   <div class="hero-text">
-    <h1>Le logement en Île-de-France, enfin dans le bon ordre.</h1>
+    <h1>Se loger en France, enfin dans le bon ordre.</h1>
     <p class="lead">Étudiant, demandeur de logement social, senior, salarié en mobilité&nbsp;: chaque profil a ses dispositifs, ses aides et ses guichets, souvent méconnus. ${esc(SITE.name)} vous oriente, gratuitement, vers les bonnes démarches et les sources officielles.</p>
     <p class="hero-actions"><a class="btn" href="/diagnostic/">Faire le diagnostic (2 min)</a><a class="btn btn-ghost" href="/outils/">Voir tous nos outils</a></p>
   </div>
@@ -1372,7 +1373,7 @@ ${TENSION && TENSION._meta.region ? `
   <div class="stats-head">
     <p class="kicker">Observatoire · données officielles</p>
     <h2>Combien de temps attend-on un logement social&nbsp;?</h2>
-    <p>La question que tout le monde pose, et à laquelle presque personne ne répond avec des chiffres. Nous les publions, commune par commune.</p>
+    <p>La question que tout le monde pose, et à laquelle presque personne ne répond avec des chiffres. Nous les publions pour l'Île-de-France, commune par commune.</p>
   </div>
   <div class="stats">
     <div class="stat"><strong class="stat-n">${compteur(TENSION._meta.region.delaiMois)}</strong><span class="stat-u">mois</span><span class="stat-l">de délai médian en Île-de-France</span></div>
@@ -1392,12 +1393,13 @@ ${TENSION && TENSION._meta.region ? `
 </section>
 <section class="notice">
   <h2>Pourquoi ce site&nbsp;?</h2>
-  <p>Le logement francilien est éclaté entre des dizaines de plateformes, de guichets et de dispositifs. Résultat&nbsp;: des droits non utilisés (Visale, Loca-Pass, logement intermédiaire…) et des parcours subis. Nous remettons de l'ordre&nbsp;: pas d'annonces dupliquées, pas de fausses promesses, mais des parcours clairs et des liens directs vers les sources qui font foi.</p>
+  <p>En France, le logement est éclaté entre des dizaines de plateformes, de guichets et de dispositifs. Résultat&nbsp;: des droits non utilisés (Visale, Loca-Pass, logement intermédiaire…) et des parcours subis. Nous remettons de l'ordre&nbsp;: pas d'annonces dupliquées, pas de fausses promesses, mais des parcours clairs et des liens directs vers les sources qui font foi.</p>
+  <p>Le diagnostic, le simulateur de plafonds et la plupart des guides valent pour toute la France métropolitaine. Trois guides sont locaux&nbsp;: l'encadrement des loyers à Paris, les aides de la Ville de Paris et Solibail, en Île-de-France. Les annuaires de résidences, les délais et les chiffres commune par commune couvrent l'Île-de-France.</p>
   <p>Par où commencer&nbsp;? <a href="/diagnostic/">Le diagnostic logement</a> vous répond en 2&nbsp;minutes, gratuitement et sans inscription.</p>
 </section>`;
   pushIndex(`${SITE.name}, accueil`, '/', SITE.description, 'Page');
   addPage('/', layout({
-    title: `${SITE.name} : logement en Île-de-France par profil`,
+    title: `${SITE.name} : se loger en France, selon votre profil`,
     metaDescription: SITE.description,
     urlPath: '/',
     content,
@@ -1435,14 +1437,14 @@ for (const p of PARCOURS) {
   /* Liens vers nos annuaires issus de l'open data (Phase 2) */
   const dataLinksOf = {
     etudiant: [
-      CROUS && { u: '/residences-crous/', t: `Les ${CROUS.records.length} résidences CROUS d'Île-de-France` },
-      FJT && { u: '/foyers-jeunes-travailleurs/', t: 'Les foyers de jeunes travailleurs (FJT)' },
+      CROUS && { u: '/residences-crous/', t: `Les ${CROUS.records.length} résidences CROUS` },
+      FJT && { u: '/foyers-jeunes-travailleurs/', t: 'Les foyers de jeunes travailleurs' },
     ],
     'logement-social': [
       TENSION && { u: '/logement-social/delais/', t: "Observatoire des délais : où l'attente est la plus courte" },
       LS_COMMUNES && { u: '/logement-social/chiffres/', t: 'Le logement social commune par commune : parc, loyers, vacance' },
       RES_AUTONOMIE && { u: '/residences-autonomie/', t: `Les ${RES_AUTONOMIE.records.length} résidences autonomie (seniors)` },
-      FJT && { u: '/foyers-jeunes-travailleurs/', t: 'Les foyers de jeunes travailleurs (FJT)' },
+      FJT && { u: '/foyers-jeunes-travailleurs/', t: 'Les foyers de jeunes travailleurs' },
     ],
     mobilite: [],
   };
@@ -1470,7 +1472,7 @@ ${p.slug === 'logement-social' && TENSION && TENSION._meta.region ? `
   <div class="stats-head">
     <p class="kicker">Observatoire · données officielles</p>
     <h2>Combien de temps attend-on&nbsp;? Les chiffres réels</h2>
-    <p>Avant de choisir les communes de votre demande, regardez où l'attente est la plus courte&nbsp;: l'écart est considérable d'une ville à l'autre.</p>
+    <p>En Île-de-France, regardez où l'attente est la plus courte avant de choisir les communes de votre demande&nbsp;: l'écart est considérable d'une ville à l'autre. Pour les autres régions, <a href="/guides/demande-logement-social/">le guide de la demande</a> donne les ordres de grandeur par département.</p>
   </div>
   <div class="stats">
     <div class="stat"><strong class="stat-n">${compteur(TENSION._meta.region.delaiMois)}</strong><span class="stat-u">mois</span><span class="stat-l">de délai médian en Île-de-France</span></div>
@@ -1488,7 +1490,7 @@ ${p.slug === 'etudiant' ? `
 <section class="notice">
   <h2>Où chercher&nbsp;: les sources fiables pour ce profil</h2>
   ${annuaireBlock}
-  ${dataLinks ? `<h3>Nos annuaires (données publiques)</h3><p class="pills">${dataLinks}</p>` : ''}
+  ${dataLinks ? `<h3>Nos données en Île-de-France (sources publiques)</h3><p class="pills">${dataLinks}</p>` : ''}
   <p><a href="/annuaire/">Voir l'annuaire complet <span class="cta-arrow" aria-hidden="true">→</span></a></p>
 </section>`;
   pushIndex(p.h1, `/${p.slug}/`, p.metaDescription, 'Parcours');
@@ -1519,7 +1521,7 @@ function anchorOf(txt, used) {
 const OUTILS_DE_GUIDE = {
   'plafond-ressources-logement-social': {
     nom: 'Simulateur de plafonds de ressources du logement social',
-    description: "Vérifie si les revenus d'un foyer passent sous les plafonds PLAI, PLUS, PLS ou du logement intermédiaire, d'après sa commune d'Île-de-France et sa composition.",
+    description: "Vérifie si les revenus d'un foyer passent sous les plafonds PLAI, PLUS, PLS ou du logement intermédiaire, d'après sa commune de France métropolitaine et sa composition.",
     urlPath: '/guides/plafond-ressources-logement-social/',
     ancre: 'simulateur',
     fonctions: [
@@ -1797,18 +1799,18 @@ hp.addEventListener('click',function(){scrollTo(0,0);var h1=document.querySelect
 <header class="page-head" style="${themeStyle(themeOf())}">
   <span class="page-head-icon">${icon('annuaire', PAL.bleu)}</span>
   <div>
-    <h1>Les guides pratiques du logement en Île-de-France</h1>
-    <p class="lead">${GUIDES.length} guides pour activer les bons dispositifs dans le bon ordre&nbsp;: garanties, aides, logement social, encadrement des loyers. Chacun renvoie vers les sources officielles qui font foi.</p>
+    <h1>Les guides pratiques du&nbsp;logement</h1>
+    <p class="lead">${GUIDES.length} guides pour activer les bons dispositifs dans le bon ordre&nbsp;: garanties, aides, logement social, encadrement des loyers. La plupart valent partout en France et disent ce qui change selon le lieu&nbsp;; tous renvoient vers les sources officielles qui font foi.</p>
   </div>
   ${illu('illu-guides', 'Illustration : un personnage consulte une carte à un carrefour de panneaux indiquant différents logements', 952, 'eager')}
 </header>
 ${RAPPEL_HAUT}
 <h2 class="visually-hidden">Tous les guides</h2>
 <div class="grid grid-guides">${cards}</div>`;
-  pushIndex('Les guides pratiques', '/guides/', `Les ${GUIDES.length} guides logement Île-de-France.`, 'Page');
+  pushIndex('Les guides pratiques', '/guides/', `Les ${GUIDES.length} guides du logement.`, 'Page');
   addPage('/guides/', layout({
-    title: `Guides du logement en Île-de-France : aides et démarches`,
-    metaDescription: `${GUIDES.length} guides pratiques pour se loger en Île-de-France : Visale, dossier, logement social, DALO, FJT, encadrement des loyers… avec les sources officielles.`,
+    title: `Guides du logement en France : aides et démarches`,
+    metaDescription: `${GUIDES.length} guides pratiques pour se loger en France : Visale, dossier, logement social, DALO, FJT, encadrement des loyers… avec les sources officielles.`,
     urlPath: '/guides/',
     content,
     breadcrumbs: [{ name: 'Guides', url: '/guides/' }],
@@ -2952,8 +2954,19 @@ q.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();
  * Verdict d'éligibilité (PLAI / PLUS / PLS / LLI / au-dessus), jamais un
  * montant d'aide : les barèmes sont publics et exacts, un calcul d'APL ne
  * le serait pas. La commune détermine les DEUX zonages, qui ne se
- * recouvrent pas : « Paris et communes limitrophes » (zone 1 bis) pour le
- * logement social, zonage A/B/C pour le logement intermédiaire. */
+ * recouvrent pas : « Paris et communes limitrophes », reste de l'Île-de-France
+ * ou autres régions pour le logement social, zonage A/B/C pour le logement
+ * intermédiaire. Les communes franciliennes sont dans la page ; celles des
+ * autres régions se chargent à la frappe (/data/communes-plafonds.json), avec
+ * la recherche de assistant/regles.mjs, reprise telle quelle. */
+function regleCommunes() {
+  const m = fs.readFileSync(path.join(__dirname, 'assistant', 'regles.mjs'), 'utf8').replace(/\r\n/g, '\n');
+  const bloc = (m.match(/\/\/ partage:debut[^\n]*\n([\s\S]*?)\/\/ partage:fin/) || [])[1];
+  const norme = (m.match(/^export (function norm\(t\) \{[\s\S]*?^\})/m) || [])[1];
+  const signes = (m.match(/^const DIACRITIQUES = .*$/m) || [])[0];
+  if (!bloc || !norme || !signes) throw new Error('Simulateur : recherche de commune introuvable dans assistant/regles.mjs');
+  return [signes, norme, bloc].join('\n').split('\n').filter((l) => !/^\s*\/\//.test(l)).join('\n').trim();
+}
 function plafondsWidget() {
   const P = PLAFONDS;
   const lim = new Set(Object.keys(P.hlm.communesLimitrophes));
@@ -2984,10 +2997,10 @@ function plafondsWidget() {
   return `
 <section class="tool" id="simulateur" data-clarity-mask="true">
   <h2>Avez-vous droit à un logement social&nbsp;? Vérifiez en 30 secondes</h2>
-  <p>Renseignez votre commune, la taille de votre foyer et votre revenu fiscal de référence&nbsp;: l'outil compare aux barèmes officiels ${esc(BAREMES)} et vous dit à quelle catégorie vous pouvez prétendre.</p>
+  <p>Renseignez votre commune, partout en France métropolitaine, la taille de votre foyer et votre revenu fiscal de référence&nbsp;: l'outil compare aux barèmes officiels ${esc(BAREMES)} et vous dit à quelle catégorie vous pouvez prétendre.</p>
   <div class="tool-form">
     <div><label for="pl-c">Commune visée</label>
-      <input id="pl-c" list="pl-communes" type="text" placeholder="Ex. : Massy (91)" autocomplete="off">
+      <input id="pl-c" list="pl-communes" type="text" placeholder="Ex. : Massy, Lyon, Rennes" autocomplete="off">
       <datalist id="pl-communes">${listOpts}</datalist></div>
     <div><label for="pl-n">Personnes qui occuperont le logement</label>
       <select id="pl-n"><option value="">Choisir…</option>${optN}</select></div>
@@ -3016,7 +3029,25 @@ var c=document.getElementById('pl-c'),n=document.getElementById('pl-n'),k=docume
     r=document.getElementById('pl-r'),jm=document.getElementById('pl-jm'),ph=document.getElementById('pl-ph'),
     out=document.getElementById('pl-out');
 if(!c||!n||!k||!r||!out)return;
-var idx={};D.communes.forEach(function(x){idx[x[0].toLowerCase()]=x});
+${regleCommunes()}
+var idx=Object.create(null),M=null,enCharge=false,echec=false;
+D.communes.forEach(function(x){idx[x[0].toLowerCase()]={nom:x[0],zh:x[1]?'paris':'idf',zl:x[2]}});
+function charger(){
+ if(M||enCharge)return;enCharge=true;
+ fetch('/data/communes-plafonds.json').then(function(x){if(!x.ok)throw 0;return x.json()})
+  .then(function(j){M=j;proposer();calc(document.activeElement===c?{type:'input',target:c}:null)}).catch(function(){enCharge=false;echec=true;calc()})}
+function proposer(){
+ var l=document.getElementById('pl-communes');if(!M||!l)return;
+ l.innerHTML=proposerMetropole(c.value,M,12).map(function(x){return '<option value="'+x.n.replace(/"/g,'&quot;')+' ('+x.d+')"></option>'}).join('')}
+/* Une commune, ou la phrase qui dit pourquoi on ne sait pas laquelle. */
+function lieu(saisie){
+ var direct=idx[saisie.toLowerCase()];if(direct)return direct;
+ if(!M)return {msg:echec?'La liste des communes n\\'a pas pu se charger. Vérifiez votre connexion, puis réessayez.':'Recherche de la commune…'};
+ if(/^\\d{5}$/.test(saisie))return {msg:'Écrivez le nom de la commune, pas son code postal&nbsp;: plusieurs communes partagent souvent le même.'};
+ var l=communesMetropole(saisie,M),v=l.length?communesVoisinesDeNom(saisie,l[0],M):proposerMetropole(saisie,M,4),nom=function(x){return x.n+' ('+x.d+')'};
+ if(l.length===1&&!v.length)return {nom:nom(l[0]),zh:l[0].zh,zl:l[0].zl};
+ if(l.length)return {msg:'Plusieurs communes répondent à ce nom&nbsp;: '+l.slice(0,5).concat(v).map(nom).join(', ')+(l.length>5?', et d\\'autres':'')+'. Écrivez le nom entier et le numéro du département.'};
+ return {msg:'Commune non reconnue sous ce nom.'+(v.length?' Vouliez-vous dire '+v.map(nom).join(', ')+'&nbsp;?':' Choisissez-la dans la liste proposée, avec son département.')+' L\\'outil couvre la France métropolitaine.'}}
 function eur(v){return v.toLocaleString('fr-FR')+' €'}
 /* Catégorie officielle du barème : elle ne se déduit PAS du seul nombre
  * d'occupants. Une personne seule avec k personnes à charge relève de la
@@ -3039,17 +3070,17 @@ function plafLli(z,cat){var g=D.lli.plafonds[z];if(!g)return null;
  if(cat<=6)return g[CATLLI[cat]];
  return g[CATLLI[6]]+(cat-6)*D.lli.maj[z]}
 function note(m){out.innerHTML='<p class="pl-note">'+m+'</p>'}
-function calc(){
- var saisie=(c.value||'').trim(),com=idx[saisie.toLowerCase()],
+function calc(ev){
+ var saisie=(c.value||'').trim(),com=saisie?lieu(saisie):null,
      occ=parseInt(n.value,10),ch=parseInt(k.value,10),rfr=parseFloat(r.value);
- if(!com&&saisie){return note('Commune non reconnue. Choisissez-la dans la liste proposée, avec son département&nbsp;: «&nbsp;Massy (91)&nbsp;».')}
+ if(com&&com.msg){if(ev&&ev.type==='input'&&ev.target===c){out.innerHTML='';return}return note(com.msg)}
  if(r.value&&isNaN(rfr)){return note('Saisissez un montant en chiffres, sans espace ni virgule. Exemple&nbsp;: 28000.')}
  if(!com||!occ||isNaN(ch)||isNaN(rfr)||rfr<0){out.innerHTML='';return}
  if(ch>occ-1){return note('Le foyer doit compter au moins une personne qui n\\'est pas à charge. Vérifiez les deux champs.')}
  var cat=categorie(occ,ch,jm&&jm.checked,ph&&ph.checked),
-     zh=com[1]?'paris':'idf',zl=com[2],h=D.hlm.types,i,res=null;
+     zh=com.zh,zl=com.zl,h=D.hlm.types,i,res=null;
  for(i=0;i<h.length;i++){if(rfr<=plafHlm(h[i].id,zh,cat)){res=h[i];break}}
- var nom=com[0],qui=occ+' personne'+(occ>1?'s':''),html='';
+ var nom=com.nom,qui=occ+' personne'+(occ>1?'s':''),html='';
  if(res){
   html='<p class="pl-verdict pl-ok"><strong>Oui, vous êtes sous le plafond '+res.label+'.</strong></p>'
    +'<p>Avec '+eur(rfr)+' pour '+qui+' à '+nom+', vous passez sous le plafond '
@@ -3065,13 +3096,14 @@ function calc(){
   if(pl!=null){
    html+= rfr<=pl
     ? '<p class="pl-verdict pl-ok"><strong>En revanche, vous êtes éligible au logement intermédiaire (LLI).</strong></p><p>Le plafond LLI de cette commune est de '+eur(pl)+' (barème '+D.lli.mil+'). Loyers 10 à 15 % sous le marché, candidature directe auprès des opérateurs, sans numéro unique. <a href="/guides/logement-intermediaire/">Voir le guide du logement intermédiaire</a>.</p>'
-    : '<p>Vous dépassez aussi le plafond du logement intermédiaire ('+eur(pl)+', barème '+D.lli.mil+') pour cette commune.'+D.lli.note+' Reste le parc privé&nbsp;: <a href="/guides/encadrement-des-loyers-paris/">vérifiez l\\'encadrement des loyers</a> avant de signer, et <a href="/guides/visale/">Visale</a> peut vous servir de garant.</p>';
+    : '<p>Vous dépassez aussi le plafond du logement intermédiaire ('+eur(pl)+', barème '+D.lli.mil+') pour cette commune.'+D.lli.note+' Reste le parc privé&nbsp;: '+(zh==='autres'?'<a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F1314" rel="noopener">vérifiez si les loyers y sont encadrés</a>':'<a href="/guides/encadrement-des-loyers-paris/">vérifiez l\\'encadrement des loyers</a>')+' avant de signer, et <a href="/guides/visale/">Visale</a> peut vous servir de garant.</p>';
   } else {
-   html+='<p>Cette commune est en zone B2 pour le logement intermédiaire, où les opérations sont soumises à agrément préfectoral. Renseignez-vous auprès de l\\'<a href="/annuaire/">ADIL de votre département</a> avant d\\'écarter cette piste.</p>';
+   html+='<p>Pour le logement intermédiaire, les plafonds que nous publions couvrent les zones A bis, A et B1, et cette commune est en zone '+zl+'. Demandez le plafond à l\\'opérateur qui propose le logement, ou à l\\'<a href="https://www.anil.org/qui-sommes-nous/reseau-des-adil/" rel="noopener">ADIL</a> si votre département en a une, avant d\\'écarter cette piste.</p>';
   }
  }
  out.innerHTML=html;
 }
+c.addEventListener('input',function(){charger();proposer()});
 [c,n,k,r,jm,ph].forEach(function(el){if(el){el.addEventListener('input',calc);el.addEventListener('change',calc)}});
 })();
 </script>`;
@@ -3113,17 +3145,19 @@ function plafondsTables() {
       <td>${esc(cat.label)}</td>
       <td class="num">${fmt(P.hlm.plafonds[type].paris[cat.id])}&nbsp;€</td>
       <td class="num">${fmt(P.hlm.plafonds[type].idf[cat.id])}&nbsp;€</td>
+      <td class="num">${fmt(P.hlm.plafonds[type].autres[cat.id])}&nbsp;€</td>
     </tr>`).join('') + `<tr>
       <td>Par personne supplémentaire au-delà</td>
       <td class="num">+&nbsp;${fmt(P.hlm.majorationParPersonneSupp[type].paris)}&nbsp;€</td>
       <td class="num">+&nbsp;${fmt(P.hlm.majorationParPersonneSupp[type].idf)}&nbsp;€</td>
+      <td class="num">+&nbsp;${fmt(P.hlm.majorationParPersonneSupp[type].autres)}&nbsp;€</td>
     </tr>`;
   const tableHlm = (t) => `
 <h3 id="bareme-${t.id.toLowerCase()}">${esc(t.label)} : ${esc(t.nom)}</h3>
 <p>${esc(t.desc)}</p>
 ${enFiches(`<div class="table-wrap"><table class="data nosort">
-  <caption class="visually-hidden">Plafonds de ressources ${esc(t.label)} en Île-de-France, barème ${esc(P._meta.millesime)}</caption>
-  <thead><tr><th scope="col">Composition du foyer</th><th scope="col" class="num">Paris et communes limitrophes</th><th scope="col" class="num">Reste de l'Île-de-France</th></tr></thead>
+  <caption class="visually-hidden">Plafonds de ressources ${esc(t.label)} en France métropolitaine, barème ${esc(P._meta.millesime)}</caption>
+  <thead><tr><th scope="col">Composition du foyer</th><th scope="col" class="num">Paris et communes limitrophes</th><th scope="col" class="num">Reste de l'Île-de-France</th><th scope="col" class="num">Autres régions</th></tr></thead>
   <tbody>${lignes(t.id)}</tbody>
 </table></div>`, 'lignes')}`;
   const lliRows = P.lli.categories.map(cat => `<tr>
@@ -3135,12 +3169,12 @@ ${enFiches(`<div class="table-wrap"><table class="data nosort">
     </tr>`;
   return `
 <section id="baremes">
-  <h2>Les barèmes ${esc(P._meta.millesime)} du logement social en Île-de-France, catégorie par catégorie</h2>
+  <h2>Les barèmes ${esc(P._meta.millesime)} du logement social, catégorie par catégorie</h2>
   <p>Montants annuels de <strong>revenu fiscal de référence</strong> à ne pas dépasser, applicables à compter du ${esc(dateFrOf(P._meta.dateEffet))}, après une revalorisation de ${esc(P._meta.revalorisation)}. Le revenu pris en compte est celui de ${esc(P._meta.rfrAnnee)}, soit l'avis d'impôt reçu en ${esc(String(+P._meta.rfrAnnee + 1))}.</p>
   ${P.hlm.types.map((t2, i2) => tableHlm(t2) + (i2 === 1 ? rappelBloc(`<p>Inutile de chercher votre ligne&nbsp;: <a href="#simulateur">remontez au simulateur</a>, il choisit la catégorie et la zone pour vous.</p>`) : '')).join('')}
   ${rappelBloc(`<p>Au-dessus du PLS&nbsp;? Avant de lire le barème intermédiaire, <a href="#simulateur">le simulateur</a> vous dit si le LLI vous concerne.</p>`)}
   <h3 id="bareme-lli">Au-dessus des plafonds : le logement intermédiaire (LLI)</h3>
-  <p>Si vous dépassez le PLS, le logement locatif intermédiaire prend le relais. Attention, il ne suit pas le même découpage géographique&nbsp;: c'est le zonage A/B/C qui s'applique, plus large que « Paris et communes limitrophes ». Les montants ci-dessous sont ceux du barème ${esc(P.lli.millesime)}${P.lli.millesime === P._meta.millesime ? '' : `, le dernier publié à la date du ${esc(dateFrOf(P.lli.verifieLe))}`}.</p>
+  <p>Si vous dépassez le PLS, le logement locatif intermédiaire prend le relais. Attention, il ne suit pas le même découpage géographique&nbsp;: c'est le zonage A/B/C qui s'applique, et Lyon, Marseille, Toulouse, Bordeaux, Lille ou Nantes sont en zone A comme une partie de la banlieue parisienne. Les montants ci-dessous sont ceux du barème ${esc(P.lli.millesime)}${P.lli.millesime === P._meta.millesime ? '' : `, le dernier publié à la date du ${esc(dateFrOf(P.lli.verifieLe))}`}.</p>
   ${enFiches(`<div class="table-wrap"><table class="data nosort">
     <caption class="visually-hidden">Plafonds de ressources du logement locatif intermédiaire, barème ${esc(P.lli.millesime)}</caption>
     <thead><tr><th scope="col">Composition du foyer</th><th scope="col" class="num">Zone A bis</th><th scope="col" class="num">Zone A</th><th scope="col" class="num">Zone B1</th></tr></thead>
@@ -3272,7 +3306,7 @@ var deb;['enc-s','enc-l'].forEach(function(i){$(i).addEventListener('input',func
   <span class="page-head-icon">${icon('diagnostic', PAL.bleu2)}</span>
   <div>
     <p class="kicker">Outil gratuit · 2 minutes</p>
-    <h1>Votre diagnostic logement en Île-de-France</h1>
+    <h1>Votre diagnostic logement</h1>
     <p class="lead">7 questions, et vous repartez avec votre feuille de route : les aides auxquelles vous pouvez prétendre, les pistes de logement adaptées à votre situation, et les démarches dans le bon ordre.</p>
   </div>
 </header>
@@ -3283,7 +3317,7 @@ var deb;['enc-s','enc-l'].forEach(function(i){$(i).addEventListener('input',func
   <h2>Comment ça marche</h2>
   <div class="steps">
     <div class="step"><h3>7 questions, zéro inscription</h3><p>Statut, âge, foyer, revenus, situation, zone, durée&nbsp;: chaque réponse se donne en un clic, et tout se passe dans votre navigateur.</p></div>
-    <div class="step"><h3>Une feuille de route personnalisée</h3><p>Le diagnostic croise vos réponses avec les critères des dispositifs franciliens&nbsp;: garanties, aides financières, pistes de logement et démarches, classées dans le bon ordre.</p></div>
+    <div class="step"><h3>Une feuille de route personnalisée</h3><p>Le diagnostic croise vos réponses avec les critères des dispositifs, partout en France métropolitaine&nbsp;: garanties, aides financières, pistes de logement et démarches, classées dans le bon ordre.</p></div>
     <div class="step"><h3>Chaque piste renvoie au guide complet</h3><p>Conditions détaillées, pièges à éviter et sources officielles&nbsp;: chaque carte de résultat pointe vers le guide correspondant, mis à jour avec les textes.</p></div>
   </div>
 </section>
@@ -3337,7 +3371,7 @@ rendQ();
 </script>`;
   pushIndex('Diagnostic logement en 2 minutes', '/diagnostic/', 'Vos aides, pistes et démarches selon votre situation.', 'Outil');
   addPage('/diagnostic/', layout({
-    title: 'Diagnostic logement Île-de-France : vos aides en 2 minutes',
+    title: 'Diagnostic logement : vos aides et vos pistes en 2 minutes',
     metaDescription: 'Répondez à 7 questions et obtenez votre feuille de route : aides, garanties, pistes de logement et démarches dans le bon ordre. Gratuit, sans inscription.',
     urlPath: '/diagnostic/',
     content,
@@ -3345,7 +3379,7 @@ rendQ();
     jsonLd: [{
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
-      name: 'Diagnostic logement Île-de-France',
+      name: 'Diagnostic logement',
       url: `${SITE.baseUrl}/diagnostic/`,
       applicationCategory: 'UtilityApplication',
       operatingSystem: 'Web',
@@ -3370,7 +3404,7 @@ rendQ();
       url: '/diagnostic/', icone: 'diagnostic',
       titre: 'Diagnostic logement',
       accroche: '7 questions, votre feuille de route personnalisée',
-      desc: "Statut, foyer, revenus, situation : l'outil croise votre situation avec les critères des dispositifs franciliens et vous rend les aides, les pistes de logement et les démarches dans le bon ordre.",
+      desc: "Statut, foyer, revenus, situation : l'outil croise votre situation avec les critères des dispositifs, où que vous cherchiez en France métropolitaine, et vous rend les aides, les pistes de logement et les démarches dans le bon ordre.",
       quoi: ['Aides et garanties auxquelles vous pouvez prétendre', 'Pistes de logement adaptées à votre profil', 'Démarches classées par ordre de priorité'],
     },
     PLAFONDS && LS_COMMUNES ? {
@@ -3419,7 +3453,7 @@ rendQ();
   <span class="page-head-icon">${icon('diagnostic', t.c)}</span>
   <div>
     <p class="kicker">Gratuit · sans inscription</p>
-    <h1>Nos outils pour se loger en Île-de-France</h1>
+    <h1>Nos outils pour se loger</h1>
     <p class="lead">${outils.length} simulateurs gratuits, construits sur les barèmes et les données officiels. Aucun compte à créer, et vos réponses ne quittent jamais votre navigateur&nbsp;: rien n'est stocké ni envoyé, même si vous avez accepté la mesure d'audience (les outils lui sont masqués).</p>
   </div>
 </header>
@@ -3444,9 +3478,9 @@ rendQ();
   <p>Ces outils sont libres d'accès et pensés pour être partagés. Si vous êtes école, CFA, mission locale, ADIL, CLLAJ, service social ou association, vous pouvez lier ces pages depuis vos ressources sans nous demander l'autorisation. Une seule chose compte&nbsp;: qu'elles servent aux personnes que vous accompagnez.</p>
 </section>`;
 
-  pushIndex('Nos outils gratuits', '/outils/', `${outils.length} simulateurs gratuits pour se loger en Île-de-France.`, 'Outil');
+  pushIndex('Nos outils gratuits', '/outils/', `${outils.length} simulateurs gratuits pour se loger.`, 'Outil');
   addPage('/outils/', layout({
-    title: `Outils logement gratuits en Île-de-France | ${SITE.name}`,
+    title: `Outils logement gratuits : aides et plafonds | ${SITE.name}`,
     metaDescription: `${outils.length} simulateurs gratuits : éligibilité au logement social, plafonds de ressources, encadrement des loyers à Paris. Sans inscription ni envoi de vos réponses.`,
     urlPath: '/outils/',
     content,
@@ -3454,10 +3488,10 @@ rendQ();
     jsonLd: [{
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
-      name: 'Nos outils pour se loger en Île-de-France',
+      name: 'Nos outils pour se loger',
       url: `${SITE.baseUrl}/outils/`,
       inLanguage: 'fr-FR',
-      about: { '@type': 'Thing', name: 'Logement en Île-de-France' },
+      about: { '@type': 'Thing', name: 'Logement en France' },
       hasPart: outils.map(o => ({
         '@type': 'WebApplication',
         name: o.titre,
@@ -3536,7 +3570,7 @@ inp.focus();
 </script>`;
   addPage('/recherche/', layout({
     title: `Rechercher | ${SITE.name}`,
-    metaDescription: `Recherchez une commune, une résidence CROUS, un FJT, une résidence autonomie, un dispositif ou une aide au logement en Île-de-France.`,
+    metaDescription: `Recherchez une commune, une résidence CROUS, un FJT, une résidence autonomie, un dispositif ou une aide au logement. Communes et adresses d'Île-de-France.`,
     urlPath: '/recherche/',
     content,
     breadcrumbs: [{ name: 'Recherche', url: '/recherche/' }],
@@ -3565,14 +3599,14 @@ ${RAPPEL_HAUT}
 <h2 class="visually-hidden">Les étapes, dans l’ordre</h2>
 <div class="steps" style="${themeStyle(t)}">
   <div class="step"><h3>Avant les visites&nbsp;: le dossier certifié</h3><p><a href="/guides/dossierfacile/">DossierFacile</a>, le service public gratuit du ministère du Logement, vérifie votre dossier de location sous 72&nbsp;heures ouvrées au maximum. Constituez-le avant de commencer les visites, pas le soir où un bailleur réclame vos pièces.</p></div>
-  <div class="step"><h3>Avant de candidater&nbsp;: le garant</h3><p>Sans garant familial, la garantie <a href="/guides/visale/">Visale</a> est gratuite et le visa se demande en ligne sur visale.fr avant de candidater. En Île-de-France, elle couvre un loyer jusqu'à 1&nbsp;940&nbsp;€ charges comprises selon la situation (1&nbsp;000&nbsp;€ pour un étudiant ou alternant sans justificatifs de ressources). Un garant classique reste possible&nbsp;: <a href="/guides/garant-location/">toutes les solutions</a>.</p></div>
+  <div class="step"><h3>Avant de candidater&nbsp;: le garant</h3><p>Sans garant familial, la garantie <a href="/guides/visale/">Visale</a> est gratuite et le visa se demande en ligne sur visale.fr avant de candidater. En Île-de-France, elle couvre un loyer jusqu'à 1&nbsp;940&nbsp;€ charges comprises selon la situation (1&nbsp;000&nbsp;€ pour un étudiant ou alternant de moins de 30&nbsp;ans sans justificatifs de ressources)&nbsp;; ailleurs, jusqu'à 1&nbsp;575&nbsp;€ ou 1&nbsp;365&nbsp;€ selon la commune (840&nbsp;€ ou 680&nbsp;€ sans justificatifs). Un garant classique reste possible&nbsp;: <a href="/guides/garant-location/">toutes les solutions</a>.</p></div>
   <div class="step"><h3>À la signature&nbsp;: le dépôt de garantie</h3><p>L'<a href="/guides/avance-loca-pass/">avance Loca-Pass</a> prête le dépôt de garantie à taux zéro, dans la limite de 1&nbsp;200&nbsp;€. La demande se dépose en ligne dès la signature du bail, et au plus tard 2&nbsp;mois après l'entrée dans le logement.</p></div>
   <div class="step"><h3>Dès l'emménagement&nbsp;: l'aide au logement</h3><p>L'<a href="/guides/aide-logement-etudiant/">aide au logement (APL)</a> se demande sur caf.fr après l'emménagement. Elle n'est pas rétroactive au-delà du mois de demande et n'est due qu'à partir du mois suivant&nbsp;: ne tardez pas, déposez le dossier dès l'emménagement.</p></div>
   <div class="step"><h3>Alternants&nbsp;: la fenêtre Mobili-Jeune</h3><p>L'<a href="/guides/aide-mobili-jeune/">aide Mobili-Jeune</a> prend en charge de 10 à 100&nbsp;€ de loyer par mois pendant l'alternance, à deux conditions&nbsp;: un salaire brut sous 120&nbsp;% du SMIC, et un déménagement qui vous rapproche de plus de 70&nbsp;km ou de plus de 40&nbsp;minutes de trajet. À défaut de ce rapprochement, la double charge de loyer ouvre la même porte, quand vous êtes signataire de deux baux sur la même période. Sa fenêtre de dépôt va de 3&nbsp;mois avant le début du contrat à 5&nbsp;mois après, et se rouvre à chaque date anniversaire, dans la limite de deux années de formation&nbsp;: notez-la, elle ne se rattrape pas entre-temps.</p></div>
 </div>
 <section>
   <h2>Pas encore de logement&nbsp;?</h2>
-  <p>Trois pistes à prix maîtrisé, avec adresses et contacts issus des données publiques&nbsp;: les <a href="/residences-crous/">résidences CROUS</a>, les <a href="/foyers-jeunes-travailleurs/">foyers de jeunes travailleurs</a> (le guide <a href="/guides/foyer-jeune-travailleur/">FJT</a> explique conditions et redevances), et le <a href="/etudiant/">parcours étudiant complet</a> pour comparer toutes les options.</p>
+  <p>Trois pistes à prix maîtrisé, avec les adresses et contacts pour l'Île-de-France, issus des données publiques&nbsp;: les <a href="/residences-crous/">résidences CROUS</a>, les <a href="/foyers-jeunes-travailleurs/">foyers de jeunes travailleurs</a> (le guide <a href="/guides/foyer-jeune-travailleur/">FJT</a> explique conditions et redevances), et le <a href="/etudiant/">parcours étudiant complet</a> pour comparer toutes les options.</p>
 </section>
 <section class="notice">
   <h2>Si ça coince</h2>
@@ -3789,7 +3823,7 @@ ${tableau}
 </header>
 <section>
   <h2>${esc(SITE.name)} en une minute</h2>
-  <p>${esc(SITE.name)} est un service d'orientation <strong>indépendant et gratuit</strong> sur le logement à Paris et en Île-de-France, édité par MKZ (<a href="/mentions-legales/">mentions légales</a>). Pas d'annonces, pas de compte, aucune donnée collectée sans consentement&nbsp;: des guides vérifiés sur les textes officiels, des <a href="/outils/">outils qui calculent dans le navigateur</a> et des données publiques consolidées que personne d'autre ne réunit à l'échelle francilienne.</p>
+  <p>${esc(SITE.name)} est un service d'orientation <strong>indépendant et gratuit</strong> sur le logement en France, avec des données détaillées sur l'Île-de-France, édité par MKZ (<a href="/mentions-legales/">mentions légales</a>). Pas d'annonces, pas de compte, aucune donnée collectée sans consentement&nbsp;: des guides vérifiés sur les textes officiels, des <a href="/outils/">outils qui calculent dans le navigateur</a> et des données publiques consolidées que personne d'autre ne réunit à l'échelle francilienne.</p>
   <ul>
     <li><strong>${GUIDES.length} <a href="/guides/">guides pratiques</a></strong> fact-checkés sur les sources primaires (Légifrance, fiches Service-public, arrêtés), chacun avec sa vraie date de mise à jour.</li>
     <li>Des <strong><a href="/outils/">outils gratuits</a></strong>&nbsp;: <a href="/diagnostic/">diagnostic logement</a>, <a href="/guides/plafond-ressources-logement-social/">simulateur de plafonds de ressources</a>, <a href="/guides/encadrement-des-loyers-paris/">vérificateur d'encadrement des loyers</a>.</li>
@@ -3925,7 +3959,7 @@ main:focus{outline:none}
 .brand-text{font-weight:800;font-size:1.22rem;letter-spacing:-.015em;line-height:1.15}
 .brand-text em{font-style:normal;color:#f3a18b}
 .brand-a{height:.78em;width:auto;margin-right:.02em}
-.brand-sub{display:block;font-size:.64rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#9fc1e0}
+.brand-sub{display:block;margin-top:3px;font-size:.64rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#9fc1e0}
 .main-nav{display:flex;flex-wrap:wrap;gap:4px 6px;margin-left:-12px}
 .main-nav a{color:#fff;text-decoration:none;font-size:.93rem;opacity:.92;padding:6px 12px;border-radius:8px;transition:background .15s}
 .main-nav a[aria-current]{background:rgba(255,255,255,.16);opacity:1;position:relative}
@@ -3994,6 +4028,7 @@ main:focus{outline:none}
 .grid-suite .card:last-child:nth-child(odd){grid-column:1/-1}
 @media(max-width:979px){.grid-outils .card:last-child:nth-child(odd){grid-column:1/-1}}
 .guide-body .pills>strong{flex-basis:100%}
+@media(min-width:680px) and (max-width:979px){.grid-guides .card:last-child:nth-child(odd){grid-column:1/-1}}
 .grid-guides{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 .card-guide{display:flex;gap:14px;align-items:flex-start}
 /* Dans la grille des guides (accueil, hub), l'icône passe au-dessus du titre :
@@ -4151,7 +4186,7 @@ main p a:not([class]):hover,main li a:not([class]):hover,main p a:not([class]):f
 main .js-cookies{padding:8px 0;margin:-8px 0;color:var(--bleu2)}
 .dl-aide,.carte-delais figcaption{max-width:60ch}
 .card-outil h3+.outil-accroche{margin-top:.35rem}
-@media(max-width:767px){.data td:first-child:not(.rank),.data th:first-child:not(.rank){min-width:8.5rem}}
+@media(max-width:767px){.data td:first-child:not(.rank),.data th:first-child:not(.rank){min-width:8.5rem}.data[data-code] td:first-child,.data[data-code] th:first-child{min-width:0;width:1%}}
 /* Un numéro de téléphone ne se coupe pas (« 09 70 25 10 / 16 », 28/12/2026). */
 main a[href^="tel:"]{white-space:nowrap}
 table[data-classement] td a{display:inline}
@@ -4296,6 +4331,7 @@ ${WEBMCP ? `/* Champ « Trouver un guide » : la réponse s'affiche dessous, san
 @media(min-width:1020px){.footer-grid:has(.foot-guides){grid-template-columns:1fr 1fr 2fr}.foot-guides ul{columns:2;column-gap:24px}}
 .footer-brand{color:#fff;font-weight:700;font-size:1.05rem;margin-top:0}
 .footer-grid>div>.footer-title:first-child{margin-top:0}
+@media(max-width:767px){.footer-grid>div+div>.footer-title{padding-top:.9rem}}
 .footer-title{font-size:.8125rem;font-weight:650;text-transform:uppercase;letter-spacing:.08em;color:#9fb3c8;margin-bottom:.4rem}
 /* Groupes du pied de page en accordéons sous 768 px (le footer mesurait
  * 1 879 px à 375 px, 2,3 écrans de liens) : le HTML reste complet pour les
@@ -4623,6 +4659,8 @@ function tableauGuide(html, rows) {
   const net = (c) => c.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
   const court = (cellules) => cellules.every(c => net(c).length <= 20);
   html = html.replace(/(<td\b[^>]*>)\+ (?=\d)/g, '$1+&nbsp;');
+  // Première colonne réduite à un code (« P1 ») : elle rend sa largeur au texte voisin sur téléphone.
+  if (rows[0].length === 2 && rows.every(r => net(r[0]).length <= 4)) html = html.replace('<table ', '<table data-code ');
   if (rows[0].length < 3 || rows.every(court)) return html;
   return enFiches(html, rows.every(r => court(r.slice(1))) ? 'lignes' : 'blocs');
 }
@@ -4748,6 +4786,29 @@ if (TENSION && TENSION._meta.region) {
     })),
   }));
 }
+/* Communes de métropole pour les plafonds de ressources, chargées seulement à
+ * la frappe : la zone du logement intermédiaire est celle du ministère, la
+ * zone du logement social se déduit du département et de la liste des communes
+ * limitrophes de Paris. Les communes franciliennes sont comparées au jeu déjà
+ * publié : deux sources qui se contrediraient arrêtent le build. */
+if (PLAFONDS && METROPOLE) {
+  const Z = METROPOLE._meta.zones;
+  const deps = {};
+  for (const [d, liste] of Object.entries(METROPOLE.communes)) {
+    if (liste.some((c) => c[0].includes('|') || !Z[c[1]])) throw new Error(`Communes de métropole : nom ou zone illisible dans le ${d}`);
+    deps[d] = Z.map((_, i) => liste.filter((c) => c[1] === i).map((c) => c[0]).join('|'));
+  }
+  const nomDe = new Map(LS_COMMUNES.records.map((r) => [r.code, `${r.nom} (${r.dep})`]));
+  const lim = Object.keys(PLAFONDS.hlm.communesLimitrophes).map((c) => nomDe.get(c) || `${PLAFONDS.hlm.communesLimitrophes[c]} (${c.slice(0, 2)})`);
+  const connues = new Map(Object.entries(METROPOLE.communes).flatMap(([d, l]) => l.map((c) => [`${c[0]} (${d})`, Z[c[1]]])));
+  for (const l of lim) if (!connues.has(l)) throw new Error(`Communes de métropole : « ${l} », limitrophe de Paris, est absente`);
+  for (const r of LS_COMMUNES.records) {
+    if (r.arrondissement || !connues.has(`${r.nom} (${r.dep})`)) continue;
+    if (connues.get(`${r.nom} (${r.dep})`) !== (r.zone || '')) throw new Error(`${r.nom} (${r.dep}) : zone ${r.zone} dans un jeu, ${connues.get(`${r.nom} (${r.dep})`)} dans l'autre`);
+  }
+  fs.mkdirSync(path.join(DIST, 'data'), { recursive: true });
+  fs.writeFileSync(path.join(DIST, 'data', 'communes-plafonds.json'), JSON.stringify({ zonageDu: METROPOLE._meta.zonageDu, zones: Z, idf: Object.keys(DEP_SLUGS_IDF), lim, deps }));
+}
 /* ---------------- Fiche commune du lookup de l'Observatoire (10/09/2026) ----
  * Le verdict « Combien de temps dans votre commune ? » s'étend en fiche :
  * parc RPLS et SRU de la commune, résidences CROUS, FJT et autonomie les
@@ -4845,7 +4906,7 @@ llms.push(`# ${SITE.name}`);
 llms.push('');
 llms.push(`> ${SITE.tagline}. ${SITE.description}`);
 llms.push('');
-llms.push(`Service d'orientation indépendant et gratuit (éditeur : MKZ SAS) : pas d'annonces, des parcours par profil de vie et des liens vers les guichets officiels où candidater. Périmètre : Paris et Île-de-France. Nos annuaires et chiffres sont construits sur les données publiques (Licence Ouverte Etalab ; encadrement des loyers : arrêté préfectoral). Citez la source et la date en cas de réutilisation. Contenu mis à jour le ${DATE_FR}.`);
+llms.push(`Service d'orientation indépendant et gratuit (éditeur : MKZ SAS) : pas d'annonces, des parcours par profil de vie et des liens vers les guichets officiels où candidater. Périmètre : France métropolitaine pour le diagnostic, le simulateur de plafonds et les guides, sauf trois guides locaux (encadrement des loyers à Paris, aides de la Ville de Paris, Solibail en Île-de-France) ; Île-de-France pour les annuaires, les délais et les chiffres par commune ; Paris pour le vérificateur de loyer. Nos annuaires et chiffres sont construits sur les données publiques (Licence Ouverte Etalab ; encadrement des loyers : arrêté préfectoral). Citez la source et la date en cas de réutilisation. Contenu mis à jour le ${DATE_FR}.`);
 llms.push('');
 llms.push('## Parcours par profil');
 for (const p of PARCOURS) llms.push(`- [${p.h1}](${B}/${p.slug}/): ${p.metaDescription}`);
@@ -4923,7 +4984,7 @@ for (const g of GUIDES) {
 }
 full.push('');
 full.push('## GUIDES IN ENGLISH');
-full.push('English adaptations of our fact-checked French guides, for internationals renting in Paris and Île-de-France.');
+full.push('English adaptations of our fact-checked French guides, for internationals renting in Paris and across France.');
 for (const g of EN.guides) {
   full.push('');
   full.push(`### ${g.h1} (${B}/en/guides/${g.slug}/)`);

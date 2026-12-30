@@ -19,9 +19,9 @@ export const OUTILS = [
   {
     name: "plafonds_logement_social",
     title: "Plafonds de ressources du logement social",
-    description: "Compare le revenu fiscal de référence d'un foyer aux plafonds du logement social (PLAI, PLUS, PLS) et du logement intermédiaire dans une commune d'Île-de-France. Sans revenu, donne les plafonds du foyer. Résultat indicatif, qui ne garantit aucun logement. Ne calcule pas l'APL. Social housing income limits, Paris region, in French.",
+    description: "Compare le revenu fiscal de référence d'un foyer aux plafonds du logement social (PLAI, PLUS, PLS) et du logement intermédiaire dans une commune de France métropolitaine. Sans revenu, donne les plafonds du foyer. Résultat indicatif, qui ne garantit aucun logement. Ne calcule pas l'APL. Social housing income limits, mainland France, in French.",
     inputSchema: objet({
-      commune: { type: "string", description: "Commune visée en Île-de-France, ou arrondissement de Paris. Exemples : Créteil, Paris 20e." },
+      commune: { type: "string", description: "Commune visée, avec le numéro du département si le nom est courant. Exemples : Créteil, Lyon, Saint-Denis (93), Paris 20e." },
       occupants: { type: "integer", minimum: 1, maximum: 20, description: "Nombre de personnes qui vivront dans le logement, enfants compris." },
       personnes_a_charge: { type: "integer", minimum: 0, maximum: 19, description: "Parmi elles, nombre de personnes à charge (enfants surtout). 0 s'il n'y en a pas." },
       revenu_fiscal_reference: { type: "number", minimum: 0, description: "Revenu fiscal de référence annuel du foyer en euros, lu sur l'avis d'impôt. Ce n'est pas le salaire." },
@@ -47,7 +47,7 @@ export const OUTILS = [
   {
     name: "chercher_guide_logement",
     title: "Chercher un guide logement",
-    description: "Trouve la page du site qui répond à une question de logement en Île-de-France : garant, Visale, APL, dossier, demande de HLM, recours DALO, impayés, expulsion, logement étudiant, hébergement d'urgence, bail mobilité. Rend l'essentiel du meilleur guide et jusqu'à deux autres pages, avec leurs adresses. Housing guides, Paris region, French and some English.",
+    description: "Trouve la page du site qui répond à une question de logement en France : garant, Visale, APL, dossier, demande de HLM, recours DALO, impayés, expulsion, logement étudiant, hébergement d'urgence, bail mobilité. Rend l'essentiel du meilleur guide et jusqu'à deux autres pages, avec leurs adresses. Housing guides, France, French and some English.",
     inputSchema: objet({ question: { type: "string", description: "La question ou le sujet, avec les mots de la personne. Exemple : je n'ai pas de garant." } }, ["question"]),
     annotations: LECTURE,
   },

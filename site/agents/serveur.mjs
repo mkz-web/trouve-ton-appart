@@ -11,16 +11,16 @@ export const ADRESSE_CARTE = `${ADRESSE_MCP}/server-card`;
 
 export const SERVEUR = {
   name: "fr.trouve-ton-appart/logement",
-  title: "TrouveTonAppart, logement en Île-de-France",
-  version: "1.0.0",
-  description: "Délais HLM par commune, plafonds de ressources, loyers plafonnés à Paris et guides logement.",
+  title: "TrouveTonAppart, se loger en France",
+  version: "1.1.0",
+  description: "Guides logement et plafonds HLM pour la France, délais en Île-de-France, loyers plafonnés à Paris.",
   websiteUrl: `${SITE}/`,
 };
 
 /** Lu par le modèle AVANT qu'il choisisse un outil. */
 export const CONSIGNES = [
-  "TrouveTonAppart est un service d'orientation gratuit et indépendant sur le logement en Île-de-France : pas d'annonces, pas d'inscription.",
-  "Utilisez ces outils pour le délai d'un logement social dans une commune, les plafonds de ressources d'un foyer, le loyer maximal à Paris, ou pour trouver le guide qui répond à une question.",
+  "TrouveTonAppart est un service d'orientation gratuit et indépendant sur le logement en France métropolitaine : pas d'annonces, pas d'inscription.",
+  "Utilisez ces outils pour les plafonds de ressources d'un foyer dans toute commune de métropole, le délai d'un logement social dans une commune d'Île-de-France, le loyer maximal à Paris, ou pour trouver le guide qui répond à une question.",
   "Les chiffres viennent de données officielles datées : citez la page et la date rendues. Les résultats sont indicatifs, seul l'organisme qui instruit une demande décide.",
   "N'envoyez ni nom, ni adresse, ni numéro de dossier : aucun outil n'en a besoin. Une personne sans abri ou en danger doit d'abord recevoir les numéros d'urgence : 115, 17 ou 112, 3919, 3114.",
 ].join(" ");
@@ -28,7 +28,7 @@ export const CONSIGNES = [
 /** Questions telles qu'un visiteur les pose : les annuaires ARD bâtissent leur index dessus. */
 export const QUESTIONS_TYPES = [
   "combien de temps pour un logement social à Saint-Denis",
-  "ai-je droit à un HLM avec mon revenu fiscal à Créteil",
+  "ai-je droit à un HLM avec mon revenu fiscal à Lyon",
   "mon loyer à Paris dépasse-t-il le plafond",
   "louer un appartement à Paris sans garant",
 ];
@@ -37,7 +37,7 @@ export const ANNONCE = {
   nom: "TrouveTonAppart",
   cle: "logement",
   tags: ["housing", "social-housing", "rent-control", "france"],
-  metadata: { schemaOrgType: "WebSite", areaServed: "Île-de-France", languages: "fr" },
+  metadata: { schemaOrgType: "WebSite", areaServed: "France", languages: "fr" },
 };
 
 /** Carte de serveur MCP. Elle ne liste pas les outils : le format l'exclut. */

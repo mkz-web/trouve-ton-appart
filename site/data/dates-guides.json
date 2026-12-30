@@ -2,48 +2,48 @@
   "fr": {
     "visale": {
       "publie": "2026-06-10",
-      "modifie": "2026-12-15",
-      "empreinte": "85c494a616eb9973"
+      "modifie": "2026-12-30",
+      "empreinte": "0c5d269f31e3685a"
     },
     "demande-logement-social": {
       "publie": "2026-06-10",
-      "modifie": "2026-09-29",
-      "empreinte": "91d9b1fc4ac138e0"
+      "modifie": "2026-12-30",
+      "empreinte": "3967dfef70f6c696"
     },
     "bail-mobilite": {
       "publie": "2026-06-10",
-      "modifie": "2026-09-29",
-      "empreinte": "c8085655b8921389"
+      "modifie": "2026-12-30",
+      "empreinte": "fa1a7c898487a7b9"
     },
     "garant-location": {
       "publie": "2026-06-10",
-      "modifie": "2026-12-15",
-      "empreinte": "93411514e649f1cb"
+      "modifie": "2026-12-30",
+      "empreinte": "1e70df16b01e09f6"
     },
     "aide-logement-etudiant": {
       "publie": "2026-06-10",
-      "modifie": "2026-10-01",
-      "empreinte": "e4fb542b73a4d9df"
+      "modifie": "2026-12-30",
+      "empreinte": "4133cc1a1e8cf23b"
     },
     "logement-intermediaire": {
       "publie": "2026-06-10",
-      "modifie": "2026-09-10",
-      "empreinte": "1c9faff0888ab2e7"
+      "modifie": "2026-12-30",
+      "empreinte": "77f3e626fd1ea49f"
     },
     "dossierfacile": {
       "publie": "2026-06-10",
-      "modifie": "2026-12-21",
-      "empreinte": "4c93f46ffd0e9ceb"
+      "modifie": "2026-12-30",
+      "empreinte": "7f2efd68e5437f3a"
     },
     "recours-dalo": {
       "publie": "2026-06-10",
-      "modifie": "2026-09-29",
-      "empreinte": "c743bfaa4ef3f436"
+      "modifie": "2026-12-30",
+      "empreinte": "8e85f59e230c817d"
     },
     "aide-mobili-jeune": {
       "publie": "2026-06-10",
-      "modifie": "2026-12-14",
-      "empreinte": "75149bed5695ff0a"
+      "modifie": "2026-12-30",
+      "empreinte": "bc3657fb45070cce"
     },
     "avance-loca-pass": {
       "publie": "2026-06-10",
@@ -52,23 +52,23 @@
     },
     "fonds-solidarite-logement": {
       "publie": "2026-06-10",
-      "modifie": "2026-12-09",
-      "empreinte": "61ecc94fee61d9ea"
+      "modifie": "2026-12-30",
+      "empreinte": "ab42d129ba9606d5"
     },
     "foyer-jeune-travailleur": {
       "publie": "2026-06-10",
-      "modifie": "2026-09-29",
-      "empreinte": "e45a6884bed9e88c"
+      "modifie": "2026-12-30",
+      "empreinte": "7160fe44125073ea"
     },
     "encadrement-des-loyers-paris": {
       "publie": "2026-06-10",
-      "modifie": "2026-11-30",
-      "empreinte": "21e04eea41f257d5"
+      "modifie": "2026-12-30",
+      "empreinte": "2ed70f12405b58a1"
     },
     "siao-115-hebergement-urgence": {
       "publie": "2026-07-13",
-      "modifie": "2026-08-06",
-      "empreinte": "59df545d54708f5f"
+      "modifie": "2026-12-30",
+      "empreinte": "3e87df5714c0a733"
     },
     "solibail": {
       "publie": "2026-07-13",
@@ -82,18 +82,18 @@
     },
     "logement-fonctionnaire": {
       "publie": "2026-07-13",
-      "modifie": "2026-12-28",
-      "empreinte": "87a8c0b7a937ded8"
+      "modifie": "2026-12-30",
+      "empreinte": "bc3a4bf6e61d3739"
     },
     "plafond-ressources-logement-social": {
       "publie": "2026-07-19",
-      "modifie": "2026-12-28",
-      "empreinte": "071079718e8e486e"
+      "modifie": "2026-12-30",
+      "empreinte": "5aa046d23ed270fb"
     },
     "bail-reel-solidaire": {
       "publie": "2026-07-19",
-      "modifie": "2026-12-28",
-      "empreinte": "afae05277a60eab7"
+      "modifie": "2026-12-30",
+      "empreinte": "f52fec9d97d9f8e9"
     },
     "aides-logement-ville-de-paris": {
       "publie": "2026-08-14",
@@ -102,35 +102,35 @@
     },
     "garant-payant": {
       "publie": "2026-12-15",
-      "modifie": "2026-12-16",
-      "empreinte": "5160f956d9918be2"
+      "modifie": "2026-12-30",
+      "empreinte": "69c5fc0475ecdf6d"
     }
   },
   "en": {
     "visale-guarantee": {
       "publie": "2026-07-22",
-      "modifie": "2026-12-16",
-      "empreinte": "619c0711693a287f"
+      "modifie": "2026-12-30",
+      "empreinte": "b470c95310fdabc1"
     },
     "guarantor-in-france": {
       "publie": "2026-07-22",
-      "modifie": "2026-12-16",
-      "empreinte": "5a0462bc8ff433dc"
+      "modifie": "2026-12-30",
+      "empreinte": "1e8e74c388b2ed6d"
     },
     "dossierfacile": {
       "publie": "2026-07-22",
-      "modifie": "2026-12-21",
-      "empreinte": "fcabfd3d784c85d1"
+      "modifie": "2026-12-30",
+      "empreinte": "8fced4d0de296cf8"
     },
     "mobility-lease": {
       "publie": "2026-07-22",
-      "modifie": "2026-09-29",
-      "empreinte": "558d054f8f1cfd6a"
+      "modifie": "2026-12-30",
+      "empreinte": "a2e358534f914a03"
     },
     "paris-rent-control": {
       "publie": "2026-07-22",
-      "modifie": "2026-11-30",
-      "empreinte": "aff86cea3cfba520"
+      "modifie": "2026-12-30",
+      "empreinte": "1d241806e845ceec"
     }
   }
 }

@@ -107,7 +107,7 @@ const T = lire("data", "open", "tension-communes.json");
 
 // ---------- 4. Plafonds : barème relu dans plafonds.json
 const B = lire("data", "plafonds.json");
-for (const [commune, zone] of [["Paris 20e", "paris"], ["Montreuil", "paris"], ["Meaux", "idf"], ["Versailles", "idf"]]) {
+for (const [commune, zone] of [["Paris 20e", "paris"], ["Montreuil", "paris"], ["Meaux", "idf"], ["Versailles", "idf"], ["Lyon", "autres"], ["Saint-Denis (11)", "autres"], ["Lyon 3e", "autres"]]) {
   for (const [occupants, charges, plus, cat] of [[1, 0, {}, "1"], [2, 0, { jeune_menage: false }, "2"], [2, 0, { jeune_menage: true }, "3"], [2, 1, {}, "3"], [3, 1, {}, "3"], [3, 2, {}, "4"], [4, 2, {}, "4"], [1, 0, { carte_invalidite: true }, "2"], [6, 4, {}, "6"]]) {
     const e = { commune, occupants, personnes_a_charge: charges, ...plus };
     const g = (t) => B.hlm.plafonds[t][zone][cat];
@@ -117,6 +117,49 @@ for (const [commune, zone] of [["Paris 20e", "paris"], ["Montreuil", "paris"], [
     cas(nom + " : au plafond PLS, sous les plafonds", /: sous les plafonds du logement social/.test((await appeler("plafonds_logement_social", { ...e, revenu_fiscal_reference: g("PLS") })).texte));
     cas(nom + " : un euro de plus, au-dessus", /: au-dessus des plafonds du logement social/.test((await appeler("plafonds_logement_social", { ...e, revenu_fiscal_reference: g("PLS") + 1 })).texte));
   }
+}
+// Zone du logement intermédiaire : attendue dans le jeu ingéré, une commune par zone et hors d'Île-de-France.
+{
+  const M = lire("data", "open", "communes-metropole.json");
+  for (const [nom, dep] of [["Nice", "06"], ["Toulouse", "31"], ["Limoges", "87"], ["Guéret", "23"], ["Annecy", "74"]]) {
+    const z = M._meta.zones[M.communes[dep].find((c) => c[0] === nom)[1]];
+    const t = (await appeler("plafonds_logement_social", { commune: nom, occupants: 1, personnes_a_charge: 0, revenu_fiscal_reference: 32000 })).texte;
+    const lli = (B.lli.plafonds[z] || {})["personne-seule"];
+    cas(`plafonds : ${nom} (${dep}), zone ${z}`, lli ? t.includes(`(LLI) : ${nb(lli)} €`) : t.includes("ne publie pas de plafond dans cette commune"), t);
+  }
+  // Chaque commune de métropole, demandée par son nom et son département, rend une seule réponse et la bonne zone.
+  const { communesMetropole } = await import(new URL("../assistant/regles.mjs", import.meta.url).href);
+  const servi = await acces.json("/data/communes-plafonds.json"), perdues = [];
+  let vues = 0;
+  for (const [d, l] of Object.entries(M.communes)) for (const [nom, z] of l) {
+    const r = communesMetropole(`${nom} (${d})`, servi);
+    vues++;
+    if (r.length !== 1 || r[0].n !== nom || r[0].d !== d || r[0].zl !== M._meta.zones[z]) perdues.push(`${nom} (${d})`);
+  }
+  cas(`communes : les ${vues} de métropole retrouvées par leur nom et leur département`, vues > 34000 && !perdues.length, perdues.slice(0, 5));
+  const s = await appeler("plafonds_logement_social", { commune: "Valence", occupants: 1, personnes_a_charge: 0 });
+  cas("plafonds : nom porté par plusieurs communes, le département est demandé", s.erreur && /Plusieurs communes/.test(s.texte) && /Précisez le département/.test(s.texte), s);
+  cas("plafonds : Saint-Denis reste celle d'Île-de-France, les autres sont dites", /Saint-Denis \(93\)/.test((await appeler("plafonds_logement_social", { commune: "Saint-Denis", occupants: 1, personnes_a_charge: 0 })).texte) && /Saint-Denis \(11\)/.test((await appeler("plafonds_logement_social", { commune: "Saint-Denis", occupants: 1, personnes_a_charge: 0 })).texte));
+  const evry = await appeler("plafonds_logement_social", { commune: "Évry", occupants: 1, personnes_a_charge: 0 });
+  cas("plafonds : « Évry » a deux lectures, les deux sont dites", evry.erreur && /Évry-Courcouronnes \(91\)/.test(evry.texte) && /Évry \(89\)/.test(evry.texte), evry);
+  // Le département donné l'emporte sur les noms d'usage franciliens (Boulogne, Vitry, Montigny, Neuilly).
+  for (const [saisie, propose] of [["Boulogne (62)", "Boulogne-sur-Mer (62)"], ["Vitry (51)", "Vitry-le-François (51)"], ["Neuilly 03", "(03)"], ["Saint-Denis (974)", "non reconnue"]]) {
+    const r = await appeler("plafonds_logement_social", { commune: saisie, occupants: 1, personnes_a_charge: 0 });
+    cas(`plafonds : « ${saisie} » ne répond pas pour l'Île-de-France`, r.erreur && !/\((92|93|94)\)/.test(r.texte) && (propose === "non reconnue" || r.texte.includes(propose)), r);
+  }
+  // Les délais ne couvrent que l'Île-de-France : une commune d'ailleurs est refusée, jamais remplacée par une voisine de nom.
+  for (const saisie of ["Boulogne (62)", "Boulogne-sur-Mer", "Vitry-le-François", "Montreuil (62)", "Saint-Denis (974)"]) {
+    const r = await appeler("delai_logement_social", { commune: saisie });
+    cas(`délais : « ${saisie} » hors Île-de-France est refusée`, r.erreur && /n'est pas reconnue parmi les communes d'Île-de-France/.test(r.texte), r);
+  }
+  for (const [saisie, nom] of [["Vitry", "Vitry-sur-Seine"], ["Évry", "Évry-Courcouronnes"], ["Montreuil", "Montreuil"], ["Boulogne", "Boulogne-Billancourt"], ["Saint-Denis (93)", "Saint-Denis"]]) {
+    const r = await appeler("delai_logement_social", { commune: saisie });
+    cas(`délais : « ${saisie} » reste compris`, !r.erreur && r.texte.includes(`Logement social, ${nom}`), r);
+  }
+  cas("plafonds : « Nogent-sur-Seine » répond du premier coup", /Nogent-sur-Seine \(10\)/.test((await appeler("plafonds_logement_social", { commune: "Nogent-sur-Seine", occupants: 1, personnes_a_charge: 0 })).texte.split("\n")[0]));
+  cas("plafonds : « Vitry (94) » reste compris", /Vitry-sur-Seine \(94\)/.test((await appeler("plafonds_logement_social", { commune: "Vitry (94)", occupants: 1, personnes_a_charge: 0 })).texte));
+  cas("plafonds : « Aix » village, Aix-en-Provence est signalée", /Aix-en-Provence \(13\)/.test((await appeler("plafonds_logement_social", { commune: "Aix", occupants: 1, personnes_a_charge: 0 })).texte));
+  cas("plafonds : nom d'usage francilien compris", /Vitry-sur-Seine \(94\)/.test((await appeler("plafonds_logement_social", { commune: "Vitry", occupants: 1, personnes_a_charge: 0 })).texte));
 }
 cas("plafonds : couple sans précision, le cas du jeune ménage est signalé", /55 ans/.test((await appeler("plafonds_logement_social", { commune: "Meaux", occupants: 2, personnes_a_charge: 0 })).texte));
 for (const e of [{ occupants: 2, personnes_a_charge: 2 }, { occupants: 0, personnes_a_charge: 0 }, { occupants: 1.5, personnes_a_charge: 0 }, { occupants: 1, personnes_a_charge: 0, revenu_fiscal_reference: -5 }, { occupants: 3, personnes_a_charge: 1, jeune_menage: true }, { occupants: 1 }]) { const r = await appeler("plafonds_logement_social", { commune: "Meaux", ...e }); cas(`plafonds : ${JSON.stringify(e)} refusé avec son motif`, r.erreur && !/pour le moment/.test(r.texte), r); }

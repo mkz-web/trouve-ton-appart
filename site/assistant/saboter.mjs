@@ -34,6 +34,7 @@ const SABOTAGES = [
   ["majoration au-delà de six personnes", "site/assistant/regles.mjs", "(cat - 6) * B.hlm.maj[type][zone]", "(cat - 7) * B.hlm.maj[type][zone]", "plafonds identiques"],
   ["carte invalidité ignorée au-delà d'une personne", "site/assistant/regles.mjs", "handicap && occ <= 5", "handicap && occ <= 1", "carte invalidité, Paris"],
   ["zone de Paris et communes limitrophes", "site/assistant/regles.mjs", 'F.lim.includes(code) ? "paris" : "idf"', 'false ? "paris" : "idf"', "plafonds identiques"],
+  ["autres régions prises pour l'Île-de-France", "site/assistant/regles.mjs", 'M.idf.includes(d) ? "idf" : "autres"', '"idf"', "plafonds identiques"],
   ["petits nombres sans leur unité", "site/assistant/regles.mjs", "n.unite ? couples.has", "n.unite && !petit ? couples.has", "chiffres refusés"],
   ["commune courte avalée par une longue", "site/assistant/regles.mjs", "sort((a, b) => b.length - a.length)", "sort((a, b) => a.length - b.length)", "Nanteuil"],
   ["liste rue vidée", "site/assistant/urgences.mjs", "/ (plus|pas) de toit /, ", "", "urgence rue"],

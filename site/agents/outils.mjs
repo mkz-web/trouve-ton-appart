@@ -7,7 +7,7 @@
  * acces.json(chemin) rend un fichier JSON du site ; acces.maintenant() la date du jour (le banc la fixe) ; acces.max la
  * longueur admise, 1 500 caractères par défaut (budget de l'agent du navigateur, le serveur MCP donne plus).
  */
-import { calculerPlafonds, communesCitees, nombre, norm, parcCommune, preparerCommunes, proposerCommunes, residencesProches, verdictCommune, zoneHlm } from "../assistant/regles.mjs";
+import { calculerPlafonds, communesCitees, communesMetropole, communesVoisinesDeNom, nombre, norm, parcCommune, preparerCommunes, proposerCommunes, proposerMetropole, residencesProches, verdictCommune } from "../assistant/regles.mjs";
 import { reponseUrgence, urgenceDe } from "../assistant/urgences.mjs";
 
 export const SITE = "https://trouve-ton-appart.fr";
@@ -41,24 +41,57 @@ export function lireBooleen(v) {
 const entier = (n, min, max) => Number.isInteger(n) && n >= min && n <= max;
 
 // ---------- Commune : reconnue comme dans la fenêtre d'aide
-function trouverCommune(saisie, D, noms) {
-  if (!saisie) return { refus: "Commune manquante : donnez un nom de commune d'Île-de-France ou un arrondissement de Paris, par exemple « Meaux » ou « Paris 11e »." };
+function codePostal(saisie) {
   const code = saisie.match(/^\s*(\d{5})\s*$/);
   if (code && !code[1].startsWith("75")) return { refus: `Un code postal couvre souvent plusieurs communes : donnez le nom de la commune au lieu de ${code[1]}.` };
+  return null;
+}
+// Le numéro de département écrit en fin de saisie, « Boulogne (62) » ou « Neuilly 03 ».
+const departementEcrit = (saisie) => ((saisie.match(/[ (]+(\d{2,3}|2[ab])\)?\s*$/i) || [])[1] || "").toUpperCase();
+// « Boulogne-sur-Mer » n'est pas Boulogne-Billancourt : une commune de métropole porte ce nom entier, et le nom francilien
+// ne le prolonge pas. Un département écrit l'emporte toujours sur un nom d'usage.
+const autreCommune = (saisie, c, M) => {
+  const dep = departementEcrit(saisie), exactes = communesMetropole(saisie, M);
+  if (/^751/.test(c.c)) return false;
+  return (dep && dep !== String(c.d)) || (exactes.length > 0 && !exactes.some((x) => x.n === c.n || c.n.startsWith(x.n)));
+};
+function trouverCommune(saisie, D, noms, M) {
+  if (!saisie) return { refus: "Commune manquante : donnez un nom de commune d'Île-de-France ou un arrondissement de Paris, par exemple « Meaux » ou « Paris 11e »." };
+  const postal = codePostal(saisie);
+  if (postal) return postal;
   const P = preparerCommunes(D, noms);
   // « attente logement social à » : la forme qui lève l'ambiguïté des communes au nom courant.
   const l = communesCitees(`attente logement social à ${saisie}`, P, 1);
-  if (l.length) return { commune: l[0], autres: l.omises.concat(l.homonymes) };
+  if (l.length && !autreCommune(saisie, l[0], M)) return { commune: l[0], autres: l.omises.concat(l.homonymes) };
   const proches = proposerCommunes(saisie, D, 4).map((c) => `${c.n} (${c.d})`);
-  return { refus: `« ${saisie} » n'est pas reconnue parmi les communes d'Île-de-France.${proches.length ? ` Noms proches : ${proches.join(", ")}.` : " Ce site ne couvre que Paris et l'Île-de-France."}` };
+  return { refus: `« ${saisie} » n'est pas reconnue parmi les communes d'Île-de-France.${proches.length ? ` Noms proches : ${proches.join(", ")}.` : " Les délais par commune ne couvrent que Paris et l'Île-de-France."}` };
+}
+// Plafonds : toute la métropole. Le nom exact d'abord, puis les noms d'usage franciliens (« Évry », « Vitry »).
+function trouverCommuneFrance(saisie, D, noms, M) {
+  if (!saisie) return { refus: "Commune manquante : donnez un nom de commune, avec le numéro du département si le nom est courant, par exemple « Meaux » ou « Lyon (69) »." };
+  const postal = codePostal(saisie);
+  if (postal) return postal;
+  const exactes = communesMetropole(saisie, M);
+  const francilienne = exactes.find((c) => M.idf.includes(c.d));
+  if (francilienne) return { commune: francilienne, autres: exactes.filter((c) => c !== francilienne) };
+  if (exactes.length === 1 && /\d/.test(saisie)) return { commune: exactes[0], autres: [] }; // département donné
+  // « Évry » est un village de l'Yonne et le nom courant d'Évry-Courcouronnes : deux lectures, on demande.
+  const t = trouverCommune(saisie, D, noms, M);
+  const usage = t.commune ? communesMetropole(/^751/.test(t.commune.c) ? "Paris (75)" : `${t.commune.n} (${t.commune.d})`, M)[0] : null;
+  if (usage && !exactes.length) return { commune: usage, autres: t.autres };
+  if (usage) exactes.unshift(usage);
+  if (exactes.length === 1) return { commune: exactes[0], autres: communesVoisinesDeNom(saisie, exactes[0], M) };
+  const liste = (exactes.length ? exactes : proposerMetropole(saisie, M, 4)).slice(0, 8).map((c) => `${c.n} (${c.d})`).join(", ");
+  return { refus: exactes.length ? `Plusieurs communes répondent au nom « ${saisie} » : ${liste}. Précisez le département, par exemple « ${exactes[0].n} (${exactes[0].d}) ».`
+    : `« ${saisie} » n'est pas reconnue parmi les communes de France métropolitaine.${liste ? ` Noms proches : ${liste}.` : ""}` };
 }
 // « Marly » vaut Marly-la-Ville et Marly-le-Roi : les autres lectures du nom sont toujours dites.
 const ligneAutres = (l) => (l.length ? [`Autre${l.length > 1 ? "s" : ""} commune${l.length > 1 ? "s" : ""} possible${l.length > 1 ? "s" : ""} pour ce nom : ${l.slice(0, 3).map(nomCommune).join(", ")}.`] : []);
 const nomCommune = (c) => c.n + (c.d === "75" ? "" : ` (${c.d})`);
 
 async function delai(acces, e) {
-  const [D, F, A] = await Promise.all([acces.json("/data/delais-communes.json"), acces.json("/data/fiche-communes.json"), acces.json("/data/assistant.json")]);
-  const t = trouverCommune(lireTexte(e.commune, 80), D, A.communes);
+  const [D, F, A, M] = await Promise.all([acces.json("/data/delais-communes.json"), acces.json("/data/fiche-communes.json"), acces.json("/data/assistant.json"), acces.json("/data/communes-plafonds.json")]);
+  const t = trouverCommune(lireTexte(e.commune, 80), D, A.communes, M);
   if (t.refus) return refus(t.refus);
   const c = t.commune;
   const L = [`Logement social, ${nomCommune(c)} :`, ...verdictCommune(c, D).map((l) => "- " + l), ...ligneAutres(t.autres)];
@@ -84,17 +117,17 @@ async function plafonds(acces, e) {
   if (rfr === null || rfr < 0) return refus("Revenu fiscal de référence illisible : donnez un montant annuel en euros, lu sur l'avis d'impôt, sans calcul.");
   if (jeune === null || carte === null) return refus("jeune_menage et carte_invalidite valent vrai ou faux.");
   if (jeune && !(occupants === 2 && charges === 0)) return refus("« Jeune ménage » ne vaut que pour un couple sans personne à charge.");
-  const [D, F, A] = await Promise.all([acces.json("/data/delais-communes.json"), acces.json("/data/fiche-communes.json"), acces.json("/data/assistant.json")]);
-  const t = trouverCommune(lireTexte(e.commune, 80), D, A.communes);
+  const [D, M, A] = await Promise.all([acces.json("/data/delais-communes.json"), acces.json("/data/communes-plafonds.json"), acces.json("/data/assistant.json")]);
+  const t = trouverCommuneFrance(lireTexte(e.commune, 80), D, A.communes, M);
   if (t.refus) return refus(t.refus);
-  const c = t.commune, B = A.baremes, zone = zoneHlm(c.c, F);
-  const r = calculerPlafonds(B, { zoneHlm: zone, zoneLli: (F.communes[c.c] || {}).z || "", occupants, charges, jeuneMenage: !!jeune, handicap: !!carte, rfr: rfr === undefined ? Infinity : rfr });
+  const c = t.commune, B = A.baremes;
+  const r = calculerPlafonds(B, { zoneHlm: c.zh, zoneLli: c.zl, occupants, charges, jeuneMenage: !!jeune, handicap: !!carte, rfr: rfr === undefined ? Infinity : rfr });
   const L = [];
-  if (rfr === undefined) L.push(`Plafonds de ressources pour ce foyer, ${nomCommune(c)} (zone « ${F.plaf.zones[zone]} ») :`);
+  if (rfr === undefined) L.push(`Plafonds de ressources pour ce foyer, ${nomCommune(c)} (zone « ${B.zones[c.zh]} ») :`);
   else if (r.etat === "hlm") L.push(`Revenu de ${euros(rfr)} : sous les plafonds du logement social à ${nomCommune(c)}. Premier plafond respecté : ${r.atteint.label}, ${r.atteint.desc.charAt(0).toLowerCase()}${r.atteint.desc.slice(1).replace(/\.$/, "")}.`, "Une demande peut être déposée. Cela ne garantit pas l'attribution d'un logement, qui dépend du parc disponible et de la commission.");
   else if (r.etat === "lli") L.push(`Revenu de ${euros(rfr)} : au-dessus des plafonds du logement social à ${nomCommune(c)}, mais sous celui du logement intermédiaire.`);
   else if (r.etat === "au-dela") L.push(`Revenu de ${euros(rfr)} : au-dessus des plafonds du logement social et du logement intermédiaire à ${nomCommune(c)}.${B.millesimeLli === B.millesime ? "" : ` Le barème ${B.millesime} du logement intermédiaire n'est pas encore publié : si vous dépassez de peu, posez la question à l'opérateur.`} Reste le parc privé.`);
-  else L.push(`Revenu de ${euros(rfr)} : au-dessus des plafonds du logement social à ${nomCommune(c)}. Pour le logement intermédiaire, le site ne publie pas de plafond dans cette commune : l'ADIL du département peut répondre.`);
+  else L.push(`Revenu de ${euros(rfr)} : au-dessus des plafonds du logement social à ${nomCommune(c)}. Pour le logement intermédiaire, le site ne publie pas de plafond dans cette commune : l'opérateur qui propose le logement peut répondre, ou l'ADIL si le département en a une (neuf n'en ont pas).`);
   L.push(...r.plafonds.map((p) => `- ${p.label} : ${euros(p.montant)}`));
   if (r.lli != null) L.push(`- Logement intermédiaire (LLI) : ${euros(r.lli)} (barème ${B.millesimeLli})`);
   L.push(...ligneAutres(t.autres));

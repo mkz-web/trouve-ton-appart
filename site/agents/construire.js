@@ -98,8 +98,8 @@ async function annoncer(dist) {
 
 /* Champ « Trouver un guide » de chaque pied de page. Sans JavaScript, il ouvre la recherche du site. */
 const CHAMP = {
-  fr: { libelle: 'Trouver un guide', exemple: 'Ex. : je n’ai pas de garant', bouton: 'Chercher', outil: 'Trouve les guides du site qui répondent à une question de logement en Île-de-France et affiche leurs liens. Rien n\'est envoyé.', champ: 'La question ou le sujet, avec les mots de la personne.' },
-  en: { libelle: 'Find a guide', exemple: 'E.g. I have no guarantor', bouton: 'Search', outil: 'Finds the housing guides of this site (Paris region) that answer a question and shows their links. Nothing is sent.', champ: 'The question or topic, in the words of the person.' },
+  fr: { libelle: 'Trouver un guide', exemple: 'Ex. : je n’ai pas de garant', bouton: 'Chercher', outil: 'Trouve les guides du site qui répondent à une question de logement en France et affiche leurs liens. Rien n\'est envoyé.', champ: 'La question ou le sujet, avec les mots de la personne.' },
+  en: { libelle: 'Find a guide', exemple: 'E.g. I have no guarantor', bouton: 'Search', outil: 'Finds the housing guides of this site (France) that answer a question and shows their links. Nothing is sent.', champ: 'The question or topic, in the words of the person.' },
 };
 const champGuide = (langue) => { const c = CHAMP[langue]; return `
   <form class="container foot-recherche" action="/recherche/" method="get" data-clarity-mask="true" toolname="trouver_un_guide" tooldescription="${c.outil}" toolautosubmit>

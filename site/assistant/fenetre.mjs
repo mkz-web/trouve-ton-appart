@@ -8,7 +8,7 @@
  * Rien n'est écrit sur l'appareil (ni cookie ni stockage) : la conversation et l'accord s'oublient avec la page. Les
  * liens s'ouvrent donc dans un nouvel onglet, pour ne pas la perdre. data-clarity-mask : Clarity ne voit pas le contenu.
  */
-import { calculerPlafonds, norm, parcCommune, proposerCommunes, residencesProches, verdictCommune, zoneHlm } from "./regles.mjs";
+import { calculerPlafonds, norm, parcCommune, proposerCommunes, proposerMetropole, residencesProches, verdictCommune } from "./regles.mjs";
 import { LIGNE_URGENCE, reponseUrgence, urgenceDe } from "./urgences.mjs";
 
 const NB = String.fromCharCode(160);
@@ -76,6 +76,8 @@ async function lireJson(url) {
   if (!r.ok) throw new Error("absent : " + url);
   return r.json();
 }
+let metropole = null; // /data/communes-plafonds.json, chargé à la première frappe dans l'outil des plafonds
+const chargerMetropole = async () => metropole || (metropole = await lireJson("/data/communes-plafonds.json"));
 async function chargerCommunes() {
   if (!donneesCommunes) {
     const [D, F] = await Promise.all([lireJson("/data/delais-communes.json"), lireJson("/data/fiche-communes.json")]);
@@ -165,6 +167,7 @@ function urgence(type, question, duServeur) {
 }
 
 // ---------- Champ de commune avec propositions (clavier : flèches, Entrée, Échap)
+// garderNom : outil des plafonds, qui couvre toute la métropole ; sinon les délais, connus en Île-de-France seulement.
 let serie = 0;
 function champCommune(libelle, choisir, garderNom) {
   const id = "aide-commune-" + (++serie);
@@ -179,19 +182,19 @@ function champCommune(libelle, choisir, garderNom) {
     if (actif >= 0) { saisie.setAttribute("aria-activedescendant", liste.children[actif].id); liste.children[actif].scrollIntoView({ block: "nearest" }); }
   };
   const saisie = el("input", {
-    id, type: "text", role: "combobox", "aria-expanded": "false", "aria-controls": id + "-liste", "aria-autocomplete": "list", autocomplete: "off", placeholder: "Ex. Créteil, Paris 11e",
+    id, type: "text", role: "combobox", "aria-expanded": "false", "aria-controls": id + "-liste", "aria-autocomplete": "list", autocomplete: "off", placeholder: garderNom ? "Ex. Créteil, Lyon, Rennes" : "Ex. Créteil, Paris 11e",
     oninput: async () => {
       const tape = saisie.value;
       if (garderNom) choisir(null);
       let d;
-      try { d = await chargerCommunes(); } catch (e) { etat.textContent = "Les données n'ont pas pu se charger. Vérifiez votre connexion, puis réessayez."; return; }
+      try { d = garderNom ? await chargerMetropole() : await chargerCommunes(); } catch (e) { etat.textContent = "Les données n'ont pas pu se charger. Vérifiez votre connexion, puis réessayez."; return; }
       if (tape !== saisie.value) return;
-      propositions = proposerCommunes(tape, d.D, 6);
+      propositions = garderNom ? proposerMetropole(tape, d, 6) : proposerCommunes(tape, d.D, 6);
       actif = -1;
       liste.replaceChildren(...propositions.map((c, i) => el("li", { id: `${id}-o${i}`, role: "option", "aria-selected": "false", onmousedown: (e) => { e.preventDefault(); prendre(c); } }, `${c.n} (${c.d})`)));
       liste.hidden = !propositions.length;
       saisie.setAttribute("aria-expanded", String(!liste.hidden));
-      etat.textContent = norm(tape).length >= 2 && !propositions.length ? typo("Aucune commune d'Île-de-France à ce nom. Vérifiez l'orthographe.") : "";
+      etat.textContent = norm(tape).length >= 2 && !propositions.length ? typo(garderNom ? "Aucune commune de France métropolitaine à ce nom. Vérifiez l'orthographe." : "Aucune commune d'Île-de-France à ce nom : les délais par commune ne couvrent que cette région.") : "";
       if (!liste.hidden) montrerBas(liste);
     },
     onkeydown: (e) => {
@@ -267,17 +270,14 @@ function outilPlafonds(sousReponse) {
     if (!commune) return dire("Choisissez votre commune dans la liste proposée.");
     const brut = val("rfr").replace(/[\s€]/g, "").replace(",", ".");
     if (!/^\d+(\.\d+)?$/.test(brut)) return dire("Écrivez votre revenu fiscal de référence en chiffres, par exemple 28000.");
-    const { F } = donneesCommunes;
-    const code = /^751/.test(commune.c) ? "75056" : commune.c;
-    const zoneLli = (F.communes[code] || {}).z || "";
-    const r = calculerPlafonds(A.baremes, { zoneHlm: zoneHlm(code, F), zoneLli, occupants: Number(val("occupants")), charges: Number(val("charges")), jeuneMenage: !jeune.hidden && form.elements.jeune.checked, handicap: !handicap.hidden && form.elements.handicap.checked, rfr: Number(brut) });
+    const r = calculerPlafonds(A.baremes, { zoneHlm: commune.zh, zoneLli: commune.zl, occupants: Number(val("occupants")), charges: Number(val("charges")), jeuneMenage: !jeune.hidden && form.elements.jeune.checked, handicap: !handicap.hidden && form.elements.handicap.checked, rfr: Number(brut) });
     if (r.etat === "incoherent") return dire("Le foyer doit compter au moins une personne qui n'est pas à charge. Vérifiez les deux nombres.");
     const barres = el("ul", { class: "aide-plafonds" }, r.plafonds.map((p) => el("li", { class: Number(brut) <= p.montant ? "est-sous" : "est-sur" }, el("span", null, p.label), el("strong", null, euro(p.montant)), el("span", null, Number(brut) <= p.montant ? "sous le plafond" : "au-dessus"))));
     let titre, suite;
     if (r.etat === "hlm") { titre = "Vous êtes sous les plafonds du logement social."; suite = [el("p", null, `${r.atteint.label} : ${r.atteint.desc.charAt(0).toLowerCase()}${r.atteint.desc.slice(1).replace(/\.$/, "")}.`), el("p", null, "Vous pouvez déposer une demande. Cela ne garantit pas l'attribution d'un logement, qui dépend du parc disponible et de la commission."), el("p", { class: "aide-source" }, lien("/guides/demande-logement-social/", "Déposer ma demande, étape par étape"))]; }
     else if (r.etat === "lli") { titre = "Vous dépassez les plafonds du logement social, mais pas celui du logement intermédiaire."; suite = [el("p", null, `Plafond du logement intermédiaire dans cette commune : ${euro(r.lli)}.`), el("p", { class: "aide-source" }, lien("/guides/logement-intermediaire/", "Candidater au logement intermédiaire"))]; }
     else if (r.etat === "au-dela") { titre = "Vous dépassez les plafonds du logement social et du logement intermédiaire."; suite = [el("p", null, `Plafond du logement intermédiaire dans cette commune : ${euro(r.lli)}.${A.baremes.millesimeLli === A.baremes.millesime ? "" : ` Le barème ${A.baremes.millesime} du logement intermédiaire n'est pas encore publié : si vous dépassez de peu, posez la question à l'opérateur.`} Reste le parc privé.`), el("p", { class: "aide-source" }, lien("/guides/visale/", "Trouver un garant gratuit avec Visale"))]; }
-    else { titre = "Vous dépassez les plafonds du logement social."; suite = [el("p", null, "Pour le logement intermédiaire, le site ne publie pas de plafond dans cette commune : demandez à l'ADIL de votre département avant d'écarter cette piste."), el("p", { class: "aide-source" }, lien("https://www.anil.org/qui-sommes-nous/reseau-des-adil/", "Trouver mon ADIL sur anil.org"))]; }
+    else { titre = "Vous dépassez les plafonds du logement social."; suite = [el("p", null, "Pour le logement intermédiaire, le site ne publie pas de plafond dans cette commune : demandez-le à l'opérateur qui propose le logement, ou à l'ADIL si votre département en a une, avant d'écarter cette piste."), el("p", { class: "aide-source" }, lien("https://www.anil.org/qui-sommes-nous/reseau-des-adil/", "Trouver mon ADIL sur anil.org"))]; }
     sortie.replaceChildren(el("p", { class: "aide-verdict" }, titre), barres, ...suite, el("p", { class: "aide-note" }, `${A.baremes.millesimeLli === A.baremes.millesime ? `Barèmes ${A.baremes.millesime}` : `Barèmes ${A.baremes.millesime} du logement social et ${A.baremes.millesimeLli} du logement intermédiaire`}. Résultat indicatif : seul l'organisme qui instruit la demande décide.`), ...(sousReponse ? [] : [avis("plafonds")]));
     montrerBas(sortie);
   }

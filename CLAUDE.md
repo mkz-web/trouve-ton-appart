@@ -9,7 +9,7 @@
 
 ## Positionnement (résumé public des décisions du 10/06/2026)
 
-- **Périmètre géographique** : Paris et Île-de-France uniquement.
+- **Périmètre géographique** : Paris et Île-de-France à l'origine ; depuis le lot du 30/12/2026, diagnostic, simulateur de plafonds et 18 guides sur 21 pour toute la France métropolitaine.
 - **Trois publics, trois parcours** : étudiants et jeunes actifs ; publics fragiles (logement social, seniors, PMR, urgence) ; mobilité professionnelle et expats (meublé, bail mobilité, relocation).
 - **Un guichet d'orientation, pas un portail d'annonces de plus** : le site capte la demande informationnelle, explique les dispositifs et renvoie vers les guichets officiels. Le dépôt d'annonces n'est envisagé qu'en phase 3, si traction.
 - **Collecte de données** : open data (CROUS, RPLS, FINESS, DRIHL, opendata.paris.fr, API Géo) et liens sortants. **Jamais de scraping des portails d'annonces** (jurisprudence Leboncoin c. Entreparticuliers, CA Paris 2021).
@@ -163,6 +163,15 @@
 - **Foyers et résidences autonomie rafraîchis (30/12/2026, demande de Mickaël)** : 141 foyers et 429 résidences autonomie. Entrent : ALFI à Vincennes, ALJT Saint-Sébastien à Paris. Sortent : la résidence Lorraine à Fontainebleau (fermée le 14/08/2025), La Vigie à Paris (en travaux depuis le 15/12/2025) et le foyer du boulevard des Oiseaux à Colombes. Noms de communes avec leurs accents et traits d'union, 24 adresses avec leur « bis » ou leur « ter ».
   ⚠️ **Une fiche « ouverte » dans FINESS ne prouve pas qu'on peut y loger.** Sur cinq fiches nouvelles, trois étaient fausses : une résidence jamais construite, un centre communal d'action sociale, le siège d'une fédération. Et un gestionnaire en liquidation y garde son téléphone. `ECARTES` et `CORRECTIONS` (`ingest-finess.js`) portent la preuve de chaque cas ; vérifier toute fiche nouvelle avant de la publier, et remettre La Vigie à sa réouverture. À prévoir pour la France entière : 35 foyers y sont absents de l'ancienne extraction, donc à vérifier un par un.
   FINESS place un « 13 bis » au numéro 13, jusqu'à 148 m trop loin : l'import reprend la position à la Base Adresse Nationale. Son code de voie « QUA » est un quai quand un numéro suit, un quartier sinon.
+- **Guides, diagnostic et simulateur ouverts à la France métropolitaine (30/12/2026, demande de Mickaël)** : annuaires, délais et chiffres par commune restent franciliens, le vérificateur de loyer parisien ; l'accueil, llms.txt et le connecteur le disent. Le site ne couvre pas l'outre-mer.
+  **Règle d'écriture : une règle qui ne vaut qu'en Île-de-France se dit comme telle dans la même phrase, et une règle nationale ne s'écrit pas depuis une source DRIHL.** Ce qui change selon le lieu et vit dans plusieurs fichiers : demande HLM (un dossier par département, un seul pour l'Île-de-France), DALO (6 mois laissés au préfet dès que le département touche une agglomération de plus de 300 000 habitants, article R441-16-1 ; la fiche Service-public oublie le Var), territoires encadrés, plafonds Visale. Les titres du BRS et le contenu francilien du FSL sont gardés : ce sont les seuls guides trouvés par des recherches franciliennes.
+  - Plafonds : troisième zone `autres` dans `plafonds.json` (84 montants). `/data/communes-plafonds.json` porte les 34 746 communes et leur zone (178 Ko compressés), chargé à la première frappe. La recherche de commune est écrite une seule fois, dans `assistant/regles.mjs` entre « partage:debut » et « partage:fin » ; `build.js` la recopie dans le simulateur, la fenêtre et les outils d'agents l'importent. Le banc retrouve chacune des 34 746 communes.
+  - ⚠️ Un nom ne suffit pas : « Valence » en désigne trois, « Évry » est un village de l'Yonne, « Aix » un village de Corrèze. Nom porté par plusieurs communes : on demande le département ; village dont le nom commence comme une grande ville : elle est signalée.
+  - `ingest-communes.js` est hors de `ingest.js` : à relancer avec `ingest-rpls.js` quand le zonage change, le build refuse deux zones différentes pour une même commune.
+  - Délais par département hors Île-de-France (7 à 22 mois) : notre calcul sur le portail du ministère, dit comme tel, jamais mêlé aux chiffres DRIHL.
+  - L'annuaire national des SIAO est fait pour les professionnels : le guide renvoie au 115, il n'en publie pas la liste.
+  - Neuf départements n'ont pas d'ADIL (Aisne, Ariège, Calvados, Cantal, Creuse, Marne, Haute-Marne, Nièvre, Sarthe) : quand la réponse dépend d'elle, donner un second interlocuteur.
+  - DossierFacile est fermé du 16/12/2026 au 07/01/2027 : la phrase datée (introduction et résumé des guides FR et EN) se retire à la réouverture.
 
 ## Phase 2 : EN PROD depuis le 11/06/2026 (mergée dans `main`, commit 23a5fb7)
 

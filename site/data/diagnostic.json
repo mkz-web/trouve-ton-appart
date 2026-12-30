@@ -1,7 +1,7 @@
 {
   "_meta": {
     "note": "Moteur de règles du Diagnostic logement. Une carte s'affiche si UNE de ses règles matche ; une règle matche si TOUTES ses conditions sont vraies (chaque condition : la réponse à la question est dans la liste). Le 'pourquoi' vient de la PREMIÈRE règle qui matche (l'ordre des règles compte). Tous les critères reprennent les faits vérifiés des guides et annuaires du site : ne rien modifier sans re-vérifier le guide correspondant, et répercuter ici toute évolution d'un guide.",
-    "updatedAt": "2026-07-19"
+    "updatedAt": "2026-12-30"
   },
   "questions": [
     {
@@ -58,8 +58,9 @@
       "label": "Où cherchez-vous ?",
       "options": [
         { "v": "paris", "l": "Paris" },
-        { "v": "pc", "l": "Petite couronne (92, 93, 94)" },
-        { "v": "gc", "l": "Grande couronne (77, 78, 91, 95)" },
+        { "v": "pc", "l": "Petite couronne de Paris (92, 93, 94)" },
+        { "v": "gc", "l": "Grande couronne de Paris (77, 78, 91, 95)" },
+        { "v": "fr", "l": "Ailleurs en France" },
         { "v": "nsp", "l": "Pas encore fixé" }
       ]
     },
@@ -94,7 +95,7 @@
       "id": "d-ls",
       "bloc": "demarches",
       "titre": "Déposez (ou renouvelez) votre demande de logement social",
-      "texte": "Une seule demande en ligne ouvre tous les bailleurs d'Île-de-France, et l'ancienneté compte dans l'attribution. Le piège mortel : oublier le renouvellement annuel, qui efface tout.",
+      "texte": "Un seul dossier en ligne suffit pour toute l'Île-de-France ; ailleurs, il en faut un par département. L'ancienneté compte dans l'attribution. Le piège mortel : oublier le renouvellement annuel, qui efface tout.",
       "lien": "/guides/demande-logement-social/",
       "lienLabel": "Le guide de la demande",
       "regles": [
@@ -106,11 +107,22 @@
       "id": "d-chiffres",
       "bloc": "demarches",
       "titre": "Ciblez les communes où votre demande a ses chances",
-      "texte": "Le délai médian d'attribution va de 10 à 57 mois selon la commune, et la pression de la demande varie tout autant. Regardez les chiffres officiels avant de choisir où candidater, plutôt qu'au hasard.",
+      "texte": "En Île-de-France, le délai médian d'attribution va de 10 à 57 mois selon la commune, et la pression de la demande varie tout autant. Regardez les chiffres officiels avant de choisir où candidater, plutôt qu'au hasard.",
       "lien": "/logement-social/delais/",
       "lienLabel": "Les délais et la pression, commune par commune",
       "regles": [
-        { "si": { "revenus": ["r1", "r2", "r3"], "duree": ["durable"] }, "pourquoi": "Bien choisir ses communes est le levier le plus sous-estimé d'une demande de logement social." }
+        { "si": { "zone": ["paris", "pc", "gc"], "revenus": ["r1", "r2", "r3"], "duree": ["durable"] }, "pourquoi": "Bien choisir ses communes est le levier le plus sous-estimé d'une demande de logement social." }
+      ]
+    },
+    {
+      "id": "d-delais-fr",
+      "bloc": "demarches",
+      "titre": "Choisissez vos départements avant de déposer",
+      "texte": "Hors Île-de-France, la moitié des ménages logés en 2025 attendaient depuis 7 à 22 mois ou moins selon le département, contre 26 à 35 mois dans les départements franciliens. Chaque département demande son propre dossier, avec sa propre ancienneté.",
+      "lien": "/guides/demande-logement-social/",
+      "lienLabel": "Combien de dossiers, et combien de temps",
+      "regles": [
+        { "si": { "zone": ["fr", "nsp"], "revenus": ["r1", "r2", "r3"], "duree": ["durable"] }, "pourquoi": "Si vous pouvez vivre dans plusieurs départements, l'écart d'attente peut dépasser un an." }
       ]
     },
     {
@@ -121,14 +133,14 @@
       "lien": "/guides/dossierfacile/",
       "lienLabel": "Le guide DossierFacile",
       "regles": [
-        { "si": { "situation": ["premier"] }, "pourquoi": "Sur le marché francilien, le dossier se joue souvent dans l'heure : soyez prêt avant de visiter." }
+        { "si": { "situation": ["premier"] }, "pourquoi": "Là où les candidats sont nombreux, le dossier se joue souvent dans l'heure : soyez prêt avant de visiter." }
       ]
     },
     {
       "id": "d-siao",
       "bloc": "demarches",
       "titre": "Faites ouvrir un dossier SIAO par un travailleur social",
-      "texte": "Le dossier SIAO insertion, monté en CCAS ou avec un travailleur social, est la porte vers l'hébergement stable, la résidence sociale ou Solibail. C'est lui qui fait sortir de l'hébergement précaire.",
+      "texte": "Le dossier SIAO insertion, monté en CCAS ou avec un travailleur social, est la porte vers l'hébergement stable, la résidence sociale ou un logement loué par une association. C'est lui qui fait sortir de l'hébergement précaire.",
       "lien": "/guides/siao-115-hebergement-urgence/",
       "lienLabel": "Comprendre le SIAO",
       "regles": [
@@ -155,6 +167,17 @@
       "lienLabel": "Vérifier un loyer parisien",
       "regles": [
         { "si": { "zone": ["paris"], "situation": ["premier", "heberge"] }, "pourquoi": "Vous cherchez à Paris : ce réflexe peut valoir des dizaines d'euros par mois." }
+      ]
+    },
+    {
+      "id": "d-encadrement-fr",
+      "bloc": "demarches",
+      "titre": "Vérifiez si les loyers sont encadrés là où vous cherchez",
+      "texte": "Hors de Paris, les loyers sont plafonnés à Est Ensemble et Plaine Commune (93), à Lyon et Villeurbanne, Lille, Bordeaux, Montpellier, dans une partie de l'agglomération de Grenoble et dans 24 communes du Pays basque. Service-public mène à la grille de chaque territoire.",
+      "lien": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1314",
+      "lienLabel": "Les territoires encadrés, sur Service-public",
+      "regles": [
+        { "si": { "zone": ["pc", "fr", "nsp"], "situation": ["premier", "heberge"] }, "pourquoi": "Si votre ville est dans la liste, comparez le loyer à la grille avant de signer." }
       ]
     },
     {
@@ -250,7 +273,18 @@
       "lien": "/residences-crous/",
       "lienLabel": "L'annuaire des résidences CROUS",
       "regles": [
-        { "si": { "statut": ["etudiant"] }, "pourquoi": "Étudiant : c'est la première piste à activer." }
+        { "si": { "zone": ["paris", "pc", "gc"], "statut": ["etudiant"] }, "pourquoi": "Étudiant : c'est la première piste à activer." }
+      ]
+    },
+    {
+      "id": "p-crous-fr",
+      "bloc": "pistes",
+      "titre": "Résidences CROUS : les loyers les plus bas du marché",
+      "texte": "Partout en France, tout passe par le Dossier social étudiant puis les vœux en ligne ; une phase complémentaire ouvre début juillet, accessible à tous, non-boursiers et étudiants internationaux compris.",
+      "lien": "https://trouverunlogement.lescrous.fr/",
+      "lienLabel": "Les résidences CROUS, sur le site officiel",
+      "regles": [
+        { "si": { "zone": ["fr", "nsp"], "statut": ["etudiant"] }, "pourquoi": "Étudiant : c'est la première piste à activer." }
       ]
     },
     {
@@ -261,8 +295,20 @@
       "lien": "/foyers-jeunes-travailleurs/",
       "lienLabel": "L'annuaire des 141 FJT",
       "regles": [
-        { "si": { "age": ["a1"], "statut": ["alternant", "salarie", "agent", "autre", "etudiant"] }, "pourquoi": "16-25 ans en activité, alternance ou insertion : le cœur de cible des FJT (les étudiants y sont admis en minorité)." },
-        { "si": { "age": ["a2"], "statut": ["alternant", "salarie", "agent", "autre"] }, "pourquoi": "Jusqu'à 30 ans dans de nombreuses résidences : candidatez large." }
+        { "si": { "zone": ["paris", "pc", "gc"], "age": ["a1"], "statut": ["alternant", "salarie", "agent", "autre", "etudiant"] }, "pourquoi": "16-25 ans en activité, alternance ou insertion : le cœur de cible des FJT (les étudiants y sont admis en minorité)." },
+        { "si": { "zone": ["paris", "pc", "gc"], "age": ["a2"], "statut": ["alternant", "salarie", "agent", "autre"] }, "pourquoi": "Jusqu'à 30 ans dans de nombreuses résidences : candidatez large." }
+      ]
+    },
+    {
+      "id": "p-fjt-fr",
+      "bloc": "pistes",
+      "titre": "Foyer de jeunes travailleurs : le meublé tout compris pour démarrer",
+      "texte": "Chambre ou studio meublé, redevance toutes charges comprises, APL possible, pas de garant exigé dans la plupart des résidences. On candidate directement auprès de chaque foyer ; le réseau Habitat Jeunes les recense par ville.",
+      "lien": "/guides/foyer-jeune-travailleur/",
+      "lienLabel": "Conditions, prix et où candidater",
+      "regles": [
+        { "si": { "zone": ["fr", "nsp"], "age": ["a1"], "statut": ["alternant", "salarie", "agent", "autre", "etudiant"] }, "pourquoi": "16-25 ans en activité, alternance ou insertion : le cœur de cible des FJT (les étudiants y sont admis en minorité)." },
+        { "si": { "zone": ["fr", "nsp"], "age": ["a2"], "statut": ["alternant", "salarie", "agent", "autre"] }, "pourquoi": "Jusqu'à 30 ans dans de nombreuses résidences : candidatez large." }
       ]
     },
     {
@@ -285,7 +331,18 @@
       "lien": "/guides/solibail/",
       "lienLabel": "Le guide Solibail",
       "regles": [
-        { "si": { "situation": ["heberge"], "foyer": ["couple", "famille"] }, "pourquoi": "Famille ou couple sortant d'hébergement : c'est exactement le public de Solibail." }
+        { "si": { "zone": ["paris", "pc", "gc"], "situation": ["heberge"], "foyer": ["couple", "famille"] }, "pourquoi": "Famille ou couple sortant d'hébergement : c'est exactement le public de Solibail." }
+      ]
+    },
+    {
+      "id": "p-iml-fr",
+      "bloc": "pistes",
+      "titre": "Intermédiation locative : un logement privé, sécurisé par une association",
+      "texte": "Une association agréée loue un logement privé et vous y loge, ou vous met en relation avec un propriétaire dont elle gère le logement, avec un accompagnement. L'entrée passe par un travailleur social et le SIAO. En Île-de-France, ce dispositif s'appelle Solibail.",
+      "lien": "/guides/siao-115-hebergement-urgence/",
+      "lienLabel": "Comment passer par le SIAO",
+      "regles": [
+        { "si": { "zone": ["fr", "nsp"], "situation": ["heberge"] }, "pourquoi": "Vous sortez d'un hébergement : demandez à votre travailleur social si votre département le propose." }
       ]
     },
     {
@@ -296,7 +353,7 @@
       "lien": "/guides/logement-intermediaire/",
       "lienLabel": "Le guide du logement intermédiaire",
       "regles": [
-        { "si": { "revenus": ["r3", "r4"], "situation": ["premier"] }, "pourquoi": "Avec vos revenus, c'est souvent la piste la plus rapide en Île-de-France." }
+        { "si": { "revenus": ["r3", "r4"], "situation": ["premier"] }, "pourquoi": "Avec vos revenus, c'est souvent la piste la plus rapide, en Île-de-France comme dans les grandes villes où ces logements se construisent." }
       ]
     },
     {

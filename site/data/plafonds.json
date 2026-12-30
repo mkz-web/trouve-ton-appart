@@ -20,7 +20,8 @@
     "libelle": "Logement social (parc HLM)",
     "zones": [
       { "id": "paris", "label": "Paris et communes limitrophes" },
-      { "id": "idf", "label": "Île-de-France hors Paris et communes limitrophes" }
+      { "id": "idf", "label": "Île-de-France hors Paris et communes limitrophes" },
+      { "id": "autres", "label": "Autres régions de métropole" }
     ],
     "categories": [
       { "id": "1", "label": "Une personne seule" },
@@ -38,21 +39,24 @@
     "plafonds": {
       "PLAI": {
         "paris": { "1": 15044, "2": 24519, "3": 32140, "4": 35181, "5": 41850, "6": 47097 },
-        "idf": { "1": 15044, "2": 24519, "3": 29474, "4": 32361, "5": 38312, "6": 43111 }
+        "idf": { "1": 15044, "2": 24519, "3": 29474, "4": 32361, "5": 38312, "6": 43111 },
+        "autres": { "1": 13072, "2": 19048, "3": 22905, "4": 25486, "5": 29820, "6": 33606 }
       },
       "PLUS": {
         "paris": { "1": 27343, "2": 40865, "3": 53569, "4": 63957, "5": 76096, "6": 85628 },
-        "idf": { "1": 27343, "2": 40865, "3": 49122, "4": 58840, "5": 69654, "6": 78383 }
+        "idf": { "1": 27343, "2": 40865, "3": 49122, "4": 58840, "5": 69654, "6": 78383 },
+        "autres": { "1": 23771, "2": 31745, "3": 38174, "4": 46087, "5": 54215, "6": 61101 }
       },
       "PLS": {
         "paris": { "1": 35546, "2": 53125, "3": 69640, "4": 83144, "5": 98925, "6": 111316 },
-        "idf": { "1": 35546, "2": 53125, "3": 63859, "4": 76492, "5": 90550, "6": 101898 }
+        "idf": { "1": 35546, "2": 53125, "3": 63859, "4": 76492, "5": 90550, "6": 101898 },
+        "autres": { "1": 30902, "2": 41269, "3": 49626, "4": 59913, "5": 70480, "6": 79431 }
       }
     },
     "majorationParPersonneSupp": {
-      "PLAI": { "paris": 5247, "idf": 4801 },
-      "PLUS": { "paris": 9542, "idf": 8733 },
-      "PLS": { "paris": 12405, "idf": 11353 }
+      "PLAI": { "paris": 5247, "idf": 4801, "autres": 3747 },
+      "PLUS": { "paris": 9542, "idf": 8733, "autres": 6815 },
+      "PLS": { "paris": 12405, "idf": 11353, "autres": 8860 }
     },
     "communesLimitrophesNote": "L'arrêté de 1987 n'énumère pas les communes limitrophes. Le ministère du Logement publie cette liste sous le nom « zone 1 bis » (Annexe 10, Licence Ouverte). Elle a été recoupée par un calcul d'adjacence sur les contours officiels IGN (frontière terrestre partagée avec Paris, bois de Boulogne et de Vincennes inclus) : 29 communes, résultat identique à la liste ministérielle. ⚠️ Rapprochement par CODE INSEE et jamais par nom (la liste ministérielle date de 2014 et écrit encore « Saint-Ouen », devenu « Saint-Ouen-sur-Seine » en 2018). Faux positifs écartés : Arcueil et Maisons-Alfort (séparée par la Seine), proches mais sans frontière commune. ⚠️ Ce zonage vaut pour PLAI/PLUS/PLS uniquement : le logement intermédiaire relève du zonage A/B/C, plus large.",
     "communesLimitrophesSource": "https://www.financement-logement-social.logement.gouv.fr/annexe-10-liste-des-communes-constituant-la-zone-1-a1254.html",
@@ -76,9 +80,9 @@
     "libelle": "Logement locatif intermédiaire (LLI)",
     "note": "Le LLI n'a pas de grille propre : l'article 279-0 bis A du CGI renvoie aux plafonds du dispositif d'investissement locatif intermédiaire (article 2 terdecies D de l'annexe III au CGI). Les ressources s'apprécient à la DATE DE SIGNATURE DU BAIL.",
     "zones": [
-      { "id": "Abis", "label": "Zone A bis (Paris et 98 communes d'Île-de-France)" },
-      { "id": "A", "label": "Zone A (reste de l'agglomération parisienne)" },
-      { "id": "B1", "label": "Zone B1 (grande couronne moins tendue)" }
+      { "id": "Abis", "label": "Zone A bis (Paris, une partie de sa banlieue et quelques communes ailleurs)" },
+      { "id": "A", "label": "Zone A (reste de l'agglomération parisienne, Lyon, Marseille, Lille et d'autres grandes villes)" },
+      { "id": "B1", "label": "Zone B1 (villes moins tendues)" }
     ],
     "categories": [
       { "id": "personne-seule", "label": "Personne seule" },

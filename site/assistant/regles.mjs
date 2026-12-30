@@ -207,6 +207,49 @@ export function parcCommune(code, F) {
   return L;
 }
 
+// partage:debut (repris tel quel dans le simulateur du guide par build.js)
+// M : /data/communes-plafonds.json, { zones, idf, lim, deps: { "69": [noms de la zone A bis, A, B1, B2, C] } }, noms séparés
+// par « | ». On cherche dans ces chaînes sans les découper : 34 746 communes, et le connecteur a peu de temps de calcul.
+const VARIANTES = { a: "aàâä", c: "cç", e: "eéèêë", i: "iîï", n: "nñ", o: "oôö", u: "uùûü", y: "yÿ" };
+function lireSaisieCommune(saisie) {
+  const t = String(saisie || "").trim();
+  const ville = t.match(/^(paris|lyon|marseille)[ -]+\d{1,2}(?:er|e|ème|eme)?(?: +arrondissement)?$/i);
+  if (ville) return { q: norm(ville[1]), dep: "" };
+  const m = t.match(/^(.*?\D)[ (]+(\d{2}|2[ab])\)?$/i);
+  return m ? { q: norm(m[1]), dep: m[2].toUpperCase() } : { q: norm(t), dep: "" };
+}
+function chercherMetropole(q, dep, M, entier) {
+  if (q.length < (entier ? 1 : 2)) return [];
+  const corps = q.replace(/oe|[a-z]| /g, (x) => (x === "oe" ? "(?:œ|[oôö][eéèêë])" : x === " " ? "[ '’().-]+" : VARIANTES[x] ? "[" + VARIANTES[x] + "]" : x));
+  const motif = new RegExp(entier ? "(?:^|\\|)" + corps + "[ )]*(?=\\||$)" : corps, "gi");
+  const vus = [];
+  for (const d of dep ? (M.deps[dep] ? [dep] : []) : Object.keys(M.deps)) {
+    M.deps[d].forEach((noms, z) => {
+      let dernier = -1;
+      for (const m of noms.matchAll(motif)) {
+        const debut = noms.lastIndexOf("|", m.index) + 1;
+        if (debut === dernier) continue;
+        dernier = debut;
+        const fin = noms.indexOf("|", debut);
+        const nom = noms.slice(debut, fin < 0 ? undefined : fin), k = norm(nom);
+        const s = k === q ? 0 : k.startsWith(q) ? 1 : (" " + k).includes(" " + q) ? 2 : 9;
+        if (entier ? s === 0 : s < 9) vus.push({ n: nom, d, s, z, zl: M.zones[z], zh: d === "75" || M.lim.includes(nom + " (" + d + ")") ? "paris" : M.idf.includes(d) ? "idf" : "autres" });
+      }
+    });
+  }
+  return vus.sort((a, b) => a.s - b.s || a.z - b.z || a.n.length - b.n.length || a.n.localeCompare(b.n, "fr") || a.d.localeCompare(b.d));
+}
+// Propositions pendant la frappe, puis communes qui portent exactement ce nom (plusieurs : le département tranche).
+function proposerMetropole(saisie, M, max) { const s = lireSaisieCommune(saisie); return chercherMetropole(s.q, s.dep, M, false).slice(0, max || 6); }
+function communesMetropole(saisie, M) { const s = lireSaisieCommune(saisie); return chercherMetropole(s.q, s.dep, M, true); }
+// « Aix » est un village de Corrèze : les communes plus tendues dont le nom commence pareil sont signalées.
+function communesVoisinesDeNom(saisie, c, M) {
+  const s = lireSaisieCommune(saisie);
+  return s.dep ? [] : chercherMetropole(s.q, "", M, false).filter((x) => x.s === 1 && x.z < c.z && norm(x.n).startsWith(s.q + " ")).slice(0, 3);
+}
+// partage:fin
+export { proposerMetropole, communesMetropole, communesVoisinesDeNom };
+
 export const zoneHlm = (code, F) => (/^75/.test(code) || F.lim.includes(code) ? "paris" : "idf");
 
 // Texte joint à la question envoyée au modèle : tout ce que le site publie sur la commune, déjà calculé.

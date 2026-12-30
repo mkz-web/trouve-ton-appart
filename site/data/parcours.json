@@ -2,10 +2,10 @@
   {
     "slug": "etudiant",
     "nav": "Étudiant & jeune actif",
-    "title": "Logement étudiant en Île-de-France : le parcours complet",
-    "metaDescription": "CROUS, résidences, colocation, aides CAF, Visale : le parcours logement des étudiants et jeunes actifs en Île-de-France, dans le bon ordre.",
-    "h1": "Étudiant ou jeune actif : votre parcours logement en Île-de-France",
-    "intro": "Le logement étudiant francilien est éclaté entre le CROUS, les résidences privées, la colocation et le parc classique, et les aides entre la CAF et Action Logement. Voici le parcours dans le bon ordre : sécuriser son garant, activer les aides, puis chercher au bon endroit.",
+    "title": "Logement étudiant : garant, aides et CROUS, le parcours complet",
+    "metaDescription": "CROUS, résidences, colocation, aides CAF, Visale : le parcours logement des étudiants et des jeunes actifs, partout en France, dans le bon ordre.",
+    "h1": "Étudiant ou jeune actif : votre parcours logement",
+    "intro": "Le logement étudiant est éclaté entre le CROUS, les résidences privées, la colocation et le parc classique, et les aides entre la CAF et Action Logement. Voici le parcours dans le bon ordre : sécuriser son garant, activer les aides, puis chercher au bon endroit.",
     "etapes": [
       {
         "titre": "1. Sécurisez votre dossier avant de chercher",
@@ -28,19 +28,19 @@
   {
     "slug": "logement-social",
     "nav": "Logement social & situations spécifiques",
-    "title": "Logement social en Île-de-France : parcours et bons guichets",
-    "metaDescription": "Demande HLM, logement intermédiaire, logement adapté PMR et seniors, hébergement d'urgence : les bons guichets en Île-de-France, expliqués simplement.",
+    "title": "Logement social : le parcours et les bons guichets",
+    "metaDescription": "Demande HLM, logement intermédiaire, logement adapté PMR et seniors, hébergement d'urgence : les bons guichets, partout en France, expliqués simplement.",
     "h1": "Logement social et situations spécifiques : trouver le bon guichet",
-    "intro": "Le parcours du logement social francilien est le plus opaque de tous : guichets multiples, critères complexes, délais longs. Et pour les besoins spécifiques (accessibilité PMR, seniors, urgence), les filtres n'existent tout simplement pas sur les sites classiques. On remet de l'ordre.",
+    "intro": "Le parcours du logement social est le plus opaque de tous : guichets multiples, critères complexes, délais longs. Et pour les besoins spécifiques (accessibilité PMR, seniors, urgence), les filtres n'existent tout simplement pas sur les sites classiques. On remet de l'ordre.",
     "etapes": [
       {
         "titre": "1. Vérifiez vos plafonds, puis déposez et renouvelez votre demande unique",
-        "texte": "Première condition d'accès : passer sous les plafonds de ressources, qui dépendent de la composition du foyer et de la commune. Ensuite, une seule demande en ligne vous ouvre tous les bailleurs d'Île-de-France. Le piège mortel : oublier le renouvellement annuel, qui efface toute votre ancienneté.",
+        "texte": "Première condition d'accès : passer sous les plafonds de ressources, qui dépendent de la composition du foyer et de la commune. Ensuite, un seul dossier en ligne vous ouvre tous les bailleurs d'un département, et ceux de toute la région en Île-de-France. Le piège mortel : oublier le renouvellement annuel, qui efface toute votre ancienneté.",
         "guides": ["plafond-ressources-logement-social", "demande-logement-social"]
       },
       {
         "titre": "2. Activez les canaux parallèles",
-        "texte": "Salarié du privé ? Le contingent Action Logement (AL'in) est souvent plus rapide. Agent public ? La bourse Balae et les aides de votre versant existent. Au-dessus des plafonds HLM ? Le logement intermédiaire (in'li, CDC Habitat) est fait pour vous, avec candidature directe. Et si votre projet est d'acheter, le bail réel solidaire dissocie le logement du terrain et abaisse d'autant le prix d'entrée.",
+        "texte": "Salarié du privé ? Le contingent Action Logement (AL'in) est souvent plus rapide. Agent public ? Les aides de votre versant existent, et la bourse Balae en Île-de-France. Au-dessus des plafonds HLM ? Le logement intermédiaire (in'li, CDC Habitat) est fait pour vous, avec candidature directe. Et si votre projet est d'acheter, le bail réel solidaire dissocie le logement du terrain et abaisse d'autant le prix d'entrée.",
         "guides": ["demande-logement-social", "logement-intermediaire", "logement-fonctionnaire", "bail-reel-solidaire"]
       },
       {
@@ -59,14 +59,14 @@
   {
     "slug": "mobilite",
     "nav": "Mobilité pro & expat",
-    "title": "Mobilité pro, expat : se loger 1 à 18 mois en Île-de-France",
-    "metaDescription": "Mission, mutation, stage, expatriation : meublé, bail mobilité, coliving et garanties pour se loger en Île-de-France sans se faire piéger.",
-    "h1": "Mobilité pro, expat : se loger de 1 à 18 mois en Île-de-France",
-    "intro": "Mission de 6 mois, mutation, VIE de retour, installation en France : le meublé francilien est cher, l'offre éclatée entre plateformes premium, et les arnaques à la réservation à distance bien réelles. Le parcours malin : bon contrat, bonne garantie, bonnes sources.",
+    "title": "Mobilité pro, expat : se loger de 1 à 18 mois en France",
+    "metaDescription": "Mission, mutation, stage, expatriation : meublé, bail mobilité, coliving et garanties pour se loger partout en France sans se faire piéger.",
+    "h1": "Mobilité pro, expat : se loger de 1 à 18 mois en France",
+    "intro": "Mission de 6 mois, mutation, VIE de retour, installation en France : le meublé est cher dans les grandes villes, l'offre éclatée entre plateformes premium, et les arnaques à la réservation à distance bien réelles. Le parcours malin : bon contrat, bonne garantie, bonnes sources.",
     "etapes": [
       {
         "titre": "1. Choisissez le bon contrat",
-        "texte": "Pour 1 à 10 mois : le bail mobilité (sans dépôt de garantie, préavis 1 mois) est presque toujours le meilleur choix. Au-delà : bail meublé classique d'un an. Dans tous les cas, vérifiez l'encadrement des loyers avant de signer.",
+        "texte": "Pour 1 à 10 mois : le bail mobilité (sans dépôt de garantie, préavis 1 mois) est presque toujours le meilleur choix. Au-delà : bail meublé classique d'un an. Dans les villes où les loyers sont encadrés (Paris, Lyon, Lille ou Bordeaux par exemple), vérifiez le plafond avant de signer.",
         "guides": ["bail-mobilite", "encadrement-des-loyers-paris"]
       },
       {

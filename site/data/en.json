@@ -1,22 +1,22 @@
 {
   "home": {
-    "title": "Renting in Paris: housing guide in English | Trouve Ton Appart",
-    "metaDescription": "How renting works in Paris and Île-de-France: free state guarantor (Visale), certified rental file, mobility lease and rent control, in plain English.",
-    "h1": "Renting in Paris and Île-de-France, explained in English",
+    "title": "Renting in Paris and across France: housing guide in English",
+    "metaDescription": "How renting works in Paris and the rest of France: free state guarantor (Visale), certified rental file, mobility lease and rent control, in plain English.",
+    "h1": "Renting in Paris and across France, explained in English",
     "lead": "France's rental system runs on schemes that even locals struggle with: guarantors, certified files, rent caps, short furnished leases. We explain the ones that matter for internationals, in plain English, and we link only to the official platforms. Free, no signup, no tracking without your consent.",
     "steps": [
-      { "h3": "Secure a guarantor first", "text": "In Paris, landlords almost always demand solid guarantees before they consider an application. The state-backed Visale guarantee solves this for free, before you start viewing apartments." },
+      { "h3": "Secure a guarantor first", "text": "In Paris and other large cities, landlords almost always demand solid guarantees before they consider an application. The state-backed Visale guarantee solves this for free, before you start viewing apartments." },
       { "h3": "Prepare a certified file", "text": "DossierFacile, a free public service, verifies and watermarks your documents and gives you one shareable link. Your application reads in seconds while others are still gathering paperwork." },
       { "h3": "Apply at the source", "text": "We publish no listings. Every guide points to the official platform where things actually happen: visale.fr, dossierfacile.logement.gouv.fr, the City of Paris reference-rent grids." }
     ],
-    "frenchSite": "This English section covers the essentials for internationals. The full site is in French: 19 practical guides, a 2-minute housing diagnostic, a social-housing eligibility simulator, a Paris rent checker, and open-data directories covering social housing, student residences and waiting times across all of Île-de-France.",
+    "frenchSite": "This English section covers the essentials for internationals. The full site is in French: 21 practical guides (three of them specific to Paris or its region), a 2-minute housing diagnostic and a social-housing eligibility simulator for all of mainland France, a Paris rent checker, and open-data directories covering social housing, student residences and waiting times in Île-de-France, the Paris region.",
     "about": "Trouve Ton Appart is an independent orientation service published by MKZ SAS. We are not an agency and we sell nothing: we point each profile to the right official scheme, with sources and dates. Our data pages are built on French public open data."
   },
   "hub": {
-    "title": "Guides in English: renting in Paris and Île-de-France",
-    "metaDescription": "Five practical guides in English to rent in Paris: Visale guarantor, DossierFacile, mobility lease, guarantor options and Paris rent control.",
+    "title": "Guides in English: renting in Paris and across France",
+    "metaDescription": "Five practical guides in English to rent in France: Visale guarantor, DossierFacile, mobility lease, guarantor options and Paris rent control.",
     "h1": "Guides in English",
-    "lead": "Five practical guides covering what internationals actually need to rent in Paris and Île-de-France: a free state guarantor, a certified application file, the short furnished lease and the legal rent caps. Each one links to the official source that counts."
+    "lead": "Five practical guides covering what internationals actually need to rent in Paris and across France: a free state guarantor, a certified application file, the short furnished lease and the legal rent caps. Each one links to the official source that counts."
   },
   "guides": [
     {
@@ -30,15 +30,15 @@
       "suite": ["guarantor-in-france", "dossierfacile", "mobility-lease"],
       "parcours": ["etudiant", "mobilite"],
       "title": "Visale: France's free rent guarantor, explained in English",
-      "metaDescription": "No guarantor in France? Visale stands as your rent guarantor for free. Who qualifies, how to apply on visale.fr, and the rent caps in Paris.",
+      "metaDescription": "No guarantor in France? Visale stands as your rent guarantor for free. Who qualifies, how to apply on visale.fr, and the rent caps in Paris and elsewhere.",
       "h1": "Visale: the free rent guarantor for renting in France",
-      "intro": "No guarantor in France? The Visale guarantee from Action Logement acts as your rent guarantor, for free. It is the single most powerful way to unlock a rental application, especially in Paris, where landlords almost always demand solid security, and where most internationals have no guarantor based in France.",
+      "intro": "No guarantor in France? The Visale guarantee from Action Logement acts as your rent guarantor, for free. It is the single most powerful way to unlock a rental application, especially in Paris and other large cities, where landlords almost always demand solid security, and where most internationals have no guarantor based in France.",
       "sections": [
         {
           "h2": "What is the Visale guarantee?",
           "paragraphs": [
             "Visale is a free rental guarantee granted by Action Logement, the body financed by contributions from French companies. Concretely, if you stop paying your rent, Action Logement compensates the landlord (unpaid rent and charges, up to 36 months of unpaid rent during the first 3 years of the lease in the private market, and up to 9 months net of housing benefits in social housing), then arranges a repayment plan with you. Beyond the first 3 years of the lease, a new application is needed to stay covered.",
-            "For the landlord, it is security equal to, and often better than, a family guarantor. More and more landlords in the Paris region accept it, and some rental platforms even require it by default."
+            "For the landlord, it is security equal to, and often better than, a family guarantor. More and more landlords accept it, and some rental platforms even require it by default."
           ]
         },
         {
@@ -50,7 +50,7 @@
             "International students and researchers on mobility programmes, subject to residence-permit conditions."
           ],
           "paragraphs": [
-            "The home must be your main residence, located in France, and the rent including charges must not exceed a cap that depends on the commune: up to €1,940 in Île-de-France, €1,575 or €1,365 elsewhere in France (Service-public.fr, January 2026). Check the exact cap for your commune on the official visale.fr simulator before you apply."
+            "The home must be your main residence, located in France, and the rent including charges must not exceed a cap that depends on the commune: up to €1,940 in Île-de-France, €1,575 or €1,365 elsewhere in France (Service-public.fr, January 2026). Students and work-study trainees under 30 with no proof of income are covered up to €1,000 in Île-de-France, and €840 or €680 elsewhere. Check the exact cap for your commune on the official visale.fr simulator before you apply."
           ]
         },
         {
@@ -100,8 +100,8 @@
           "a": "Yes, subject to residence conditions: anyone aged 18 to 30 qualifies under the general rules, and international students and researchers on mobility programmes qualify subject to their residence permit. The application is filed online on visale.fr."
         },
         {
-          "q": "What is the Visale rent cap in Paris?",
-          "a": "The cap depends on the commune. In Île-de-France, Visale can cover a rent of up to €1,940 including charges, depending on your situation and resources (€1,000 for a student or work-study trainee with no proof of income). The official visale.fr simulator gives the exact cap for your commune."
+          "q": "What is the Visale rent cap in Paris and elsewhere?",
+          "a": "The cap depends on the commune. In Île-de-France, Visale can cover a rent of up to €1,940 including charges, depending on your situation and resources (€1,000 for a student or work-study trainee under 30 with no proof of income). Elsewhere, the maximum is €1,575 or €1,365 depending on the commune (€840 or €680 with no proof of income). The official visale.fr simulator gives the exact cap for your commune."
         },
         {
           "q": "How long does it take to get a Visale visa?",
@@ -130,7 +130,7 @@
       "title": "Guarantor in France: 4 solutions when you don't have one",
       "metaDescription": "No guarantor in France? Compare the free Visale guarantee, paid guarantor services and bank guarantees, and learn how to strengthen your application.",
       "h1": "Guarantor in France: your options when you don't have one",
-      "intro": "In Paris and Île-de-France, a rental application without a guarantor starts with a serious handicap, and a guarantor living abroad is often refused in practice. Good news: a French family guarantor is no longer the only option. Here are the solutions, from the cheapest to the most expensive.",
+      "intro": "Where demand is high, in Paris as in other large French cities, a rental application without a guarantor starts with a serious handicap, and a guarantor living abroad is often refused in practice. Good news: a French family guarantor is no longer the only option. Here are the solutions, from the cheapest to the most expensive.",
       "sections": [
         {
           "h2": "Option 1: Visale, the free public guarantee, always first",
@@ -175,7 +175,7 @@
           "bullets": [
             "Build a complete file with [DossierFacile](/en/guides/dossierfacile/), the free public service: certified documents, tamper-proof watermark, one shareable link. Agencies love it.",
             "Request your Visale visa or your guarantor certificate BEFORE the viewings: a pre-validated application goes to the front of the queue.",
-            "Never pay to visit a property, and never send money to the landlord or agency before the lease is signed: that is the most common rental scam in the Paris region."
+            "Never pay to visit a property, and never send money to the landlord or agency before the lease is signed: that is a very common rental scam."
           ]
         }
       ],
@@ -208,7 +208,7 @@
       "tldr": [
         "DossierFacile, the free public service run by the French Ministry of Housing, turns a tenant's supporting documents into a certified, watermarked rental file.",
         "DossierFacile verifies your file within 72 working hours at most, often faster, and every document is watermarked for rental use only.",
-        "Create your account on dossierfacile.logement.gouv.fr, upload your documents, then share the unique link to your certified file in every application."
+        "The service, suspended on 16 December 2026, plans to reopen on 7 January 2027; after that, it all happens online: create an account, upload your documents, share the link to your file."
       ],
       "frSlug": "dossierfacile",
       "suite": ["visale-guarantee", "guarantor-in-france", "mobility-lease"],
@@ -216,7 +216,7 @@
       "title": "DossierFacile: France's certified rental file, in English",
       "metaDescription": "DossierFacile certifies your French rental application for free: verified documents, anti-fraud watermark, one shareable link. How it works, in English.",
       "h1": "DossierFacile: the state-certified rental file landlords trust",
-      "intro": "In Paris, a listing attracts dozens of applications within hours. DossierFacile, the free public service run by the French Ministry of Housing, turns your supporting documents into a verified, watermarked digital file you share with a single link. Combined with a Visale guarantor, it is the other half of an application that goes to the top of the pile.",
+      "intro": "Where housing is scarce, a listing quickly attracts many applications. DossierFacile, the free public service run by the French Ministry of Housing, turns your supporting documents into a verified, watermarked digital file you share with a single link. Combined with a Visale guarantor, it is the other half of an application that goes to the top of the pile. Please note: the service was suspended on 16 December 2026 as a security measure and plans to reopen on 7 January 2027. While it is closed, links already shared no longer open: send your documents directly to the landlord or agency after adding a watermark, for example with the free public service filigrane.beta.gouv.fr (in French).",
       "sections": [
         {
           "h2": "What is DossierFacile?",
@@ -250,10 +250,10 @@
           ]
         },
         {
-          "h2": "Why it changes your applications, especially in the Paris region",
+          "h2": "Why it changes your applications, especially in large cities",
           "paragraphs": [
-            "Paris agencies and landlords sort through piles of files: a state-certified file reads in a few seconds, with no missing document and no doubt about authenticity. Several agency networks now recommend it, or even require it.",
-            "The winning combination in Île-de-France: DossierFacile for the file, [Visale](/en/guides/visale-guarantee/) for the guarantee. Both are free, both are public, and both can be ready before your first viewing. Your application arrives complete while the others are still gathering paperwork."
+            "Where demand is high, agencies and landlords sort through piles of files: a state-certified file reads in a few seconds, with no missing document and no doubt about authenticity. Several agency networks now recommend it, or even require it.",
+            "The winning combination: DossierFacile for the file, [Visale](/en/guides/visale-guarantee/) for the guarantee. Both are free, both are public, and both can be ready before your first viewing. Your application arrives complete while the others are still gathering paperwork."
           ]
         }
       ],
@@ -320,13 +320,13 @@
             "Duration of 1 to 10 months, adjustable once by amendment but never beyond 10 months in total, because the contract is not renewable. To stay longer, you have to switch to a standard furnished lease (1 year, or 9 months for students).",
             "No security deposit (dépôt de garantie) can be required: that is the law. The landlord may however ask for a guarantee, and that is where [Visale](/en/guides/visale-guarantee/) comes in: it covers this lease with no age condition.",
             "Tenant's notice: 1 month, at any time. The landlord cannot terminate the lease before its end.",
-            "In Paris and in some towns of the Greater Paris area, rent control also applies to mobility leases: [check the maximum reference rent](/en/guides/paris-rent-control/) of your neighbourhood before signing."
+            "Where rents are capped, the cap also applies to mobility leases: check the maximum reference rent before signing. That is the case in [Paris](/en/guides/paris-rent-control/), Est Ensemble and Plaine Commune (just outside Paris), Lyon and Villeurbanne, Lille, Bordeaux, Montpellier, part of the Grenoble area and 24 towns in the French Basque Country (Service-public.fr, November 2026)."
           ]
         },
         {
-          "h2": "Where to find a mobility lease in Île-de-France",
+          "h2": "Where to find a mobility lease",
           "paragraphs": [
-            "Supply is concentrated among furnished-rental specialists (Lodgis, Paris Attitude, medium-term rental platforms) and is growing fast among coliving and residence operators. Furnished rents in Paris are high (around €38 per m² on average): widening your search to well-connected inner suburbs changes the budget radically.",
+            "Supply is concentrated among furnished-rental specialists (Lodgis and Paris Attitude in Paris, medium-term rental platforms elsewhere) and is growing fast among coliving and residence operators. Furnished rents in Paris are high (around €38 per m² on average): widening your search to well-connected inner suburbs changes the budget radically. In other large cities, look in the same way at towns linked by metro, tram or train.",
             "Good to know: since 2025, in certain employment-oriented residences (résidences à vocation d'emploi), the duration can be extended up to 18 months, useful for long assignments."
           ]
         }
@@ -341,8 +341,8 @@
           "a": "No, the law prohibits it. A guarantee can however be required: a personal guarantor or Visale."
         },
         {
-          "q": "Does Paris rent control apply to the mobility lease?",
-          "a": "Yes. In Paris and in the other areas applying rent control, the rent of a mobility lease must stay within the maximum reference rent of the zone."
+          "q": "Does rent control apply to the mobility lease?",
+          "a": "Yes, where rent control exists: Paris, Est Ensemble, Plaine Commune, Lyon and Villeurbanne, Lille, Bordeaux, Montpellier, part of the Grenoble area and 24 towns in the French Basque Country. The rent of a mobility lease must stay within the maximum reference rent of the zone."
         },
         {
           "q": "Which housing benefits can I receive with a mobility lease?",
@@ -356,7 +356,8 @@
       "sourcesOfficielles": [
         { "label": "The mobility lease on Service-public.fr (in French)", "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F34759" },
         { "label": "Rent control on Paris.fr (in French)", "url": "https://www.paris.fr/pages/l-encadrement-des-loyers-parisiens-en-vigueur-le-1er-aout-2712" },
-        { "label": "New lease templates from 1 October 2026, on Service-public.fr (in French)", "url": "https://www.service-public.gouv.fr/particuliers/actualites/A19067" }
+        { "label": "New lease templates from 1 October 2026, on Service-public.fr (in French)", "url": "https://www.service-public.gouv.fr/particuliers/actualites/A19067" },
+        { "label": "Rent control: the areas concerned, on Service-public.fr (in French)", "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1314" }
       ]
     },
     {
@@ -407,7 +408,7 @@
             "The ADIL of Paris, the free housing-law advice centre, can guide you at every step."
           ],
           "paragraphs": [
-            "Note: rent control also exists elsewhere in Île-de-France, notably in the Est Ensemble and Plaine Commune areas, just north and east of Paris. That five-minute check is worth doing beyond the ring road too."
+            "Note: rent control also exists outside Paris: in the Est Ensemble and Plaine Commune areas, just north and east of the city, in Lyon and Villeurbanne, Lille, Bordeaux, Montpellier, part of the Grenoble area and 24 towns in the French Basque Country. Each area has its own grid: the [Service-public page](https://www.service-public.gouv.fr/particuliers/vosdroits/F1314) (in French) links to each one."
           ]
         }
       ],
@@ -426,7 +427,7 @@
         },
         {
           "q": "Does rent control exist outside Paris?",
-          "a": "Yes, notably in the Est Ensemble and Plaine Commune areas in Seine-Saint-Denis. Each area has its own reference rents: check the local simulator."
+          "a": "Yes: Est Ensemble and Plaine Commune in Seine-Saint-Denis, Lyon and Villeurbanne, Lille, Bordeaux, Montpellier, part of the Grenoble area and 24 towns in the French Basque Country. Each area has its own reference rents: check the local simulator."
         }
       ],
       "sourcesOfficielles": [
