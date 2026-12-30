@@ -2401,6 +2401,8 @@ const coordonneesDe = (jeu, id, r) => { const cle = `${jeu}:${id}`; if (!MAPS_EX
 // Numéros cliquables sur téléphone (LIE-06, 24/11/2026) : chaque numéro français complet
 // devient un lien tel:, y compris dans « 01 40 51 37 61 / 63 » ; le reste demeure en texte.
 const telLien = (t) => esc(t).replace(/(?<!\d)0[1-9](?:[ .]?\d{2}){4}(?!\d)/g, (n) => `<a href="tel:+33${n.replace(/\D/g, '').slice(1)}">${n}</a>`);
+// Même règle pour les adresses mail : la source en met parfois deux dans le même champ, avec leur libellé (« Vieux Pozzo 1 : … - Vieux Pozzo 2 : … »).
+const mailLien = (t) => esc(String(t).replace(/\s+/g, ' ').trim()).replace(/ :/g, '&nbsp;:').replace(/[\p{L}\d._+-]+@[\w-]+(?:\.[\w-]+)+/gu, (m) => `<a href="mailto:${m}">${m}</a>`);
 // Deux établissements FINESS d'un même département portent parfois le même nom
 // (trois « FJT - Résidence Sociale » à Clichy) : leur titre prend l'adresse, sans
 // rien inventer, pour qu'on les distingue (CON-04, 24/11/2026).
@@ -2445,7 +2447,7 @@ if (CROUS) {
     renderItem: (r) => `<li class="dir-item" id="r-${r.id}">
   <h3>${esc(r.nom)}</h3>
   <p class="dir-addr">${esc(r.adresse)}${mapsLink(r.adresse, placeIdDe('crous', r.id), coordonneesDe('crous', r.id, r))}</p>
-  ${(r.tel || r.mail) ? `<p class="dir-meta">${[r.tel && telLien(r.tel), r.mail && `<a href="mailto:${esc(r.mail)}">${esc(r.mail)}</a>`].filter(Boolean).join(' · ')}</p>` : ''}
+  ${(r.tel || r.mail) ? `<p class="dir-meta">${[r.tel && telLien(r.tel), r.mail && mailLien(r.mail)].filter(Boolean).join(' · ')}</p>` : ''}
   ${r.services.length ? `<p class="dir-tags">${r.services.map(s => `<span>${esc(s)}</span>`).join('')}</p>` : ''}
   <p class="dir-links"><a href="https://trouverunlogement.lescrous.fr/" rel="noopener" target="_blank">Demander un logement</a>${r.url ? ` · <a href="${esc(safeUrl(r.url))}" rel="noopener" target="_blank">site du CROUS</a>` : ''}</p>
 </li>`,

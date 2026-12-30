@@ -76,7 +76,7 @@
     "libelle": "Logement locatif intermédiaire (LLI)",
     "note": "Le LLI n'a pas de grille propre : l'article 279-0 bis A du CGI renvoie aux plafonds du dispositif d'investissement locatif intermédiaire (article 2 terdecies D de l'annexe III au CGI). Les ressources s'apprécient à la DATE DE SIGNATURE DU BAIL.",
     "zones": [
-      { "id": "Abis", "label": "Zone A bis (Paris et 97 communes d'Île-de-France)" },
+      { "id": "Abis", "label": "Zone A bis (Paris et 98 communes d'Île-de-France)" },
       { "id": "A", "label": "Zone A (reste de l'agglomération parisienne)" },
       { "id": "B1", "label": "Zone B1 (grande couronne moins tendue)" }
     ],
