@@ -1,13 +1,14 @@
 {
  "_meta": {
   "dataset": "fjt",
-  "collectedAt": "2026-06-11T01:56:50.921Z",
+  "collectedAt": "2026-12-30T10:01:59.419Z",
   "recordCount": 141,
-  "source": "FINESS : extraction des établissements, catégorie 257 (Foyer de jeunes travailleurs)",
-  "sourceUrl": "https://www.data.gouv.fr/fr/datasets/r/98f3161f-79ff-4f16-8f6a-6d571a80fea2",
+  "source": "FINESS : établissements ouverts, catégorie 257 (Foyer de jeunes travailleurs)",
+  "sourceUrl": "https://static.data.gouv.fr/resources/finess-structures-1/20261201-032442/finess-structures-mensuel-202611.json.gz",
   "portal": "data.gouv.fr",
-  "license": "Licence Ouverte / Open Licence (Etalab)",
-  "attribution": "Source : FINESS, ministère des Solidarités et de la Santé / ANS, via data.gouv.fr (Licence Ouverte)"
+  "license": "Licence Ouverte / Open Licence v2.0 (Etalab)",
+  "attribution": "Source : FINESS, Agence du numérique en santé, via data.gouv.fr (Licence Ouverte)",
+  "millesime": "2026-11"
  },
  "records": [
   {
@@ -18,7 +19,7 @@
    "commune": "Paris",
    "dep": "75",
    "tel": "01 40 39 00 17",
-   "ouverture": "2011",
+   "ouverture": "2009",
    "lat": 48.862054,
    "lon": 2.342724
   },
@@ -35,18 +36,6 @@
    "lon": 2.346831
   },
   {
-   "finess": "750805137",
-   "nom": "FJT  la Vigie",
-   "adresse": "7 rue Poulletier",
-   "cp": "75004",
-   "commune": "Paris",
-   "dep": "75",
-   "tel": "01 46 33 33 98",
-   "ouverture": "1970",
-   "lat": 48.851562,
-   "lon": 2.358259
-  },
-  {
    "finess": "750057002",
    "nom": "FJT- Rs Paris 04 - Celestins",
    "adresse": "30 quai des Celestins",
@@ -56,7 +45,7 @@
    "tel": "01 44 61 97 25",
    "ouverture": "2014",
    "lat": 48.852737,
-   "lon": 2.359736
+   "lon": 2.359737
   },
   {
    "finess": "750712044",
@@ -80,7 +69,7 @@
    "tel": "01 53 63 11 20",
    "ouverture": "1907",
    "lat": 48.849112,
-   "lon": 2.322071
+   "lon": 2.322072
   },
   {
    "finess": "750721060",
@@ -92,7 +81,7 @@
    "tel": "01 43 17 31 40",
    "ouverture": "1972",
    "lat": 48.859907,
-   "lon": 2.304661
+   "lon": 2.304662
   },
   {
    "finess": "750064826",
@@ -102,7 +91,7 @@
    "commune": "Paris",
    "dep": "75",
    "tel": "01 45 62 55 10",
-   "ouverture": "2019",
+   "ouverture": "2017",
    "lat": 48.875505,
    "lon": 2.305498
   },
@@ -126,14 +115,14 @@
    "commune": "Paris",
    "dep": "75",
    "tel": "01 45 83 17 60",
-   "ouverture": "2010",
+   "ouverture": "2009",
    "lat": 48.87684,
    "lon": 2.334013
   },
   {
    "finess": "750711285",
    "nom": "FJT Jeune Cordee",
-   "adresse": "25 rue de Maubeuge",
+   "adresse": "25 C rue de Maubeuge",
    "cp": "75009",
    "commune": "Paris",
    "dep": "75",
@@ -169,14 +158,26 @@
   {
    "finess": "750044794",
    "nom": "FJT - Rs Paris 11 - Sedaine",
-   "adresse": "35 rue Sedaine",
+   "adresse": "35 bis rue Sedaine",
    "cp": "75011",
    "commune": "Paris",
    "dep": "75",
    "tel": "01 43 42 10 22",
-   "ouverture": "2009",
+   "ouverture": "2008",
    "lat": 48.856793,
    "lon": 2.374138
+  },
+  {
+   "finess": "750043978",
+   "nom": "FJT - Rs Paris 11 - St-Sebastien",
+   "adresse": "13 bis passage Saint Sebastien",
+   "cp": "75011",
+   "commune": "Paris",
+   "dep": "75",
+   "tel": "01 56 98 08 61",
+   "ouverture": "2003",
+   "lat": 48.862037,
+   "lon": 2.370437
   },
   {
    "finess": "750051617",
@@ -186,9 +187,9 @@
    "commune": "Paris",
    "dep": "75",
    "tel": "01 44 61 97 26",
-   "ouverture": "2004",
+   "ouverture": "2003",
    "lat": 48.864036,
-   "lon": 2.372515
+   "lon": 2.372514
   },
   {
    "finess": "750078800",
@@ -210,7 +211,7 @@
    "commune": "Paris",
    "dep": "75",
    "tel": "01 43 45 07 03",
-   "ouverture": "2007",
+   "ouverture": "2006",
    "lat": 48.84826,
    "lon": 2.378604
   },
@@ -222,9 +223,9 @@
    "commune": "Paris",
    "dep": "75",
    "tel": "01 80 48 01 80",
-   "ouverture": "2011",
+   "ouverture": "2010",
    "lat": 48.84783,
-   "lon": 2.389703
+   "lon": 2.389702
   },
   {
    "finess": "750074437",
@@ -234,13 +235,13 @@
    "commune": "Paris",
    "dep": "75",
    "tel": "01 43 45 65 95",
-   "ouverture": "2023",
+   "ouverture": "1974",
    "lat": 48.842663,
    "lon": 2.397189
   },
   {
    "finess": "750060451",
-   "nom": "FJT - Résidence LEtape Massena",
+   "nom": "FJT - Résidence l'Etape Massena",
    "adresse": "1517 rue Reine Nicole Lepaute",
    "cp": "75013",
    "commune": "Paris",
@@ -284,7 +285,7 @@
    "tel": "01 45 83 64 85",
    "ouverture": "2004",
    "lat": 48.822358,
-   "lon": 2.363643
+   "lon": 2.363642
   },
   {
    "finess": "750710402",
@@ -308,7 +309,7 @@
    "tel": "01 44 16 22 22",
    "ouverture": "1972",
    "lat": 48.826401,
-   "lon": 2.343192
+   "lon": 2.343193
   },
   {
    "finess": "750074486",
@@ -318,9 +319,9 @@
    "commune": "Paris",
    "dep": "75",
    "tel": "01 80 48 26 43",
-   "ouverture": "2024",
+   "ouverture": "2017",
    "lat": 48.825574,
-   "lon": 2.374942
+   "lon": 2.374941
   },
   {
    "finess": "750077356",
@@ -344,7 +345,7 @@
    "tel": "01 45 43 21 56",
    "ouverture": "1971",
    "lat": 48.831917,
-   "lon": 2.320365
+   "lon": 2.320364
   },
   {
    "finess": "750710915",
@@ -356,7 +357,7 @@
    "tel": "01 44 16 89 00",
    "ouverture": "1968",
    "lat": 48.830597,
-   "lon": 2.341123
+   "lon": 2.341124
   },
   {
    "finess": "750072175",
@@ -373,14 +374,14 @@
   {
    "finess": "750003030",
    "nom": "FJT Pierre Olivaint",
-   "adresse": "5 avenue Sainte Eugenie",
+   "adresse": "5 bis avenue Sainte Eugenie",
    "cp": "75015",
    "commune": "Paris",
    "dep": "75",
    "tel": "01 53 68 11 11",
-   "ouverture": "1995",
-   "lat": 48.835372,
-   "lon": 2.2981
+   "ouverture": "1994",
+   "lat": 48.83532,
+   "lon": 2.298082
   },
   {
    "finess": "750712309",
@@ -392,7 +393,7 @@
    "tel": "01 56 80 15 15",
    "ouverture": "1973",
    "lat": 48.838716,
-   "lon": 2.313737
+   "lon": 2.313738
   },
   {
    "finess": "750805921",
@@ -438,7 +439,7 @@
    "commune": "Paris",
    "dep": "75",
    "tel": null,
-   "ouverture": "2018",
+   "ouverture": "2017",
    "lat": 48.888546,
    "lon": 2.314106
   },
@@ -450,7 +451,7 @@
    "commune": "Paris",
    "dep": "75",
    "tel": "01 47 70 00 12",
-   "ouverture": "2019",
+   "ouverture": "2017",
    "lat": 48.892963,
    "lon": 2.318256
   },
@@ -464,7 +465,7 @@
    "tel": "01 47 24 76 85",
    "ouverture": "2021",
    "lat": 48.890887,
-   "lon": 2.325849
+   "lon": 2.32585
   },
   {
    "finess": "750049835",
@@ -558,7 +559,7 @@
    "commune": "Paris",
    "dep": "75",
    "tel": "01 44 84 63 06",
-   "ouverture": "2012",
+   "ouverture": "2010",
    "lat": 48.885735,
    "lon": 2.382111
   },
@@ -570,7 +571,7 @@
    "commune": "Paris",
    "dep": "75",
    "tel": "01 42 57 87 76",
-   "ouverture": "2012",
+   "ouverture": "2006",
    "lat": 48.893312,
    "lon": 2.372856
   },
@@ -584,7 +585,7 @@
    "tel": "01 42 57 87 76",
    "ouverture": "2006",
    "lat": 48.88703,
-   "lon": 2.384632
+   "lon": 2.384633
   },
   {
    "finess": "750058018",
@@ -608,7 +609,7 @@
    "tel": "01 40 34 85 41",
    "ouverture": "2015",
    "lat": 48.888506,
-   "lon": 2.384052
+   "lon": 2.384051
   },
   {
    "finess": "750712010",
@@ -620,7 +621,7 @@
    "tel": "01 46 36 97 14",
    "ouverture": "1975",
    "lat": 48.868212,
-   "lon": 2.38861
+   "lon": 2.388611
   },
   {
    "finess": "750711137",
@@ -642,7 +643,7 @@
    "commune": "Paris",
    "dep": "75",
    "tel": "01 80 48 26 40",
-   "ouverture": "2011",
+   "ouverture": "2009",
    "lat": 48.855329,
    "lon": 2.399295
   },
@@ -654,7 +655,7 @@
    "commune": "Melun",
    "dep": "77",
    "tel": "01 60 68 24 18",
-   "ouverture": "2006",
+   "ouverture": "1964",
    "lat": 48.550682,
    "lon": 2.657853
   },
@@ -663,7 +664,7 @@
    "nom": "FJT la Passerelle Vaux le Penil",
    "adresse": "843 rue du Marechal Juin",
    "cp": "77000",
-   "commune": "Vaux le Penil",
+   "commune": "Vaux-le-Pénil",
    "dep": "77",
    "tel": "01 64 39 16 86",
    "ouverture": "1996",
@@ -687,12 +688,12 @@
    "nom": "FJT- Rs Montevrain",
    "adresse": "1 rue de Bruxelles",
    "cp": "77144",
-   "commune": "Montevrain",
+   "commune": "Montévrain",
    "dep": "77",
-   "tel": "06 61 17 99 90",
+   "tel": null,
    "ouverture": "2006",
    "lat": 48.856326,
-   "lon": 2.765356
+   "lon": 2.765355
   },
   {
    "finess": "770020840",
@@ -704,7 +705,7 @@
    "tel": "01 64 73 05 85",
    "ouverture": "2015",
    "lat": 48.84229,
-   "lon": 2.654292
+   "lon": 2.654291
   },
   {
    "finess": "770803401",
@@ -723,7 +724,7 @@
    "nom": "FJT Henri Dunant Relais Jeunes 77",
    "adresse": "37 rue Henri Dunant",
    "cp": "77400",
-   "commune": "Lagny sur Marne",
+   "commune": "Lagny-sur-Marne",
    "dep": "77",
    "tel": "01 60 07 01 18",
    "ouverture": "1962",
@@ -735,7 +736,7 @@
    "nom": "FJT Frederic Ozanam",
    "adresse": "17 avenue Blaise Pascal",
    "cp": "77420",
-   "commune": "Champs sur Marne",
+   "commune": "Champs-sur-Marne",
    "dep": "77",
    "tel": "01 85 60 08 10",
    "ouverture": "2021",
@@ -747,7 +748,7 @@
    "nom": "FJT de Senart Moissy Cramayel Relais J",
    "adresse": "81 rue de Grenade",
    "cp": "77550",
-   "commune": "Moissy Cramayel",
+   "commune": "Moissy-Cramayel",
    "dep": "77",
    "tel": "01 64 88 54 51",
    "ouverture": "2000",
@@ -757,7 +758,7 @@
   {
    "finess": "770006898",
    "nom": "FJT Résidence du Val d'Europe Serris",
-   "adresse": "18 cours du Danube",
+   "adresse": "18 bis cours du Danube",
    "cp": "77700",
    "commune": "Serris",
    "dep": "77",
@@ -795,10 +796,10 @@
    "nom": "FJT - Résidence Velizy",
    "adresse": "26 avenue de l'Europe",
    "cp": "78140",
-   "commune": "Velizy Villacoublay",
+   "commune": "Vélizy-Villacoublay",
    "dep": "78",
    "tel": "01 78 12 77 45",
-   "ouverture": "2021",
+   "ouverture": "2020",
    "lat": 48.779144,
    "lon": 2.213436
   },
@@ -807,10 +808,10 @@
    "nom": "Résidence Jt Laura Georges",
    "adresse": "7 impasse Rene Mouchotte",
    "cp": "78150",
-   "commune": "Le Chesnay Rocquencourt",
+   "commune": "Le Chesnay-Rocquencourt",
    "dep": "78",
    "tel": "01 39 43 68 79",
-   "ouverture": "2014",
+   "ouverture": "1971",
    "lat": 48.819438,
    "lon": 2.122104
   },
@@ -819,19 +820,19 @@
    "nom": "FJT Foyer Soleil Res. Jeunes des Pres",
    "adresse": "14 allée de l'Ivraie",
    "cp": "78180",
-   "commune": "Montigny le Bretonneux",
+   "commune": "Montigny-le-Bretonneux",
    "dep": "78",
    "tel": "01 30 43 06 60",
    "ouverture": "1980",
    "lat": 48.78247,
-   "lon": 2.039589
+   "lon": 2.039588
   },
   {
    "finess": "780023719",
    "nom": "FJT-Rs Montigny le Bretonneux",
    "adresse": "2 rue des Tritons",
    "cp": "78180",
-   "commune": "Montigny le Bretonneux",
+   "commune": "Montigny-le-Bretonneux",
    "dep": "78",
    "tel": "06 63 34 70 90",
    "ouverture": "2015",
@@ -841,24 +842,24 @@
   {
    "finess": "780700308",
    "nom": "FJT Résidence Alsace",
-   "adresse": "21 rue D Alsace",
+   "adresse": "21 rue d'Alsace",
    "cp": "78200",
-   "commune": "Mantes la Jolie",
+   "commune": "Mantes-la-Jolie",
    "dep": "78",
    "tel": "01 30 33 20 03",
-   "ouverture": "1996",
+   "ouverture": "1988",
    "lat": 48.991155,
-   "lon": 1.714393
+   "lon": 1.714394
   },
   {
    "finess": "780023826",
    "nom": "FJT Résidence Arnouville",
    "adresse": "3 rue d'Arnouville",
    "cp": "78200",
-   "commune": "Mantes la Jolie",
+   "commune": "Mantes-la-Jolie",
    "dep": "78",
    "tel": "01 30 33 20 03",
-   "ouverture": "2016",
+   "ouverture": "2014",
    "lat": 48.987879,
    "lon": 1.719093
   },
@@ -867,10 +868,10 @@
    "nom": "FJT-Rs Bois-d'Arcy Langlois",
    "adresse": "11 rue Jacques Tati",
    "cp": "78390",
-   "commune": "Bois D Arcy",
+   "commune": "Bois-d'Arcy",
    "dep": "78",
    "tel": "06 63 34 70 90",
-   "ouverture": "2009",
+   "ouverture": "2008",
    "lat": 48.801849,
    "lon": 2.010928
   },
@@ -879,7 +880,7 @@
    "nom": "FJT Résidence Fricotte",
    "adresse": "rue Maurice Fricotte",
    "cp": "78970",
-   "commune": "Mezieres sur Seine",
+   "commune": "Mézières-sur-Seine",
    "dep": "78",
    "tel": "01 30 33 20 03",
    "ouverture": "2019",
@@ -903,10 +904,10 @@
    "nom": "FJT - Rs Viry-Chatillon",
    "adresse": "7 rue Maurice Sabatier",
    "cp": "91170",
-   "commune": "Viry Chatillon",
+   "commune": "Viry-Châtillon",
    "dep": "91",
    "tel": "01 69 45 98 95",
-   "ouverture": "2007",
+   "ouverture": "2006",
    "lat": 48.669374,
    "lon": 2.376282
   },
@@ -915,7 +916,7 @@
    "nom": "FJT - Rs Bretigny-sur-Orge",
    "adresse": "50 rue J Rongière",
    "cp": "91220",
-   "commune": "Bretigny sur Orge",
+   "commune": "Brétigny-sur-Orge",
    "dep": "91",
    "tel": "01 78 94 10 54",
    "ouverture": "2006",
@@ -927,7 +928,7 @@
    "nom": "FJT - Rs Juvisy-sur-Orge Danton",
    "adresse": "22 rue Danton",
    "cp": "91260",
-   "commune": "Juvisy sur Orge",
+   "commune": "Juvisy-sur-Orge",
    "dep": "91",
    "tel": null,
    "ouverture": "2015",
@@ -939,7 +940,7 @@
    "nom": "FJT - Rs Juvisy-sur-Orge Kleber",
    "adresse": "1 avenue Kleber",
    "cp": "91260",
-   "commune": "Juvisy sur Orge",
+   "commune": "Juvisy-sur-Orge",
    "dep": "91",
    "tel": "01 69 45 98 95",
    "ouverture": "2005",
@@ -951,10 +952,10 @@
    "nom": "FJT - Résidence Sociale",
    "adresse": "2 allée Collette",
    "cp": "91270",
-   "commune": "Vigneux sur Seine",
+   "commune": "Vigneux-sur-Seine",
    "dep": "91",
    "tel": "01 69 00 54 44",
-   "ouverture": "2011",
+   "ouverture": "2010",
    "lat": 48.701061,
    "lon": 2.418605
   },
@@ -963,7 +964,7 @@
    "nom": "FJT - Résidence Sociale",
    "adresse": "6 rue de Grand Vaux",
    "cp": "91360",
-   "commune": "Epinay sur Orge",
+   "commune": "Épinay-sur-Orge",
    "dep": "91",
    "tel": null,
    "ouverture": "2025",
@@ -973,7 +974,7 @@
   {
    "finess": "910018837",
    "nom": "FJT - Résidence Sociale",
-   "adresse": "rue Rue des Renards",
+   "adresse": "rue des Renards",
    "cp": "91410",
    "commune": "Dourdan",
    "dep": "91",
@@ -987,10 +988,10 @@
    "nom": "FJT Cljt Bures sur Yvettes",
    "adresse": "134 route de Chartres",
    "cp": "91440",
-   "commune": "Bures sur Yvette",
+   "commune": "Bures-sur-Yvette",
    "dep": "91",
    "tel": "01 44 23 92 50",
-   "ouverture": "2021",
+   "ouverture": "2017",
    "lat": 48.690963,
    "lon": 2.158042
   },
@@ -999,7 +1000,7 @@
    "nom": "FJT - Résidence Sociale",
    "adresse": "1 avenue du Canal",
    "cp": "91700",
-   "commune": "Ste Genevieve des Bois",
+   "commune": "Sainte-Geneviève-des-Bois",
    "dep": "91",
    "tel": "07 88 46 16 23",
    "ouverture": "1997",
@@ -1019,18 +1020,6 @@
    "lon": 2.218694
   },
   {
-   "finess": "920024726",
-   "nom": "FJT - Résidence Sociale les Creas",
-   "adresse": "39 rue de Garches",
-   "cp": "92000",
-   "commune": "Nanterre",
-   "dep": "92",
-   "tel": "01 40 93 03 08",
-   "ouverture": "1999",
-   "lat": 48.878441,
-   "lon": 2.207944
-  },
-  {
    "finess": "920029899",
    "nom": "FJT - Résidence Sociale les Creas",
    "adresse": "10 rue Lebon",
@@ -1043,6 +1032,18 @@
    "lon": 2.193748
   },
   {
+   "finess": "920024726",
+   "nom": "FJT - Résidence Sociale les Creas",
+   "adresse": "39 rue de Garches",
+   "cp": "92000",
+   "commune": "Nanterre",
+   "dep": "92",
+   "tel": "01 40 93 03 08",
+   "ouverture": "1999",
+   "lat": 48.878441,
+   "lon": 2.207944
+  },
+  {
    "finess": "920028792",
    "nom": "FJT - Résidence Sociale Vallona",
    "adresse": "16 rue de l'Eglise",
@@ -1052,17 +1053,17 @@
    "tel": "01 47 24 65 65",
    "ouverture": "2013",
    "lat": 48.890618,
-   "lon": 2.196679
+   "lon": 2.196678
   },
   {
    "finess": "920025897",
    "nom": "FJT - Rs ALJT Boulogne Solferino",
    "adresse": "23 rue Solferino",
    "cp": "92100",
-   "commune": "Boulogne Billancourt",
+   "commune": "Boulogne-Billancourt",
    "dep": "92",
    "tel": "01 46 09 96 02",
-   "ouverture": "2005",
+   "ouverture": "2002",
    "lat": 48.82904,
    "lon": 2.243916
   },
@@ -1071,12 +1072,24 @@
    "nom": "FJT - Rs ALJT Boulogne Vps",
    "adresse": "155 rue du Vieux Pont de Sevres",
    "cp": "92100",
-   "commune": "Boulogne Billancourt",
+   "commune": "Boulogne-Billancourt",
    "dep": "92",
    "tel": "01 46 09 96 02",
-   "ouverture": "2004",
+   "ouverture": "2002",
    "lat": 48.831593,
    "lon": 2.242562
+  },
+  {
+   "finess": "920033099",
+   "nom": "FJT - Résidence Sociale",
+   "adresse": "71 bis rue Villeneuve",
+   "cp": "92110",
+   "commune": "Clichy",
+   "dep": "92",
+   "tel": "01 45 06 76 14",
+   "ouverture": "2017",
+   "lat": 48.906563,
+   "lon": 2.314395
   },
   {
    "finess": "920025996",
@@ -1085,8 +1098,8 @@
    "cp": "92110",
    "commune": "Clichy",
    "dep": "92",
-   "tel": "01 47 39 01 94",
-   "ouverture": "2008",
+   "tel": "01 55 46 55 46",
+   "ouverture": "2004",
    "lat": 48.898388,
    "lon": 2.302556
   },
@@ -1097,22 +1110,10 @@
    "cp": "92110",
    "commune": "Clichy",
    "dep": "92",
-   "tel": "01 47 33 91 41",
+   "tel": "01 55 46 55 46",
    "ouverture": "2015",
    "lat": 48.902413,
    "lon": 2.297874
-  },
-  {
-   "finess": "920033099",
-   "nom": "FJT - Résidence Sociale",
-   "adresse": "71 rue Villeneuve",
-   "cp": "92110",
-   "commune": "Clichy",
-   "dep": "92",
-   "tel": "01 45 06 76 14",
-   "ouverture": "2018",
-   "lat": 48.906563,
-   "lon": 2.314395
   },
   {
    "finess": "920042967",
@@ -1122,7 +1123,7 @@
    "commune": "Montrouge",
    "dep": "92",
    "tel": null,
-   "ouverture": "2024",
+   "ouverture": "2021",
    "lat": 48.81005,
    "lon": 2.317383
   },
@@ -1131,10 +1132,10 @@
    "nom": "FJT - Résidence Soc Jeune de la Plaine",
    "adresse": "6 rue Charlot",
    "cp": "92130",
-   "commune": "Issy les Moulineaux",
+   "commune": "Issy-les-Moulineaux",
    "dep": "92",
    "tel": "01 40 93 03 08",
-   "ouverture": "2011",
+   "ouverture": "2000",
    "lat": 48.827223,
    "lon": 2.268057
   },
@@ -1143,10 +1144,10 @@
    "nom": "FJT - Résidence Sociale les Moulins",
    "adresse": "216 avenue Verdun",
    "cp": "92130",
-   "commune": "Issy les Moulineaux",
+   "commune": "Issy-les-Moulineaux",
    "dep": "92",
    "tel": "01 40 93 03 08",
-   "ouverture": "2014",
+   "ouverture": "2013",
    "lat": 48.818883,
    "lon": 2.244117
   },
@@ -1176,7 +1177,7 @@
   },
   {
    "finess": "920040516",
-   "nom": "Résidence DAntony",
+   "nom": "Résidence d'Antony",
    "adresse": "7 rue Galilee",
    "cp": "92160",
    "commune": "Antony",
@@ -1184,7 +1185,7 @@
    "tel": null,
    "ouverture": "2022",
    "lat": 48.748085,
-   "lon": 2.319586
+   "lon": 2.319585
   },
   {
    "finess": "920040482",
@@ -1196,7 +1197,7 @@
    "tel": "01 58 83 86 10",
    "ouverture": "2022",
    "lat": 48.748085,
-   "lon": 2.319586
+   "lon": 2.319585
   },
   {
    "finess": "920036894",
@@ -1227,7 +1228,7 @@
    "nom": "FJT- Résidence Sociale",
    "adresse": "98 rue Jules Ferry",
    "cp": "92250",
-   "commune": "La Garenne Colombes",
+   "commune": "La Garenne-Colombes",
    "dep": "92",
    "tel": "01 45 06 76 14",
    "ouverture": "2025",
@@ -1236,10 +1237,10 @@
   },
   {
    "finess": "920040540",
-   "nom": "FJT  Esperem",
+   "nom": "FJT - Esperem",
    "adresse": "34 avenue de la Division Leclerc",
    "cp": "92310",
-   "commune": "Sevres",
+   "commune": "Sèvres",
    "dep": "92",
    "tel": "01 44 16 00 94",
    "ouverture": "2022",
@@ -1251,7 +1252,7 @@
    "nom": "FJT - Rs ALJT Sevre",
    "adresse": "20 rue Jules Hetzel",
    "cp": "92310",
-   "commune": "Sevres",
+   "commune": "Sèvres",
    "dep": "92",
    "tel": "01 78 16 11 54",
    "ouverture": "2014",
@@ -1263,7 +1264,7 @@
    "nom": "FJT - Rs Chatillon",
    "adresse": "39 avenue Marcelin Berthelot",
    "cp": "92320",
-   "commune": "Chatillon",
+   "commune": "Châtillon",
    "dep": "92",
    "tel": "01 57 21 92 03",
    "ouverture": "1960",
@@ -1275,7 +1276,7 @@
    "nom": "FJT - Résidence Sociale",
    "adresse": "4 rue Bobierre de Valliere",
    "cp": "92340",
-   "commune": "Bourg la Reine",
+   "commune": "Bourg-la-Reine",
    "dep": "92",
    "tel": "01 47 02 43 36",
    "ouverture": "1957",
@@ -1292,7 +1293,7 @@
    "tel": "01 47 09 80 60",
    "ouverture": "1964",
    "lat": 48.802882,
-   "lon": 2.18692
+   "lon": 2.186919
   },
   {
    "finess": "920711363",
@@ -1304,7 +1305,7 @@
    "tel": "01 43 33 00 65",
    "ouverture": "1974",
    "lat": 48.896155,
-   "lon": 2.24446
+   "lon": 2.244459
   },
   {
    "finess": "920028099",
@@ -1320,10 +1321,10 @@
   },
   {
    "finess": "920040532",
-   "nom": "FJT - Résidence Sociale LArsenal",
+   "nom": "FJT - Résidence Sociale l'Arsenal",
    "adresse": "4 rue Eugene Saccomano",
    "cp": "92500",
-   "commune": "Rueil Malmaison",
+   "commune": "Rueil-Malmaison",
    "dep": "92",
    "tel": "01 40 93 03 08",
    "ouverture": "2022",
@@ -1335,10 +1336,10 @@
    "nom": "FJT - Résidence Sociale",
    "adresse": "128 rue Henri Barbusse",
    "cp": "92600",
-   "commune": "Asnieres sur Seine",
+   "commune": "Asnières-sur-Seine",
    "dep": "92",
-   "tel": "01 47 33 91 41",
-   "ouverture": "2006",
+   "tel": "01 55 46 55 46",
+   "ouverture": "2004",
    "lat": 48.912897,
    "lon": 2.273576
   },
@@ -1361,22 +1362,10 @@
    "cp": "92700",
    "commune": "Colombes",
    "dep": "92",
-   "tel": "01 47 33 91 41",
+   "tel": "01 55 46 55 46",
    "ouverture": "2015",
    "lat": 48.930085,
    "lon": 2.260618
-  },
-  {
-   "finess": "920029832",
-   "nom": "FJT - Résidence Sociale l'Appart",
-   "adresse": "6 boulevard des Oiseaux",
-   "cp": "92700",
-   "commune": "Colombes",
-   "dep": "92",
-   "tel": "01 47 33 91 41",
-   "ouverture": "2015",
-   "lat": 48.924261,
-   "lon": 2.257767
   },
   {
    "finess": "920711199",
@@ -1407,7 +1396,7 @@
    "nom": "FJT - Rs Rosny la Boissiere",
    "adresse": "333 boulevard la Boissiere",
    "cp": "93110",
-   "commune": "Rosny sous Bois",
+   "commune": "Rosny-sous-Bois",
    "dep": "93",
    "tel": "06 60 52 48 54",
    "ouverture": "2010",
@@ -1443,7 +1432,7 @@
    "nom": "FJT - Rs Saint Ouen Dhalenne",
    "adresse": "74 rue Albert Dhalenne",
    "cp": "93400",
-   "commune": "St Ouen sur Seine",
+   "commune": "Saint-Ouen-sur-Seine",
    "dep": "93",
    "tel": "07 61 80 54 44",
    "ouverture": "1961",
@@ -1455,7 +1444,7 @@
    "nom": "FJT - Rs St-Ouen - les Docks",
    "adresse": "20 rue Frida Khalo",
    "cp": "93400",
-   "commune": "St Ouen sur Seine",
+   "commune": "Saint-Ouen-sur-Seine",
    "dep": "93",
    "tel": "07 61 80 54 44",
    "ouverture": "2016",
@@ -1465,12 +1454,12 @@
   {
    "finess": "930030275",
    "nom": "FJT-Résidence Sociale Jean d'Ormesson",
-   "adresse": "2 avenue General de Gaulle",
+   "adresse": "2 bis avenue General de Gaulle",
    "cp": "93410",
    "commune": "Vaujours",
    "dep": "93",
    "tel": "06 84 55 49 91",
-   "ouverture": "2020",
+   "ouverture": "2017",
    "lat": 48.942788,
    "lon": 2.568335
   },
@@ -1479,7 +1468,7 @@
    "nom": "FJT - Rs Epinay Orgement",
    "adresse": "22 rue de Strasbourg",
    "cp": "93800",
-   "commune": "Epinay sur Seine",
+   "commune": "Épinay-sur-Seine",
    "dep": "93",
    "tel": "07 57 49 39 11",
    "ouverture": "1960",
@@ -1491,7 +1480,7 @@
    "nom": "FJT- Rs Creteil",
    "adresse": "102 rue Juliette Savar",
    "cp": "94000",
-   "commune": "Creteil",
+   "commune": "Créteil",
    "dep": "94",
    "tel": "01 42 07 31 15",
    "ouverture": "1966",
@@ -1503,10 +1492,10 @@
    "nom": "FJT - Rs Villeneuve- Lagrange",
    "adresse": "1 rue Leo Lagrange",
    "cp": "94190",
-   "commune": "Villeneuve St Georges",
+   "commune": "Villeneuve-Saint-Georges",
    "dep": "94",
    "tel": "01 74 01 73 16",
-   "ouverture": "2009",
+   "ouverture": "2006",
    "lat": 48.731185,
    "lon": 2.458822
   },
@@ -1518,31 +1507,43 @@
    "commune": "Fresnes",
    "dep": "94",
    "tel": "01 46 15 35 56",
-   "ouverture": "2011",
+   "ouverture": "2008",
    "lat": 48.761808,
    "lon": 2.3223
+  },
+  {
+   "finess": "940033566",
+   "nom": "FJT ALFI Vincennes",
+   "adresse": "24 avenue Aubert",
+   "cp": "94300",
+   "commune": "Vincennes",
+   "dep": "94",
+   "tel": "06 84 77 42 58",
+   "ouverture": "2021",
+   "lat": 48.84756,
+   "lon": 2.43269
   },
   {
    "finess": "940018799",
    "nom": "FJT - Rs Vitry - Lamouroux",
    "adresse": "3 allée Pierre Lamouroux",
    "cp": "94400",
-   "commune": "Vitry sur Seine",
+   "commune": "Vitry-sur-Seine",
    "dep": "94",
    "tel": "01 43 99 15 24",
-   "ouverture": "2011",
+   "ouverture": "2008",
    "lat": 48.800169,
    "lon": 2.382052
   },
   {
    "finess": "940031396",
    "nom": "FJT Eco Campus",
-   "adresse": "4 rue des Pepinieres",
+   "adresse": "4 bis rue des Pepinieres",
    "cp": "94400",
-   "commune": "Vitry sur Seine",
+   "commune": "Vitry-sur-Seine",
    "dep": "94",
    "tel": null,
-   "ouverture": "2024",
+   "ouverture": "2020",
    "lat": 48.774121,
    "lon": 2.369304
   },
@@ -1567,15 +1568,15 @@
    "dep": "95",
    "tel": "07 57 09 57 10",
    "ouverture": "2017",
-   "lat": 49.048143,
-   "lon": 2.034112
+   "lat": 49.048173,
+   "lon": 2.034079
   },
   {
    "finess": "950029686",
    "nom": "FJT - Rs Neuville sur Oise -Gay Lussac",
    "adresse": "12 mail Gay Lussac",
    "cp": "95000",
-   "commune": "Neuville sur Oise",
+   "commune": "Neuville-sur-Oise",
    "dep": "95",
    "tel": null,
    "ouverture": "2009",
@@ -1604,7 +1605,7 @@
    "tel": "06 66 43 52 53",
    "ouverture": "1966",
    "lat": 48.94812,
-   "lon": 2.253754
+   "lon": 2.253753
   },
   {
    "finess": "950013805",
@@ -1633,7 +1634,7 @@
   {
    "finess": "950012609",
    "nom": "FJT - Rs Sarcelles Paul Valery",
-   "adresse": "10 avenue Paul Valery",
+   "adresse": "10 bis avenue Paul Valery",
    "cp": "95200",
    "commune": "Sarcelles",
    "dep": "95",
@@ -1659,7 +1660,7 @@
    "nom": "FJT - Résidence Sociale Aljevo",
    "adresse": "21 rue Gambetta",
    "cp": "95260",
-   "commune": "Beaumont sur Oise",
+   "commune": "Beaumont-sur-Oise",
    "dep": "95",
    "tel": "01 34 70 15 35",
    "ouverture": "2012",
@@ -1683,7 +1684,7 @@
    "nom": "FJT - Rs Roissy en France - Aeroport",
    "adresse": "3 avenue de Montmorency",
    "cp": "95700",
-   "commune": "Roissy en France",
+   "commune": "Roissy-en-France",
    "dep": "95",
    "tel": "06 67 29 65 61",
    "ouverture": "2008",
@@ -1700,7 +1701,7 @@
    "tel": "07 57 09 57 11",
    "ouverture": "2015",
    "lat": 49.046251,
-   "lon": 2.010072
+   "lon": 2.010073
   }
  ]
 }
