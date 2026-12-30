@@ -2,9 +2,12 @@
 /**
  * ingest.js : orchestrateur d'ingestion open data (Phase 2).
  * ------------------------------------------------------------------
- * Exécution   : node ingest.js [--force]   (--force : ignore .cache/)
+ * Exécution   : node ingest.js [--zone=idf|france] [--force]
+ *               --zone=idf (par défaut) : les jeux franciliens de data/open/
+ *               --zone=france : le reste de la métropole, dans data/open/france/
+ *               --force : ignore .cache/
  * Runtime     : Node.js >= 14 · Dépendances : AUCUNE
- * Lance les 5 ingestions et résume. Les sorties vont dans
+ * Lance les ingestions de la zone et résume. Les sorties vont dans
  * site/data/open/*.json (committées : le build Cloudflare Pages ne fait
  * AUCUN appel réseau, il régénère depuis ces snapshots).
  * ------------------------------------------------------------------
@@ -19,7 +22,8 @@ const path = require('path');
  * grille servie vient désormais de l'arrêté préfectoral, lue dans son PDF par
  * ingest-encadrement-arrete.js (URL du PDF non prédictible, donc lancement
  * manuel à chaque nouvel arrêté). */
-const SCRIPTS = ['ingest-crous.js', 'ingest-rpls.js', 'ingest-finess.js', 'ingest-tension.js', 'ingest-contours.js'];
+const SCRIPTS = ['ingest-crous.js', 'ingest-rpls.js', 'ingest-finess.js']
+  .concat(require('./lib').zoneDemandee().dossier ? ['ingest-delais-france.js'] : ['ingest-tension.js', 'ingest-contours.js']);
 
 let failed = 0;
 for (const s of SCRIPTS) {

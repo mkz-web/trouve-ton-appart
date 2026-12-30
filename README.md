@@ -45,7 +45,7 @@
 - ✅ **Trois annuaires issus des données publiques.** 157 résidences CROUS, 141 foyers de jeunes travailleurs et 430 résidences autonomie, par département (CNOUS et FINESS, collectés le 11/06/2026), plus les chiffres du parc social de 464 communes : parc RPLS, loyer médian, vacance, taux SRU, zonage ABC.
 - ✅ **Le socle SEO et GEO généré au build.** Sitemap aux dates réelles, JSON-LD (Article, FAQPage, Dataset, BreadcrumbList, ItemList, WebApplication) reparsé par script, `llms.txt` et `llms-full.txt` (370 Ko de contenu citable au 09/09/2026), `robots.txt` ouvert aux robots des IA avec directive Content-Signal, `hreflang` FR et EN, IndexNow.
 - ✅ **La vie privée par construction.** Aucun script tiers avant consentement, bandeau maison à deux boutons identiques, les trois outils masqués à la mesure d'audience (`data-clarity-mask`), CSP, HSTS et `X-Frame-Options` sur chaque page.
-- ✅ **Zéro dépendance.** 15 scripts Node natifs dans `site/`, 8 scripts d'ingestion et 2 bibliothèques maison dans `site/ingest/` : XLSX, CSV en Lambert-93, ZIP INSEE et PDF lus à la main. Rien à installer, jamais de `node_modules`.
+- ✅ **Zéro dépendance.** 15 scripts Node natifs dans `site/`, 9 scripts d'ingestion et 2 bibliothèques maison dans `site/ingest/` : XLSX, CSV en Lambert-93, ZIP INSEE et PDF lus à la main. Rien à installer, jamais de `node_modules`.
 - ✅ **Le journal des décisions.** [CLAUDE.md](CLAUDE.md) consigne les choix techniques et éditoriaux, les mesures et les pièges payés, avec leur date. C'est le premier fichier à lire avant de toucher au code. La stratégie et le suivi des partenariats vivent dans un journal privé, hors git.
 
 <p align="center">
@@ -155,7 +155,7 @@ Tous en Node natif, sans rien installer. Chaque script porte en tête sa command
 | `resoudre-lot.js` | Transforme les constats d'un rapport de veille en remplacements exacts pour l'atelier |
 | `deploy.js` | Upload direct, conservé comme plan B documentaire : le projet est déployé par git |
 
-Les 9 scripts d'ingestion de `site/ingest/` sont décrits avec leurs jeux dans le tableau des données ouvertes ; `ingest.js` enchaîne les cinq dont l'URL est prédictible, l'arrêté préfectoral se lance à la main à chaque nouvel arrêté, et `ingest-place-ids.js` (la fiche Google Maps de chaque résidence, lue par la SERP en direct de DataForSEO et jugée sur la distance aux coordonnées officielles, l'adresse et le nom) se lance à la demande, parce qu'une passe complète coûte de l'ordre de deux dollars.
+Les 10 scripts d'ingestion de `site/ingest/` sont décrits avec leurs jeux dans le tableau des données ouvertes ; `ingest.js` enchaîne les cinq dont l'URL est prédictible, l'arrêté préfectoral se lance à la main à chaque nouvel arrêté, et `ingest-place-ids.js` (la fiche Google Maps de chaque résidence, lue par la SERP en direct de DataForSEO et jugée sur la distance aux coordonnées officielles, l'adresse et le nom) se lance à la demande, parce qu'une passe complète coûte de l'ordre de deux dollars.
 
 ## Déploiement
 

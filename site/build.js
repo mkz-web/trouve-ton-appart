@@ -237,15 +237,54 @@ const SUITES_HORS_GUIDES = {
   if (rates.length) throw new Error(`Maillage interne incohérent :\n  - ${rates.join('\n  - ')}`);
 })();
 
-const DEPS_IDF = ['75', '77', '78', '91', '92', '93', '94', '95'];
-const DEP_NOMS = {
-  75: 'Paris', 77: 'Seine-et-Marne', 78: 'Yvelines', 91: 'Essonne',
-  92: 'Hauts-de-Seine', 93: 'Seine-Saint-Denis', 94: 'Val-de-Marne', 95: "Val-d'Oise",
-};
-const DEP_SLUGS = {
-  75: 'paris-75', 77: 'seine-et-marne-77', 78: 'yvelines-78', 91: 'essonne-91',
-  92: 'hauts-de-seine-92', 93: 'seine-saint-denis-93', 94: 'val-de-marne-94', 95: 'val-d-oise-95',
-};
+/* ---- Départements : une seule liste, site/data/departements.json ----
+ * `publication` y dit quels départements ont une page, famille par famille :
+ * ouvrir un département = ajouter son code à cette liste. L'Île-de-France lit
+ * les jeux de data/open/, le reste de la métropole ceux de data/open/france/ :
+ * les pages et les totaux franciliens ne changent pas quand un département
+ * s'ouvre ailleurs. TTA_ESSAI_DEPS=69:fjt,31:fjt ouvre des départements sur un
+ * build d'essai, sans toucher au fichier ; refusé sur la branche publiée. */
+const REF_DEPS = read('departements.json');
+const DEPS_IDF = REF_DEPS.departements.filter(d => d.region === '11').map(d => d.code);
+const parDep = (champ, codes) => Object.fromEntries(REF_DEPS.departements.filter(d => !codes || codes.includes(d.code)).map(d => [d.code, d[champ]]));
+const DEP_NOMS = parDep('nom');
+const DEP_SLUGS = parDep('slug');
+/* « à Paris », « dans les Yvelines »… pour des H1 naturels. */
+const DEP_PREP = parDep('prep');
+const PUBLICATION = (() => {
+  const p = JSON.parse(JSON.stringify(REF_DEPS.publication));
+  const essai = process.env.TTA_ESSAI_DEPS;
+  if (essai && process.env.CF_PAGES_BRANCH === 'main') throw new Error('TTA_ESSAI_DEPS est réservé aux builds d\'essai');
+  for (const x of (essai || '').split(',').filter(Boolean)) {
+    const [code, famille] = x.split(':');
+    if (!p[famille]) throw new Error(`TTA_ESSAI_DEPS : famille « ${famille} » inconnue`);
+    p[famille].push(code);
+  }
+  for (const f of Object.keys(p)) {
+    for (const c of p[f]) if (!DEP_NOMS[c]) throw new Error(`departements.json : ${f} publie le département « ${c} », absent de la liste`);
+    if (new Set(p[f]).size !== p[f].length) throw new Error(`departements.json : doublon dans la publication de ${f}`);
+    const manque = DEPS_IDF.filter(c => !p[f].includes(c));
+    if (manque.length) throw new Error(`departements.json : ${f} ne publie plus ${manque.join(', ')}. Une page francilienne ne se retire pas par cette liste.`);
+  }
+  return p;
+})();
+/* Un département ouvert hors d'Île-de-France sans gabarit ni donnée doit arrêter le build, jamais sortir une page vide. */
+const horsIdf = (famille) => PUBLICATION[famille].filter(c => !DEPS_IDF.includes(c));
+for (const f of ['autonomie', 'chiffres']) if (horsIdf(f).length) throw new Error(`departements.json : ${f} n'a pas encore de page hors Île-de-France (${horsIdf(f).join(', ')})`);
+/** Jeu hors Île-de-France d'une famille ouverte, sinon null. Une donnée absente arrête le build. */
+function jeuFrance(famille, fichier) {
+  const deps = horsIdf(famille);
+  if (!deps.length) return null;
+  const jeu = readOpen(`france/${fichier}`);
+  if (!jeu) throw new Error(`${famille} : ${deps.join(', ')} ouverts sans data/open/france/${fichier}.json. Lancer l'import avec --zone=france.`);
+  for (const d of deps) if (!jeu.records.some(r => r.dep === d)) throw new Error(`${famille} : aucun enregistrement pour ${d} dans data/open/france/${fichier}.json`);
+  return jeu;
+}
+const CROUS_FRANCE = jeuFrance('crous', 'crous-residences');
+const FJT_FRANCE = jeuFrance('fjt', 'fjt');
+/* Tables servies au navigateur : l'Île-de-France seule, que lisent l'Observatoire, la fenêtre d'aide et les outils. */
+const DEP_SLUGS_IDF = parDep('slug', DEPS_IDF);
+const DEP_PREP_IDF = parDep('prep', DEPS_IDF);
 const fmt = (n, dec = 0) => (n == null ? 'n.d.' : n.toLocaleString('fr-FR', { minimumFractionDigits: dec, maximumFractionDigits: dec }));
 /* Compteur animable : la valeur finale reste DANS le HTML (SEO, lecteurs
  * d'écran, no-JS) ; le JS de layout ne la rejoue que visuellement.
@@ -2039,12 +2078,6 @@ ${cats}`;
 
 /* ------------------ Pages données (Phase 2 open data) ------------------ */
 
-/* « à Paris », « dans les Yvelines »… pour des H1 naturels. */
-const DEP_PREP = {
-  75: 'à Paris', 77: 'en Seine-et-Marne', 78: 'dans les Yvelines', 91: 'en Essonne',
-  92: 'dans les Hauts-de-Seine', 93: 'en Seine-Saint-Denis', 94: 'dans le Val-de-Marne', 95: "dans le Val-d'Oise",
-};
-
 /* ---- Liens latéraux entre pages d'un même département ----
  * Un visiteur qui regarde les FJT du 93 cherche à se loger DANS LE 93 : les
  * résidences CROUS, les résidences autonomie et les chiffres du logement
@@ -2053,14 +2086,14 @@ const DEP_PREP = {
  * Le compte affiché est celui des données, jamais un ordre de grandeur ;
  * une famille sans adresse dans ce département n'est pas proposée. */
 const FAMILLES_DEP = [
-  { base: 'residences-crous', titre: 'Résidences CROUS', theme: 'etudiant', icone: 'etudiant', data: () => CROUS, mot: (n) => `${n} résidence${n > 1 ? 's' : ''} universitaire${n > 1 ? 's' : ''}` },
-  { base: 'foyers-jeunes-travailleurs', titre: 'Foyers de jeunes travailleurs', theme: 'etudiant', icone: 'foyer-jeune-travailleur', data: () => FJT, mot: (n) => `${n} foyer${n > 1 ? 's' : ''} pour les 16-25 ans` },
-  { base: 'residences-autonomie', titre: 'Résidences autonomie', theme: 'logement-social', icone: 'logement-social', data: () => RES_AUTONOMIE, mot: (n) => `${n} résidence${n > 1 ? 's' : ''} pour seniors autonomes` },
+  { base: 'residences-crous', titre: 'Résidences CROUS', theme: 'etudiant', icone: 'etudiant', data: () => CROUS, france: () => CROUS_FRANCE, famille: 'crous', mot: (n) => `${n} résidence${n > 1 ? 's' : ''} universitaire${n > 1 ? 's' : ''}` },
+  { base: 'foyers-jeunes-travailleurs', titre: 'Foyers de jeunes travailleurs', theme: 'etudiant', icone: 'foyer-jeune-travailleur', data: () => FJT, france: () => FJT_FRANCE, famille: 'fjt', mot: (n) => `${n} foyer${n > 1 ? 's' : ''} pour les 16-25 ans` },
+  { base: 'residences-autonomie', titre: 'Résidences autonomie', theme: 'logement-social', icone: 'logement-social', data: () => RES_AUTONOMIE, france: () => null, famille: 'autonomie', mot: (n) => `${n} résidence${n > 1 ? 's' : ''} pour seniors autonomes` },
 ];
 
 function ressourcesDep(dep, sauf) {
-  const cartes = FAMILLES_DEP.filter(f => f.base !== sauf).map(f => {
-    const d = f.data();
+  const cartes = FAMILLES_DEP.filter(f => f.base !== sauf && PUBLICATION[f.famille].includes(dep)).map(f => {
+    const d = DEPS_IDF.includes(dep) ? f.data() : f.france();
     if (!d) return '';
     const n = d.records.filter(r => r.dep === dep).length;
     if (!n) return '';
@@ -2072,7 +2105,7 @@ function ressourcesDep(dep, sauf) {
     <span class="card-cta"><span class="cta-label">Voir les adresses</span> <span class="cta-arrow" aria-hidden="true">→</span></span>
   </a>`;
   }).filter(Boolean);
-  if (sauf !== 'logement-social/chiffres' && LS_COMMUNES) {
+  if (sauf !== 'logement-social/chiffres' && LS_COMMUNES && PUBLICATION.chiffres.includes(dep)) {
     const n = LS_COMMUNES.records.filter(r => r.dep === dep && (dep === '75' ? r.arrondissement : !r.arrondissement)).length;
     if (n) {
       const th = themeOf('logement-social');
@@ -2131,14 +2164,15 @@ function datasetLd(meta, { name, description, urlPath }) {
  * Annuaire générique : une page hub + une page par département.
  * cfg : { data, baseSlug, iconName, themeSlug, nom, nomPluriel, title,
  *        metaDescription, h1, intro, comment (HTML), guides (slugs),
- *        renderItem (record → HTML <li>), searchCat }
+ *        renderItem (record, jeu → HTML <li>), searchCat, famille, dataFrance }
+ * Le hub et ses totaux restent franciliens ; un département ouvert ailleurs
+ * (publication de departements.json) reçoit sa page, lue dans dataFrance.
  */
 function buildDirectory(cfg) {
   const { data, baseSlug } = cfg;
-  /* Année des données (pas de l'exécution du build) : suit les snapshots open data. */
-  const anneeData = isoFrOf(data._meta.collectedAt || DATE_PUBLICATION).slice(0, 4);
   const t = themeOf(cfg.themeSlug);
-  const byDep = new Map(DEPS_IDF.map(d => [d, data.records.filter(r => r.dep === d)]));
+  const jeuDe = (d) => (DEPS_IDF.includes(d) ? data : cfg.dataFrance);
+  const byDep = new Map(PUBLICATION[cfg.famille].map(d => [d, jeuDe(d).records.filter(r => r.dep === d)]));
   const guidePills = (cfg.guides || []).map(slug => {
     const g = GUIDES.find(x => x.slug === slug);
     return g ? `<a class="pill" href="/guides/${g.slug}/">${esc(titreCourt(g.h1))}</a>` : '';
@@ -2183,7 +2217,10 @@ ${RAPPEL_HAUT}
   }), '0.8');
 
   /* Pages département */
-  for (const d of DEPS_IDF) {
+  for (const d of PUBLICATION[cfg.famille]) {
+    const jeu = jeuDe(d);
+    /* Année des données (pas de l'exécution du build) : suit les snapshots open data. */
+    const anneeData = isoFrOf(jeu._meta.collectedAt || DATE_PUBLICATION).slice(0, 4);
     /* Tri par commune (par code postal à Paris : un CP = un arrondissement),
      * puis par nom : un visiteur cherche SA commune, pas l'ordre du fichier
      * source. Les ancres r-… des cartes ne changent pas. */
@@ -2218,7 +2255,7 @@ ${RAPPEL_HAUT}
       listeHtml = groupes.map((gr, iG) => {
         let bloc = `<h2 class="dir-commune" id="${idDeGroupe(gr.nom)}">${esc(gr.nom)} <span class="dir-compte">· ${gr.items.length}</span></h2>
 <ul class="dir-list" style="${themeStyle(t)}">
-${gr.items.map(cfg.renderItem).join('\n')}
+${gr.items.map(r => cfg.renderItem(r, jeu)).join('\n')}
 </ul>`;
         cumul += bloc.replace(/<[^>]+>/g, ' ').length;
         if (cumul >= 4500 && iR < RAPPELS_MILIEU.length && iG < groupes.length - 1) {
@@ -2230,12 +2267,12 @@ ${gr.items.map(cfg.renderItem).join('\n')}
     } else {
       listeHtml = `<h2 class="dir-commune">Les adresses <span class="dir-compte">· ${items.length}</span></h2>
 <ul class="dir-list" style="${themeStyle(t)}">
-${items.map(cfg.renderItem).join('\n')}
+${items.map(r => cfg.renderItem(r, jeu)).join('\n')}
 </ul>`;
     }
     const urlPath = `/${baseSlug}/${DEP_SLUGS[d]}/`;
     const h1 = `${cfg.nomPlurielCap} ${DEP_PREP[d]} (${d})`;
-    const others = DEPS_IDF.filter(x => x !== d && byDep.get(x).length)
+    const others = PUBLICATION[cfg.famille].filter(x => x !== d && DEPS_IDF.includes(x) === DEPS_IDF.includes(d) && byDep.get(x).length)
       .map(x => `<a class="pill" href="/${baseSlug}/${DEP_SLUGS[x]}/">${esc(DEP_NOMS[x])} (${x})</a>`).join(' ');
     const content = `
 <nav class="breadcrumb"><a href="/">Accueil</a> › <a href="/${baseSlug}/">${esc(cfg.h1)}</a> › ${esc(DEP_NOMS[d])}</nav>
@@ -2244,7 +2281,7 @@ ${items.map(cfg.renderItem).join('\n')}
   <div>
     <p class="kicker">Annuaire · données publiques</p>
     <h1>${esc(h1)}</h1>
-    <p class="lead">${compteur(items.length)} ${items.length > 1 ? cfg.nomPluriel : cfg.nom} ${DEP_PREP[d]}, d'après ${esc(data._meta.source.split('(')[0].trim())}.</p>
+    <p class="lead">${compteur(items.length)} ${items.length > 1 ? cfg.nomPluriel : cfg.nom} ${DEP_PREP[d]}, d'après ${esc(jeu._meta.source.split('(')[0].trim())}.</p>
   </div>
 </header>
 ${RAPPEL_HAUT}
@@ -2253,16 +2290,17 @@ ${listeHtml}
 <section class="notice">
   ${cfg.comment}
   ${guidePills ? `<p class="pills"><strong>Guides utiles&nbsp;:</strong> ${guidePills}</p>` : ''}
-  ${sourceNotice(data._meta)}
+  ${sourceNotice(jeu._meta)}
 </section>
 ${ressourcesDep(d, baseSlug)}
-<p class="pills"><strong>Autres départements&nbsp;:</strong> ${others}</p>`;
+${others ? `<p class="pills"><strong>Autres départements&nbsp;:</strong> ${others}</p>` : ''}`;
     for (const r of items) {
       pushIndex(r.nom, `${urlPath}#r-${r.finess || r.id}`, [r.adresse, r.cp, r.commune].filter(Boolean).join(', '), cfg.searchCat);
     }
     addPage(urlPath, layout({
       title: `${cfg.titleShort} ${DEP_PREP[d]} (${d}) : ${items.length} adresses`,
-      metaDescription: `${items.length} ${cfg.nomPluriel} ${DEP_PREP[d]} : l'annuaire ${anneeData} avec adresses, contacts et démarches de candidature. ${cfg.metaSuffix}`,
+      /* Un nom de département long (Pyrénées-Atlantiques) ferait dépasser 160 signes : la source saute alors. */
+      metaDescription: ((m) => (`${m} ${cfg.metaSuffix}`.length <= 160 ? `${m} ${cfg.metaSuffix}` : m))(`${items.length} ${cfg.nomPluriel} ${DEP_PREP[d]} : l'annuaire ${anneeData} avec adresses, contacts et démarches de candidature.`),
       urlPath,
       content,
       breadcrumbs: [{ name: cfg.h1, url: `/${baseSlug}/` }, { name: DEP_NOMS[d], url: urlPath }],
@@ -2378,6 +2416,8 @@ const mapsLink = (adresse, placeId, coordonnees) => (adresse ? ` · <a href="htt
 if (CROUS) {
   buildDirectory({
     data: CROUS,
+    famille: 'crous',
+    dataFrance: CROUS_FRANCE,
     baseSlug: 'residences-crous',
     iconName: 'etudiant',
     themeSlug: 'etudiant',
@@ -2415,6 +2455,8 @@ if (CROUS) {
 if (FJT) {
   buildDirectory({
     data: FJT,
+    famille: 'fjt',
+    dataFrance: FJT_FRANCE,
     baseSlug: 'foyers-jeunes-travailleurs',
     iconName: 'foyer-jeune-travailleur',
     themeSlug: 'etudiant',
@@ -2432,8 +2474,8 @@ if (FJT) {
   <p>Chaque foyer gère ses admissions&nbsp;: contactez directement ceux qui vous intéressent (téléphone ci-dessus), ou passez par les gestionnaires majeurs (ALJT, CLLAJ locaux, habitat jeunes). Les délais varient de quelques jours à quelques mois selon les secteurs. Notre guide détaille conditions, redevances et pièges&nbsp;à éviter.</p>`,
     guides: ['foyer-jeune-travailleur', 'aide-mobili-jeune', 'visale'],
     searchCat: 'FJT',
-    renderItem: (r) => `<li class="dir-item" id="r-${r.finess}">
-  <h3>${titreFiche(r, FJT)}</h3>
+    renderItem: (r, jeu) => `<li class="dir-item" id="r-${r.finess}">
+  <h3>${titreFiche(r, jeu)}</h3>
   <p class="dir-addr">${esc(adresseLigne(r))}${mapsLink(adresseLigne(r), placeIdDe('fjt', r.finess), coordonneesDe('fjt', r.finess, r))}</p>
   ${r.tel ? `<p class="dir-meta">${telLien(r.tel)}</p>` : ''}
 </li>`,
@@ -2443,6 +2485,7 @@ if (FJT) {
 if (RES_AUTONOMIE) {
   buildDirectory({
     data: RES_AUTONOMIE,
+    famille: 'autonomie',
     baseSlug: 'residences-autonomie',
     iconName: 'logement-social',
     themeSlug: 'logement-social',
@@ -2652,7 +2695,7 @@ ${ressourcesDep(d, 'logement-social/chiffres')}
       || (TENSION_BY_CODE.get(code) || {}).dep;
     const lien = (code, nom) => {
       const dep = depDe(code);
-      if (!dep || !DEP_SLUGS[dep]) return esc(nom);
+      if (!dep || !DEP_SLUGS_IDF[dep]) return esc(nom);
       /* Ancre vers la ligne seulement si la commune figure au tableau du
        * département (le join RPLS ne couvre pas toutes les communes). */
       return `<a href="/logement-social/chiffres/${DEP_SLUGS[dep]}/${nomDe.has(code) ? `#c-${code}` : ''}">${esc(nom)}</a>`;
@@ -4697,7 +4740,7 @@ if (TENSION && TENSION._meta.region) {
     mil: TENSION._meta.millesime,
     seuil: SEUIL_CLASSEMENT,
     reg: { m: TENSION._meta.region.delaiMois, t: TENSION._meta.region.tension },
-    deps: DEP_SLUGS,
+    deps: DEP_SLUGS_IDF,
     communes: TENSION.records.map((r) => ({
       c: r.code, n: r.nom, d: r.dep, m: r.delaiMois, t: r.tension, a: r.attributions,
     })),
@@ -4742,7 +4785,7 @@ if (TENSION && TENSION._meta.region && CONTOURS) {
   const res = [];
   const pousser = (jeu, t, base, idOf) => {
     for (const r of jeu.records) {
-      if (r.lat == null || r.lon == null || !DEP_SLUGS[r.dep]) continue;
+      if (r.lat == null || r.lon == null || !DEP_SLUGS_IDF[r.dep]) continue;
       res.push({ t, n: r.nom, c: r.commune, cp: r.cp, d: r.dep, la: +(+r.lat).toFixed(4), lo: +(+r.lon).toFixed(4), u: `/${base}/${DEP_SLUGS[r.dep]}/#r-${idOf(r)}` });
     }
   };
@@ -4782,7 +4825,7 @@ if (TENSION && TENSION._meta.region && CONTOURS) {
       lli: Object.fromEntries(Object.keys(L.plafonds).map((z) => [z, L.plafonds[z]['personne-seule']])),
       lliZones: Object.fromEntries(L.zones.map((z) => [z.id, z.label])),
     },
-    fsl, deps: DEP_SLUGS, depPrep: DEP_PREP, communes, res,
+    fsl, deps: DEP_SLUGS_IDF, depPrep: DEP_PREP_IDF, communes, res,
   };
   fs.writeFileSync(path.join(DIST, 'data', 'fiche-communes.json'), JSON.stringify(fiche));
 }

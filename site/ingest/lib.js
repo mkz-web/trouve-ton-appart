@@ -317,8 +317,8 @@ function stripHtml(s) {
  * Écrit un dataset normalisé dans site/data/open/<nom>.json, enveloppé dans
  * des métadonnées de traçabilité (source, licence, date de collecte, compte).
  */
-function writeDataset(name, records, meta) {
-  const dir = path.join(__dirname, '..', 'data', 'open');
+function writeDataset(name, records, meta, zone = ZONES.idf) {
+  const dir = path.join(__dirname, '..', 'data', 'open', zone.dossier);
   fs.mkdirSync(dir, { recursive: true });
   const out = {
     _meta: {
@@ -330,23 +330,62 @@ function writeDataset(name, records, meta) {
     records,
   };
   const file = path.join(dir, `${name}.json`);
-  fs.writeFileSync(file, JSON.stringify(out, null, 1));
+  /* Hors Île-de-France, une ligne par enregistrement : quatre fois moins de poids, et un diff lisible. */
+  fs.writeFileSync(file, !zone.dossier ? JSON.stringify(out, null, 1)
+    : `{"_meta": ${JSON.stringify(out._meta, null, 1)},\n"records": [\n${records.map((r) => JSON.stringify(r)).join(',\n')}\n]}\n`);
   console.log(`  ✓ ${name}.json : ${out._meta.recordCount ?? '?'} enregistrements (${(fs.statSync(file).size / 1024).toFixed(0)} Ko)`);
   return file;
 }
 
 /* --------------------------- Référentiels --------------------------- */
 
-/** Les 8 départements franciliens. */
-const DEPS_IDF = ['75', '77', '78', '91', '92', '93', '94', '95'];
-const DEP_NOMS = {
-  75: 'Paris', 77: 'Seine-et-Marne', 78: 'Yvelines', 91: 'Essonne',
-  92: 'Hauts-de-Seine', 93: 'Seine-Saint-Denis', 94: 'Val-de-Marne', 95: "Val-d'Oise",
+/* site/data/departements.json est la seule liste des départements du site. */
+const DEPARTEMENTS = require('../data/departements.json').departements;
+const DEPS_IDF = DEPARTEMENTS.filter((d) => d.region === '11').map((d) => d.code);
+const DEP_NOMS = Object.fromEntries(DEPARTEMENTS.map((d) => [d.code, d.nom]));
+const DEP_SLUGS = Object.fromEntries(DEPARTEMENTS.map((d) => [d.code, d.slug]));
+
+/* Deux zones, deux jeux de fichiers. L'Île-de-France garde les siens dans data/open/ ; le reste de la
+ * métropole va dans data/open/france/. Un import de l'une ne réécrit donc jamais l'autre, et les totaux
+ * franciliens affichés (« 141 FJT en Île-de-France ») ne peuvent pas gonfler par mégarde. */
+const ZONES = {
+  idf: { nom: 'Île-de-France', dossier: '', deps: DEPS_IDF },
+  france: { nom: 'France hors Île-de-France', dossier: 'france', deps: DEPARTEMENTS.map((d) => d.code).filter((c) => !DEPS_IDF.includes(c)) },
 };
-const DEP_SLUGS = Object.fromEntries(DEPS_IDF.map((d) => [d, `${slugify(DEP_NOMS[d])}-${d}`]));
+/** Zone demandée par --zone=idf (par défaut) ou --zone=france ; toute autre valeur arrête le script. */
+function zoneDemandee(argv = process.argv) {
+  const nom = (argv.find((a) => a.startsWith('--zone=')) || '--zone=idf').slice(7);
+  if (!Object.prototype.hasOwnProperty.call(ZONES, nom)) throw new Error(`--zone=${nom} inconnue : idf ou france`);
+  return ZONES[nom];
+}
+/** Département d'un code commune Insee (Corse comprise). */
+const depDeCommune = (code) => String(code).slice(0, 2).toUpperCase();
+/** Département d'un code postal : juste en ville, approché aux limites de départements. Corse : 200 et 201 = 2A. */
+const depDeCp = (cp) => (/^20/.test(cp) ? (/^20[01]/.test(cp) ? '2A' : '2B') : String(cp).slice(0, 2));
+
+/* Communes de métropole : nom et code (API Géo), zonage ABC en vigueur (ministère, data.gouv.fr). Les
+ * communes disparues par fusion gardent leur nom et leur commune de rattachement : le RPLS et le portail
+ * de la demande suivent parfois une géographie plus ancienne. */
+const URL_COMMUNES = 'https://geo.api.gouv.fr/communes?fields=nom,code,codeDepartement&format=json';
+const URL_ANCIENNES = 'https://geo.api.gouv.fr/communes_associees_deleguees?fields=nom,code,chefLieu,codeDepartement&format=json';
+const URL_ZONAGE_ABC = 'https://www.data.gouv.fr/api/1/datasets/r/13f7282b-8a25-43ab-9713-8bb4e476df55';
+async function communesFrance() {
+  const deps = new Set(DEPARTEMENTS.map((d) => d.code));
+  const [c, a, z] = await Promise.all([getCached(URL_COMMUNES, 'communes-france.json'), getCached(URL_ANCIENNES, 'communes-anciennes.json'), getCached(URL_ZONAGE_ABC, 'zonage-abc.csv')]);
+  const lignes = csvToObjects(z.toString('utf8'), ';');
+  const kZone = Object.keys(lignes[0]).find((k) => /Zonage ABC en vigueur depuis le/i.test(k));
+  if (!kZone) throw new Error('zonage ABC : colonne « en vigueur depuis le » absente');
+  const zones = new Map(lignes.map((l) => [l.CODGEO, l[kZone].trim()]));
+  for (const [code, v] of zones) if (!['Abis', 'A', 'B1', 'B2', 'C'].includes(v)) throw new Error(`zonage ABC : valeur « ${v} » pour ${code}`);
+  const communes = new Map(JSON.parse(c).filter((x) => deps.has(x.codeDepartement)).map((x) => [x.code, { code: x.code, nom: x.nom, dep: x.codeDepartement, zone: zones.get(x.code) || null }]));
+  if (communes.size < 34000) throw new Error(`${communes.size} communes seulement`);
+  const anciennes = JSON.parse(a).filter((x) => communes.has(x.chefLieu)).map((x) => ({ code: x.code, nom: x.nom, dep: x.codeDepartement, chefLieu: x.chefLieu }));
+  return { communes, anciennes, zones, zonageDu: kZone.replace(/^.*depuis le /i, '').trim() };
+}
 
 module.exports = {
   get, getText, getJson, getCached, unzipEntry, parseXlsx, parseCsv, csvToObjects,
   numFr, lambert93ToWgs84, frenchTitleCase, slugify, stripHtml, httpsify, cleanCedex, writeDataset,
-  DEPS_IDF, DEP_NOMS, DEP_SLUGS,
+  DEPARTEMENTS, DEPS_IDF, DEP_NOMS, DEP_SLUGS, ZONES, zoneDemandee, depDeCommune, depDeCp,
+  communesFrance, URL_ZONAGE_ABC,
 };
