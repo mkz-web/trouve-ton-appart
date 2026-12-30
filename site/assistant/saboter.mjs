@@ -2,6 +2,7 @@
 /*
  * Sabotages du banc de l'assistant : chaque défaut planté sur une copie doit faire rougir le cas qui le vise.
  * Exécution : node site/assistant/saboter.mjs   (après TTA_ASSISTANT=1 node site/build.js)
+ * Option --part=1/4 : ne joue que ce quart, pour en lancer quatre à la fois.
  * Runtime : Node >= 18. Dépendances : aucune. Rien n'est écrit dans le dépôt : les copies vivent dans le dossier
  * temporaire du système et sont supprimées à la fin. Code 0 = tous vus, 1 = au moins un défaut passé inaperçu.
  */
@@ -66,6 +67,9 @@ const SABOTAGES = [
 
 const dossier = fs.mkdtempSync(path.join(os.tmpdir(), "assistant-sabotage-"));
 let rates = 0;
+const [part, parts] = ((process.argv.find((a) => a.startsWith("--part=")) || "--part=1/1").slice(7)).split("/").map(Number);
+if (!(part >= 1 && part <= parts)) { console.error("--part=1/4 attendu"); process.exit(1); }
+const A_JOUER = SABOTAGES.filter((_, i) => i % parts === part - 1);
 try {
   const temoin = path.join(dossier, "temoin");
   const copier = (vers) => { for (const d of ["functions", "site/assistant"]) fs.cpSync(path.join(RACINE, d), path.join(vers, d), { recursive: true }); };
@@ -73,7 +77,7 @@ try {
   const jouer = (racine) => { const r = spawnSync(process.execPath, [BANC, "--racine=" + racine], { encoding: "utf8" }); return { code: r.status, sortie: r.stderr + r.stdout }; };
   const t = jouer(temoin);
   if (t.code !== 0) { console.error("Panne : le banc est rouge sur la copie intacte, les sabotages ne prouveraient rien.\n" + t.sortie.slice(0, 2000)); process.exit(2); }
-  SABOTAGES.forEach(([nom, fichier, ancre, remplacement, attendu], i) => {
+  A_JOUER.forEach(([nom, fichier, ancre, remplacement, attendu], i) => {
     const racine = path.join(dossier, "s" + i);
     copier(racine);
     const f = path.join(racine, fichier);
@@ -87,5 +91,5 @@ try {
     fs.rmSync(racine, { recursive: true, force: true });
   });
 } finally { fs.rmSync(dossier, { recursive: true, force: true }); }
-console.log(`Sabotages : ${SABOTAGES.length - rates} vus sur ${SABOTAGES.length}.`);
+console.log(`Sabotages : ${A_JOUER.length - rates} vus sur ${A_JOUER.length}${parts > 1 ? ` (part ${part}/${parts}, ${SABOTAGES.length} en tout)` : ""}.`);
 process.exit(rates ? 1 : 0);

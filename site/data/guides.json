@@ -145,7 +145,7 @@
       {
         "h2": "Délais réels et leviers d'accélération",
         "paragraphs": [
-          "L'attente dépend d'abord du lieu. Le délai médian (la moitié des ménages logés en 2025 ont attendu moins, l'autre moitié plus) va de 7 à 22 mois selon le département hors Île-de-France, et de 26 à 35 mois selon le département en Île-de-France. Ces délais par département sont notre calcul, à partir des données du ministère chargé du logement (portail national de la demande, mise à jour du 27 mars 2026).",
+          "L'attente dépend d'abord du lieu. Le délai médian (la moitié des ménages logés en 2025 ont attendu moins, l'autre moitié plus) va de 7 à 22 mois selon le département hors Île-de-France, et de 25 à 35 mois en Île-de-France. Trouvez le vôtre [dans le tableau des départements](/logement-social/delais/france/) ou, en Île-de-France, dans [l'Observatoire](/logement-social/delais/). Le détail par commune existe aussi autour de Lyon, Marseille, Toulouse, Bordeaux, Lille, Nantes, Rennes et Montpellier. Hors Île-de-France, ces délais sont notre calcul, à partir des données du ministère chargé du logement (portail national de la demande, mise à jour du 27 mars 2026).",
           "En Île-de-France, où le parc tourne peu (environ 5 % des logements sociaux changent de locataire chaque année), la moitié des ménages logés en 2025 avaient déposé leur demande depuis 31 mois ou moins, mais ce délai médian varie de 10 à 57 mois selon la ville (DRIHL, Infocentre SNE). Nous publions [le détail des communes franciliennes](/logement-social/delais/) : à situation égale, viser les bons secteurs pèse réellement sur votre attente. Les ménages prioritaires pèsent lourd, eux aussi : en 2025, 35 % des attributions franciliennes, soit 23 776 ménages, sont allées à des ménages reconnus DALO ou labellisés prioritaires par l'État (DRIHL). Si votre situation relève d'un critère de priorité, faites-le reconnaître.",
           "Où que vous cherchiez, activez tous les canaux en parallèle :"
         ],
@@ -939,7 +939,7 @@
           "Votre demande de logement social dépasse le « délai anormalement long » de votre département sans proposition adaptée."
         ],
         "paragraphs": [
-          "Le délai anormalement long est fixé par chaque préfecture : celui de votre département figure en annexe de la notice d'information de la demande de logement social. En Île-de-France, il se compte en années et figure parmi les plus longs de France. Condition commune à tous les motifs : être de bonne foi et avoir fait les démarches préalables, à commencer par une [demande de logement social](/guides/demande-logement-social/) à jour."
+          "Le délai anormalement long est fixé par chaque préfecture : celui de votre département figure à la fin de [la notice officielle du formulaire de recours](https://www.formulaires.service-public.gouv.fr/cerfas/15036/notice/51754) : 36 mois en Gironde, en Haute-Garonne ou dans l'Hérault, 30 dans les Bouches-du-Rhône, 12 dans l'Ain, par exemple. En Île-de-France, il est de 3 ans au moins. Condition commune à tous les motifs : être de bonne foi et avoir fait les démarches préalables, à commencer par une [demande de logement social](/guides/demande-logement-social/) à jour."
         ]
       },
       {
@@ -1448,6 +1448,7 @@
     ],
     "suite": [
       "/foyers-jeunes-travailleurs/",
+      "/foyers-jeunes-travailleurs/france/",
       "aide-mobili-jeune",
       "residence-sociale"
     ],
@@ -1476,6 +1477,7 @@
         "h2": "Où candidater ?",
         "bullets": [
           "Le réseau national Habitat Jeunes (UNHAJ) recense les résidences par ville, partout en France, sur habitatjeunes.org. Vous pouvez aussi demander les coordonnées des foyers à votre mairie.",
+          "Autour de Lyon, Marseille, Toulouse, Bordeaux, Lille, Nantes, Rennes et Montpellier, [notre annuaire par ville](/foyers-jeunes-travailleurs/france/) donne l'adresse et le contact de chaque foyer, et la façon de candidater dans chaque département.",
           "En Île-de-France, [notre annuaire](/foyers-jeunes-travailleurs/) donne l'adresse et le téléphone de chaque foyer. L'ALJT, principal opérateur de la région, y gère des dizaines de résidences : candidature directe en ligne sur aljt.com.",
           "Certaines résidences sont accessibles via AL'in (Action Logement) si vous êtes salarié d'une entreprise cotisante.",
           "Candidatez sur plusieurs résidences à la fois : les listes d'attente varient fortement d'un site à l'autre.",
@@ -1488,7 +1490,7 @@
       {
         "h2": "FJT, CROUS ou studio privé : comment choisir ?",
         "paragraphs": [
-          "Le CROUS ([annuaire des résidences d'Île-de-France](/residences-crous/)) reste imbattable sur le prix mais cible prioritairement les étudiants boursiers. Le studio privé offre l'indépendance mais exige garant, dépôt et mobilier. Le FJT se situe entre les deux : meublé, sans garant, tout compris, avec un accompagnement, idéal pour une première installation ou une alternance.",
+          "Le CROUS ([annuaire des résidences d'Île-de-France](/residences-crous/)) reste imbattable sur le prix mais cible prioritairement les étudiants boursiers. Le studio privé offre l'indépendance mais exige garant, dépôt et mobilier. Le FJT se situe entre les deux : meublé, tout compris, avec un accompagnement, et sans garant personnel à trouver (certains foyers demandent la garantie [Visale](/guides/visale/), gratuite), idéal pour une première installation ou une alternance.",
           "Pensez au cumul avec les aides : APL sur la redevance, [Mobili-Jeune](/guides/aide-mobili-jeune/) si vous êtes alternant, et [avance Loca-Pass](/guides/avance-loca-pass/) si un dépôt est demandé. Le coût mensuel réel peut descendre très bas."
         ]
       }
@@ -2151,7 +2153,7 @@
               "Foyer de jeunes travailleurs",
               "Jeunes de 16 à 25 ans, jusqu'à 30 ans selon les foyers",
               "Contrat d'un mois reconduit automatiquement",
-              "[Notre annuaire des FJT franciliens](/foyers-jeunes-travailleurs/)"
+              "[Notre annuaire des FJT d'Île-de-France](/foyers-jeunes-travailleurs/) et [celui de huit autres départements](/foyers-jeunes-travailleurs/france/)"
             ],
             [
               "Pension de famille",
@@ -2506,7 +2508,7 @@
       {
         "h2": "Où votre demande a-t-elle le plus de chances d'aboutir ?",
         "paragraphs": [
-          "Être sous les plafonds est une condition nécessaire, pas suffisante : l'attente dépend ensuite du parc disponible et de la pression locale. En Île-de-France, le délai médian d'attribution varie de 10 à 57 mois selon la commune. Ailleurs, il va de 7 à 22 mois selon le département, d'après notre calcul sur les données 2025 du ministère chargé du logement.",
+          "Être sous les plafonds est une condition nécessaire, pas suffisante : l'attente dépend ensuite du parc disponible et de la pression locale. En Île-de-France, le délai médian d'attribution varie de 10 à 57 mois selon la commune. Ailleurs, il va de 7 à 22 mois [selon le département](/logement-social/delais/france/), d'après notre calcul sur les données 2025 du ministère chargé du logement.",
           "Avant d'arrêter les communes de votre demande, regardez donc, pour l'Île-de-France, [les délais et la pression commune par commune](/logement-social/delais/) et [les chiffres du parc social](/logement-social/chiffres/). C'est le meilleur usage que vous puissiez faire de ces données : viser juste dès le dépôt."
         ]
       }

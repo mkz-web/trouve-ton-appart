@@ -172,6 +172,13 @@
   - L'annuaire national des SIAO est fait pour les professionnels : le guide renvoie au 115, il n'en publie pas la liste.
   - Neuf départements n'ont pas d'ADIL (Aisne, Ariège, Calvados, Cantal, Creuse, Marne, Haute-Marne, Nièvre, Sarthe) : quand la réponse dépend d'elle, donner un second interlocuteur.
   - DossierFacile est fermé du 16/12/2026 au 07/01/2027 : la phrase datée (introduction et résumé des guides FR et EN) se retire à la réouverture.
+- **Huit départements pilotes : délais et foyers de jeunes travailleurs (30/12/2026, demande de Mickaël)** : Rhône, Haute-Garonne, Gironde, Hérault, Nord, Bouches-du-Rhône, Loire-Atlantique, Ille-et-Vilaine. 18 pages neuves, 96 en tout : une page de délais et une page de foyers par département, plus deux pages nationales.
+  - **Délais** : `site/pages-france.js`, à partir du portail du ministère. Le délai médian est notre calcul, chaque page le dit, et il n'entre dans aucun classement avec ceux de la DRIHL. Sous 50 logements attribués, pas de délai affiché.
+  - **Foyers** : FINESS ne suffit pas. `site/data/foyers-verifies.json` porte 186 fiches vérifiées une à une sur la page du gestionnaire : 174 publiées, 12 écartées avec leur motif. Seul ce fichier est publié hors Île-de-France.
+  - **Démarches locales** : `site/data/departements-fiches.json`, un fait et sa page officielle à chaque fois. Le délai après lequel on peut saisir la commission DALO vient de l'annexe de la notice 51754, seule liste nationale ; elle change sans prévenir.
+  - Ouvrir un département de plus : son code dans `departements.json` (`publication`), sa fiche, ses foyers vérifiés ; le build refuse un département sans fiche. Puis `ingest-place-ids.js` et `check-liens-maps.js --jeu=fjt`.
+  - Un nom de ville porté par plusieurs communes se règle avant de répondre : « Valence » donnait Valence-en-Brie. Les outils d'agents et la fenêtre d'aide couvrent désormais toute la métropole.
+  - Corrigé au passage, déjà en ligne : le guide DALO renvoyait à la mauvaise notice, et le bandeau du site était illisible en mode sombre.
 
 ## Phase 2 : EN PROD depuis le 11/06/2026 (mergée dans `main`, commit 23a5fb7)
 

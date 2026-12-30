@@ -102,7 +102,26 @@ const T = lire("data", "open", "tension-communes.json");
   cas(`délais : les ${T.records.length} communes retrouvées par leur nom`, T.records.length > 1200 && !faux.length, faux.slice(0, 3));
   cas("délais : valeur du jeu au-dessus de 50 attributions, aucun délai en dessous", !secrets.length, secrets.slice(0, 3));
   cas("délais : une lecture double du nom est dite", (await appeler("delai_logement_social", { commune: "Marly" })).texte.includes("Marly-le-Roi"));
-  for (const [commune, motif] of [["Lyon", "que Paris et"], ["Marseille", "que Paris et"], ["77100", "code postal"], ["zzz", "que Paris et"]]) { const r = await appeler("delai_logement_social", { commune }); cas(`délais : « ${commune} » refusée avec son motif`, r.erreur && r.texte.includes(motif), r); }
+  // Hors Île-de-France : chaque commune des départements détaillés rend sa valeur, relue dans le jeu ingéré.
+  const X = lire("data", "open", "france", "delais-communes.json"), ouverts = lire("data", "departements.json").publication.delais, mauvaises = [];
+  const dep = new Map(X._meta.departements.map((d) => [d.code, d]));
+  let lues = 0;
+  const { delaiHorsIdf } = await import(new URL("../assistant/regles.mjs", import.meta.url).href), servis = await acces.json("/data/delais-departements.json");
+  for (const r of X.records.filter((x) => ouverts.includes(x.dep))) {
+    // Le calcul pour toutes, l'outil entier pour une sur trente : la recherche du nom est déjà jouée sur les 34 746 communes.
+    const direct = delaiHorsIdf({ n: r.nom, d: r.dep }, servis);
+    const t = lues % 30 ? [`Logement social, ${r.nom} (${r.dep}) :`, ...direct.lignes, direct.source].join("\n") : (await appeler("delai_logement_social", { commune: `${r.nom} (${r.dep})` })).texte;
+    const publie = r.attributions >= 50 && r.delaiMois != null, attendu = publie ? r.delaiMois : dep.get(r.dep).delaiMois;
+    lues++;
+    if (!t.startsWith(`Logement social, ${r.nom} (${r.dep})`) || !t.includes(`depuis ${nb(attendu)} mois ou moins`) || (!publie && !(r.attributions ? /trop peu/ : /trop petite/).test(t)) || (publie && /trop p/.test(t)) || !/calcul du site/.test(t)) mauvaises.push([r.nom, t.slice(0, 220)]);
+  }
+  cas(`délais hors Île-de-France : ${lues} communes des départements détaillés, valeur du jeu`, lues > 700 && !mauvaises.length, mauvaises.slice(0, 3));
+  for (const [commune, d] of [["Strasbourg", "67"], ["Nice", "06"], ["Brest", "29"], ["Vitry-le-François", "51"], ["Boulogne-sur-Mer", "62"], ["Montreuil-sur-Mer", "62"]]) {
+    const r = await appeler("delai_logement_social", { commune });
+    cas(`délais : « ${commune} » rend le chiffre de son département, dit comme tel`, !r.erreur && r.texte.includes(`(${d})`) && /ne détaille pas encore/.test(r.texte) && r.texte.includes(`depuis ${nb(dep.get(d).delaiMois)} mois ou moins`), r);
+  }
+  for (const [commune, attendu] of [["Lyon 69003", "Lyon (69)"], ["Montpellier 34000", "Montpellier (34)"], ["Valence (26000)", "Valence (26)"], ["Bastia 20200", "Bastia"], ["Meaux 77100", "Meaux"]]) { const r = await appeler("delai_logement_social", { commune }); cas(`délais : « ${commune} », code postal accolé`, !r.erreur && r.texte.includes(attendu), r); }
+  for (const [commune, motif] of [["Valence", "Valence (26)"], ["77100", "code postal"], ["zzz", "France métropolitaine"], ["Saint-Denis (974)", "n'est pas reconnue"]]) { const r = await appeler("delai_logement_social", { commune }); cas(`délais : « ${commune} » refusée avec son motif`, r.erreur && r.texte.includes(motif), r); }
 }
 
 // ---------- 4. Plafonds : barème relu dans plafonds.json
@@ -147,10 +166,10 @@ for (const [commune, zone] of [["Paris 20e", "paris"], ["Montreuil", "paris"], [
     const r = await appeler("plafonds_logement_social", { commune: saisie, occupants: 1, personnes_a_charge: 0 });
     cas(`plafonds : « ${saisie} » ne répond pas pour l'Île-de-France`, r.erreur && !/\((92|93|94)\)/.test(r.texte) && (propose === "non reconnue" || r.texte.includes(propose)), r);
   }
-  // Les délais ne couvrent que l'Île-de-France : une commune d'ailleurs est refusée, jamais remplacée par une voisine de nom.
-  for (const saisie of ["Boulogne (62)", "Boulogne-sur-Mer", "Vitry-le-François", "Montreuil (62)", "Saint-Denis (974)"]) {
+  // Une commune d'ailleurs n'est jamais remplacée par une francilienne de même nom.
+  for (const saisie of ["Boulogne (62)", "Boulogne-sur-Mer", "Vitry-le-François", "Montreuil (62)", "Saint-Denis (974)", "Saint-Denis (11)"]) {
     const r = await appeler("delai_logement_social", { commune: saisie });
-    cas(`délais : « ${saisie} » hors Île-de-France est refusée`, r.erreur && /n'est pas reconnue parmi les communes d'Île-de-France/.test(r.texte), r);
+    cas(`délais : « ${saisie} » ne répond pas pour l'Île-de-France`, !/\((92|93|94)\) :|DRIHL/.test(r.texte), r);
   }
   for (const [saisie, nom] of [["Vitry", "Vitry-sur-Seine"], ["Évry", "Évry-Courcouronnes"], ["Montreuil", "Montreuil"], ["Boulogne", "Boulogne-Billancourt"], ["Saint-Denis (93)", "Saint-Denis"]]) {
     const r = await appeler("delai_logement_social", { commune: saisie });

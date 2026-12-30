@@ -38,16 +38,17 @@
 
 ## Ce que ce dépôt contient
 
-Le diagnostic, le simulateur de plafonds et 18 des 21 guides valent pour toute la France métropolitaine ; trois guides sont locaux (encadrement des loyers à Paris, aides de la Ville de Paris, Solibail en Île-de-France). Les annuaires, les délais et les chiffres par commune couvrent l'Île-de-France, et le vérificateur de loyer, Paris.
+Le diagnostic, le simulateur de plafonds et 18 des 21 guides valent pour toute la France métropolitaine ; trois guides sont locaux (encadrement des loyers à Paris, aides de la Ville de Paris, Solibail en Île-de-France). Les délais d'attente et les foyers de jeunes travailleurs couvrent l'Île-de-France et huit départements pilotes (Rhône, Haute-Garonne, Gironde, Hérault, Nord, Bouches-du-Rhône, Loire-Atlantique, Ille-et-Vilaine). Les autres annuaires et les chiffres par commune restent franciliens, et le vérificateur de loyer, parisien.
 
-- ✅ **Un site statique de 78 pages** (sitemap du 15/12/2026). Trois parcours par profil de vie : [étudiant et jeune actif](https://trouve-ton-appart.fr/etudiant/), [logement social et situations spécifiques](https://trouve-ton-appart.fr/logement-social/), [mobilité pro et expat](https://trouve-ton-appart.fr/mobilite/). Puis 21 guides en français, 5 guides en anglais sous `/en/`, 24 pages d'annuaire, 9 pages de chiffres commune par commune, une [check-list de rentrée](https://trouve-ton-appart.fr/rentree/) et un [espace presse](https://trouve-ton-appart.fr/presse/).
+- ✅ **Un site statique de 96 pages** (build du 30/12/2026). Trois parcours par profil de vie : [étudiant et jeune actif](https://trouve-ton-appart.fr/etudiant/), [logement social et situations spécifiques](https://trouve-ton-appart.fr/logement-social/), [mobilité pro et expat](https://trouve-ton-appart.fr/mobilite/). Puis 21 guides en français, 5 guides en anglais sous `/en/`, 33 pages d'annuaire, 9 pages de chiffres commune par commune, 10 pages de délais d'attente, une [check-list de rentrée](https://trouve-ton-appart.fr/rentree/) et un [espace presse](https://trouve-ton-appart.fr/presse/).
 - ✅ **21 guides vérifiés sur les sources primaires.** [Garantie Visale](https://trouve-ton-appart.fr/guides/visale/), [demande de logement social](https://trouve-ton-appart.fr/guides/demande-logement-social/), [recours DALO](https://trouve-ton-appart.fr/guides/recours-dalo/), [FSL](https://trouve-ton-appart.fr/guides/fonds-solidarite-logement/), [avance Loca-Pass](https://trouve-ton-appart.fr/guides/avance-loca-pass/), [aide Mobili-Jeune](https://trouve-ton-appart.fr/guides/aide-mobili-jeune/), [DossierFacile](https://trouve-ton-appart.fr/guides/dossierfacile/), [bail mobilité](https://trouve-ton-appart.fr/guides/bail-mobilite/), [SIAO et 115](https://trouve-ton-appart.fr/guides/siao-115-hebergement-urgence/), [Solibail](https://trouve-ton-appart.fr/guides/solibail/), [résidence sociale](https://trouve-ton-appart.fr/guides/residence-sociale/), [logement fonctionnaire](https://trouve-ton-appart.fr/guides/logement-fonctionnaire/), [bail réel solidaire](https://trouve-ton-appart.fr/guides/bail-reel-solidaire/), [aides au logement de la Ville de Paris](https://trouve-ton-appart.fr/guides/aides-logement-ville-de-paris/), [garant payant](https://trouve-ton-appart.fr/guides/garant-payant/)... Chaque guide cite ses fiches officielles et porte sa vraie date de mise à jour.
 - ✅ **L'[Observatoire des délais du logement social en Île-de-France](https://trouve-ton-appart.fr/logement-social/delais/).** Délai médian et pression de la demande pour 1 286 communes, d'après le socle DRIHL « demandes et attributions » (millésime 2025) : classement, carte choroplèthe en SVG, champ « Combien de temps dans votre commune ? ». Le chiffre régional cache tout : 31 mois de délai médian, 13,9 demandes en cours pour une attribution, et de 10 à 57 mois d'une commune à l'autre.
+- ✅ **Les [délais du logement social hors Île-de-France](https://trouve-ton-appart.fr/logement-social/delais/france/).** Le délai médian des 88 autres départements de métropole, et celui des communes de huit départements. C'est un calcul du site, à partir des tranches d'ancienneté du portail national de la demande : il ne se mélange jamais aux chiffres de la DRIHL.
 - ✅ **Trois outils qui tournent dans le navigateur, sans inscription ni envoi de données.** Le [diagnostic logement](https://trouve-ton-appart.fr/diagnostic/) : 7 questions, une feuille de route en 4 blocs, un moteur de règles de 26 cartes. Le [simulateur de plafonds de ressources](https://trouve-ton-appart.fr/guides/plafond-ressources-logement-social/) : verdict PLAI, PLUS, PLS ou LLI pour les 34 746 communes de métropole, sur les 84 montants du barème, jamais un montant d'aide. Le [vérificateur d'encadrement des loyers à Paris](https://trouve-ton-appart.fr/guides/encadrement-des-loyers-paris/) : la grille de l'arrêté préfectoral du 12 juin 2026, 2 560 références lues dans le PDF de l'arrêté lui-même.
-- ✅ **Trois annuaires issus des données publiques.** 158 résidences CROUS (CNOUS, collecté le 30/12/2026), 141 foyers de jeunes travailleurs et 429 résidences autonomie (FINESS, collecté le 30/12/2026), par département, plus les chiffres du parc social de 464 communes : parc RPLS, loyer médian, vacance, taux SRU, zonage ABC.
-- ✅ **Le socle SEO et GEO généré au build.** Sitemap aux dates réelles, JSON-LD (Article, FAQPage, Dataset, BreadcrumbList, ItemList, WebApplication) reparsé par script, `llms.txt` et `llms-full.txt` (370 Ko de contenu citable au 09/09/2026), `robots.txt` ouvert aux robots des IA avec directive Content-Signal, `hreflang` FR et EN, IndexNow.
+- ✅ **Trois annuaires issus des données publiques.** 158 résidences CROUS (CNOUS, collecté le 30/12/2026), 141 foyers de jeunes travailleurs et 429 résidences autonomie (FINESS, collecté le 30/12/2026), par département. S'y ajoutent 174 foyers de huit départements hors Île-de-France, chacun vérifié sur la page de son gestionnaire, plus les chiffres du parc social de 464 communes : parc RPLS, loyer médian, vacance, taux SRU, zonage ABC.
+- ✅ **Le socle SEO et GEO généré au build.** Sitemap aux dates réelles, JSON-LD (Article, FAQPage, Dataset, BreadcrumbList, ItemList, WebApplication) reparsé par script, `llms.txt` et `llms-full.txt` (468 Ko de contenu citable au 30/12/2026), `robots.txt` ouvert aux robots des IA avec directive Content-Signal, `hreflang` FR et EN, IndexNow.
 - ✅ **La vie privée par construction.** Aucun script tiers avant consentement, bandeau maison à deux boutons identiques, les trois outils masqués à la mesure d'audience (`data-clarity-mask`), CSP, HSTS et `X-Frame-Options` sur chaque page.
-- ✅ **Zéro dépendance.** 17 scripts Node natifs dans `site/`, 11 scripts d'ingestion et 2 bibliothèques maison dans `site/ingest/` : XLSX, CSV en Lambert-93, ZIP INSEE et PDF lus à la main. Rien à installer, jamais de `node_modules`.
+- ✅ **Zéro dépendance.** 18 fichiers Node natifs dans `site/`, 12 scripts d'ingestion et 2 bibliothèques maison dans `site/ingest/` : XLSX, CSV en Lambert-93, ZIP INSEE et PDF lus à la main. Rien à installer, jamais de `node_modules`.
 - ✅ **Le journal des décisions.** [CLAUDE.md](CLAUDE.md) consigne les choix techniques et éditoriaux, les mesures et les pièges payés, avec leur date. C'est le premier fichier à lire avant de toucher au code. La stratégie et le suivi des partenariats vivent dans un journal privé, hors git.
 
 <p align="center">
@@ -69,7 +70,7 @@ Le site est servi sur `http://localhost:8787/`. Avant toute publication, la barr
 node site/check-tout.js
 ```
 
-Prérequis : Node 14 ou plus récent pour construire et servir ; Node 22 ou plus récent (WebSocket natif) et un Chrome ou Edge installé pour la barrière et les captures. Aucun compte, aucune clé : le build ne fait aucun appel réseau, il régénère les 78 pages depuis les instantanés committés dans `site/data/open/`. Les rafraîchir est une commande à part, `node site/ingest/ingest.js`, la seule qui sorte sur le réseau.
+Prérequis : Node 14 ou plus récent pour construire et servir ; Node 22 ou plus récent (WebSocket natif) et un Chrome ou Edge installé pour la barrière et les captures. Aucun compte, aucune clé : le build ne fait aucun appel réseau, il régénère les 96 pages depuis les instantanés committés dans `site/data/open/`. Les rafraîchir est une commande à part, `node site/ingest/ingest.js`, la seule qui sorte sur le réseau.
 
 ## Pourquoi c'est construit comme ça
 
@@ -110,8 +111,10 @@ Chaque jeu est téléchargé par un script de `site/ingest/`, transformé en JSO
 |---|---|---|---|---|
 | Demandes et attributions de logements sociaux (délais, pression) | DRIHL Île-de-France, Infocentre SNE, socle XLSX | Licence Ouverte Etalab 2.0 | 1 286 communes | 18/07/2026, millésime 2025 |
 | Parc locatif social par commune | RPLS Insee-SDES, inventaire SRU, zonage ABC | Licence Ouverte Etalab 2.0 | 464 communes | 30/12/2026, parc et SRU au 01/01/2024, zonage en vigueur depuis le 26/06/2026 |
+| Délais du logement social hors Île-de-France | Portail national de la demande de logement social, ministère chargé du Logement ; délai médian calculé par le site | Licence Ouverte Etalab 2.0 | 88 départements, et les communes de huit d'entre eux | 30/12/2026, année 2025 |
+| Contours des départements (fond de carte) | « Contours administratifs », Etalab | ODbL | 96 contours simplifiés | 30/12/2026 |
 | Résidences universitaires | CNOUS, jeu `fr_crous_logement_france_entiere` | Licence Ouverte Etalab 2.0 | 158 résidences | 30/12/2026 |
-| Foyers de jeunes travailleurs et résidences autonomie | FINESS - Structures, catégories 257 et 202, JSON | Licence Ouverte Etalab 2.0 | 141 FJT, 429 résidences | 30/12/2026 |
+| Foyers de jeunes travailleurs et résidences autonomie | FINESS - Structures, catégories 257 et 202, JSON | Licence Ouverte Etalab 2.0 | 141 FJT et 429 résidences en Île-de-France ; 174 FJT vérifiés un à un ailleurs | 30/12/2026 |
 | Loyers de référence à Paris | Arrêté préfectoral du 12 juin 2026, lu dans son PDF | Acte administratif | 2 560 références | 04/09/2026, en vigueur du 01/07 au 24/11/2026 |
 | Communes de métropole et leur zone (plafonds de ressources) | API Géo ; zonage ABC du ministère chargé du logement | Licence Ouverte Etalab 2.0 | 34 746 communes | 30/12/2026, zonage en vigueur depuis le 26/06/2026 |
 | Contours des communes (fond de carte) | Admin Express IGN-Insee via l'API Géo | Licence Ouverte Etalab 2.0 | 1 266 contours simplifiés | 12/08/2026 |
@@ -121,10 +124,11 @@ Les lecteurs de PDF (`site/ingest/pdf.js`) et de XLSX (`site/ingest/lib.js`) son
 ## Structure du dépôt
 
 ```text
-site/build.js            le générateur : 78 pages, sitemap, robots.txt, llms.txt, JSON-LD, CSS et JS inline
+site/build.js            le générateur : 96 pages, sitemap, robots.txt, llms.txt, JSON-LD, CSS et JS inline
 site/data/               contenu éditorial : guides.json, en.json, parcours.json, diagnostic.json, plafonds.json, dates-guides.json, place-ids.json (fiches Google Maps appariées), maps-exceptions.json (adresses que Google ne résout pas)
 site/data/open/          instantanés des données ouvertes (committés, build sans réseau) ; archives/ par millésime
 site/ingest/             ingestion : CROUS, RPLS et SRU, FINESS, DRIHL, contours, arrêté PDF ; lib.js et pdf.js maison
+site/pages-france.js     les pages de délais hors Île-de-France, appelé par build.js
 site/static/             favicon.ico, apple-touch-icon.png, og-image.png, illustrations WebP
 site/dist/               sortie du build, ignorée par git
 .github/readme/          captures et logo de ce README, avec leur relevé (captures.json)
@@ -140,6 +144,7 @@ Tous en Node natif, sans rien installer. Chaque script porte en tête sa command
 | Script | Rôle |
 |---|---|
 | `build.js` | Génère le site dans `dist/` depuis `data/` ; refuse de construire si un invariant est cassé |
+| `pages-france.js` | Les pages de délais hors Île-de-France ; module de `build.js`, ne se lance pas seul |
 | `check-tout.js` | La barrière avant publication : build, outils pour agents, liens, rendu, SEO, arrêt à la première étape en échec |
 | `agents/banc.mjs` | Les outils WebMCP offerts à l'agent IA du navigateur, comparés aux données d'origine (2 560 loyers, communes, barème) ; `agents/saboter.mjs` vérifie que le banc sait échouer |
 | `check-links.js` | Tout lien interne pointe sur une page, tout fichier publié est cité quelque part |
@@ -158,7 +163,7 @@ Tous en Node natif, sans rien installer. Chaque script porte en tête sa command
 | `resoudre-lot.js` | Transforme les constats d'un rapport de veille en remplacements exacts pour l'atelier |
 | `deploy.js` | Upload direct, conservé comme plan B documentaire : le projet est déployé par git |
 
-Les 11 scripts d'ingestion de `site/ingest/` sont décrits avec leurs jeux dans le tableau des données ouvertes ; `ingest.js` enchaîne les cinq dont l'URL est prédictible, l'arrêté préfectoral se lance à la main à chaque nouvel arrêté, et `ingest-place-ids.js` (la fiche Google Maps de chaque résidence, lue par la SERP en direct de DataForSEO et jugée sur la distance aux coordonnées officielles, l'adresse et le nom) se lance à la demande, parce qu'une passe complète coûte de l'ordre de deux dollars.
+Les 12 scripts d'ingestion de `site/ingest/` sont décrits avec leurs jeux dans le tableau des données ouvertes ; `ingest.js` enchaîne les cinq dont l'URL est prédictible, l'arrêté préfectoral se lance à la main à chaque nouvel arrêté, et `ingest-place-ids.js` (la fiche Google Maps de chaque résidence, lue par la SERP en direct de DataForSEO et jugée sur la distance aux coordonnées officielles, l'adresse et le nom) se lance à la demande, parce qu'une passe complète coûte de l'ordre de deux dollars.
 
 ## Déploiement
 

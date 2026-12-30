@@ -10,7 +10,8 @@
  *               (POST /v3/serp/google/maps/live/advanced), 0,002 USD par appel,
  *               un ou deux appels par résidence (le second seulement si le premier
  *               ne donne aucune fiche acceptée).
- * Entrées     : site/data/open/crous-residences.json, fjt.json, residences-autonomie.json
+ * Entrées     : site/data/open/crous-residences.json, fjt.json, residences-autonomie.json,
+ *               et les foyers publiés hors Île-de-France (france/fjt.json, foyers-verifies.json)
  * Sortie      : site/data/place-ids.json : TOUTES les résidences, chacune avec son
  *               verdict (accepte, a_verifier, aucun), la fiche retenue et les mesures
  *               qui ont fondé le verdict. Seul un verdict « accepte » est utilisé par
@@ -226,6 +227,22 @@ function juger(res, fiche) {
   return { fiche, d, similarite, distinctif, adresseForte, voieCommune, catHebergement, verdict, motif };
 }
 
+/* Fiches que les règles acceptent et que la relecture refuse : même adresse ou même nom, autre établissement. */
+const REFUSEES = {
+  '440056067': "fiche d'une résidence universitaire voisine (Fac-Habitat)",
+  '440042752': "fiche d'une résidence pour personnes âgées, au 5 et non au 1",
+  '350051058': 'fiche de la résidence voisine, Triskell',
+  '310031844': 'fiche au 10 et non au 8, établissement différent',
+  '310033394': "fiche d'une résidence universitaire à la même adresse",
+};
+
+/* Acceptées à la relecture : la fiche porte le nom du gestionnaire, à l'adresse exacte. L'identifiant est fixé : une
+ * autre fiche rendue un jour ne passerait pas. */
+const ACCEPTEES = {
+  '330791351': ['ChIJYTt2lcYnVQ0Rj-sNYjPCGRQ', 'fiche du gestionnaire, Habitats Jeunes Le Levain, au même numéro'],
+  '440003879': ['ChIJNQTF_7LuBUgRRtGnh37eyRc', 'fiche du gestionnaire, Adelis, foyer de jeunes travailleurs au même numéro'],
+};
+
 const RANG = { accepte: 2, a_verifier: 1, aucun: 0 };
 function meilleur(jugements) {
   return jugements.filter(Boolean).sort((a, b) => (RANG[b.verdict] - RANG[a.verdict]) || (b.similarite - a.similarite) || (a.d - b.d))[0] || null;
@@ -240,6 +257,15 @@ function residences() {
   const out = [];
   for (const r of lireJeu('crous-residences.json')) out.push({ jeu: 'crous', id: String(r.id), nom: r.nom, adresse: r.adresse, lat: r.lat, lon: r.lon });
   for (const r of lireJeu('fjt.json')) out.push({ jeu: 'fjt', id: String(r.finess), nom: r.nom, adresse: adresseLigne(r), lat: r.lat, lon: r.lon });
+  /* Hors Île-de-France : les seuls foyers publiés, sous le nom et l'adresse vérifiés que la page affiche. */
+  const publies = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'departements.json'), 'utf8')).publication.fjt;
+  const verifies = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'foyers-verifies.json'), 'utf8')).foyers;
+  for (const r of lireJeu('france/fjt.json')) {
+    const v = verifies[r.finess];
+    if (!publies.includes(r.dep) || !v || v.ecarte) continue;
+    const x = { ...r, ...v };
+    out.push({ jeu: 'fjt', id: String(r.finess), nom: x.nom, adresse: adresseLigne(x), lat: x.lat, lon: x.lon });
+  }
   for (const r of lireJeu('residences-autonomie.json')) out.push({ jeu: 'residences-autonomie', id: String(r.finess), nom: r.nom, adresse: adresseLigne(r), lat: r.lat, lon: r.lon });
   const sansCoord = out.filter((r) => r.lat == null || r.lon == null);
   if (sansCoord.length) throw new Error(`${sansCoord.length} résidence(s) sans coordonnées : impossible de juger une fiche`);
@@ -270,7 +296,10 @@ async function apparier(res) {
     appels = 2;
   }
   const base = { jeu: res.jeu, id: res.id, nom: res.nom, adresse: res.adresse, lat: res.lat, lon: res.lon, appels, candidats: jugements.filter(Boolean).length };
+  if (REFUSEES[res.id]) return { ...base, verdict: 'aucun', motif: 'refusée à la relecture : ' + REFUSEES[res.id] };
   if (!choix) return { ...base, verdict: 'aucun', motif: 'aucune fiche exploitable rendue par Google Maps' };
+  const acc = ACCEPTEES[res.id];
+  if (acc && choix.fiche.placeId === acc[0]) { choix.verdict = 'accepte'; choix.motif = `acceptée à la relecture : ${acc[1]}`; }
   return {
     ...base,
     verdict: choix.verdict, motif: choix.motif || 'aucune fiche à moins de ' + SEUILS.distanceVerifierM + ' m qui concorde',

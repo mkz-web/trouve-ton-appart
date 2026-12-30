@@ -7,7 +7,7 @@
  * acces.json(chemin) rend un fichier JSON du site ; acces.maintenant() la date du jour (le banc la fixe) ; acces.max la
  * longueur admise, 1 500 caractères par défaut (budget de l'agent du navigateur, le serveur MCP donne plus).
  */
-import { calculerPlafonds, communesCitees, communesMetropole, communesVoisinesDeNom, nombre, norm, parcCommune, preparerCommunes, proposerCommunes, proposerMetropole, residencesProches, verdictCommune } from "../assistant/regles.mjs";
+import { calculerPlafonds, communesCitees, communesMetropole, communesVoisinesDeNom, delaiHorsIdf, nombre, norm, parcCommune, preparerCommunes, proposerCommunes, proposerMetropole, residencesProches, verdictCommune } from "../assistant/regles.mjs";
 import { reponseUrgence, urgenceDe } from "../assistant/urgences.mjs";
 
 export const SITE = "https://trouve-ton-appart.fr";
@@ -50,21 +50,32 @@ function codePostal(saisie) {
 const departementEcrit = (saisie) => ((saisie.match(/[ (]+(\d{2,3}|2[ab])\)?\s*$/i) || [])[1] || "").toUpperCase();
 // « Boulogne-sur-Mer » n'est pas Boulogne-Billancourt : une commune de métropole porte ce nom entier, et le nom francilien
 // ne le prolonge pas. Un département écrit l'emporte toujours sur un nom d'usage.
-const autreCommune = (saisie, c, M) => {
-  const dep = departementEcrit(saisie), exactes = communesMetropole(saisie, M);
+const autreCommune = (saisie, c, exactes) => {
+  const dep = departementEcrit(saisie);
   if (/^751/.test(c.c)) return false;
   return (dep && dep !== String(c.d)) || (exactes.length > 0 && !exactes.some((x) => x.n === c.n || c.n.startsWith(x.n)));
 };
 function trouverCommune(saisie, D, noms, M) {
-  if (!saisie) return { refus: "Commune manquante : donnez un nom de commune d'Île-de-France ou un arrondissement de Paris, par exemple « Meaux » ou « Paris 11e »." };
+  if (!saisie) return { refus: "Commune manquante : donnez un nom de commune ou un arrondissement de Paris, par exemple « Meaux », « Paris 11e » ou « Lyon »." };
   const postal = codePostal(saisie);
   if (postal) return postal;
+  // « Montpellier 34000 » : le nom suffit, le code postal qui l'accompagne ne sert qu'à dire le département.
+  const accole = saisie.match(/^(.*[^\d\s,(].*?)[\s,(]+(\d{2})(\d{3})\)?$/);
+  if (accole && accole[2] !== "75") return trouverCommune(`${accole[1].trim()} (${accole[2] === "20" ? (Number(accole[3]) >= 200 && Number(accole[3]) !== 600 ? "2B" : "2A") : accole[2]})`, D, noms, M);
   const P = preparerCommunes(D, noms);
   // « attente logement social à » : la forme qui lève l'ambiguïté des communes au nom courant.
   const l = communesCitees(`attente logement social à ${saisie}`, P, 1);
-  if (l.length && !autreCommune(saisie, l[0], M)) return { commune: l[0], autres: l.omises.concat(l.homonymes) };
-  const proches = proposerCommunes(saisie, D, 4).map((c) => `${c.n} (${c.d})`);
-  return { refus: `« ${saisie} » n'est pas reconnue parmi les communes d'Île-de-France.${proches.length ? ` Noms proches : ${proches.join(", ")}.` : " Les délais par commune ne couvrent que Paris et l'Île-de-France."}` };
+  // « Valence » n'est pas Valence-en-Brie : un petit nom francilien sans délai publié ne prend pas la place d'une ville qui porte le nom entier.
+  const cherche = communesMetropole(saisie, M), entieres = cherche.filter((c) => !M.idf.includes(c.d));
+  const mince = l.length && norm(l[0].n) !== norm(saisie) && !/^75/.test(l[0].c) && (l[0].m == null || (l[0].a != null && l[0].a < D.seuil));
+  if (mince && entieres.length && !departementEcrit(saisie)) return { refus: `Plusieurs communes répondent au nom « ${saisie} » : ${[...entieres.slice(0, 7), l[0]].map((c) => `${c.n} (${c.d})`).join(", ")}. Précisez le département, par exemple « ${entieres[0].n} (${entieres[0].d}) ».` };
+  if (l.length && !autreCommune(saisie, l[0], cherche)) return { commune: l[0], autres: l.omises.concat(l.homonymes) };
+  // Ailleurs en métropole : un nom porté par plusieurs communes demande le département, il ne se devine pas.
+  const exactes = entieres;
+  if (exactes.length === 1) return { ailleurs: exactes[0], autres: communesVoisinesDeNom(saisie, exactes[0], M) };
+  const proches = (exactes.length ? exactes.slice(0, 8) : [...proposerCommunes(saisie, D, 2), ...proposerMetropole(saisie, M, 4).filter((c) => !M.idf.includes(c.d))]).map((c) => `${c.n} (${c.d})`);
+  if (exactes.length) return { refus: `Plusieurs communes répondent au nom « ${saisie} » : ${proches.join(", ")}. Précisez le département, par exemple « ${proches[0]} ».` };
+  return { refus: `« ${saisie} » n'est pas reconnue parmi les communes de France métropolitaine.${proches.length ? ` Noms proches : ${proches.join(", ")}.` : ""}` };
 }
 // Plafonds : toute la métropole. Le nom exact d'abord, puis les noms d'usage franciliens (« Évry », « Vitry »).
 function trouverCommuneFrance(saisie, D, noms, M) {
@@ -93,6 +104,11 @@ async function delai(acces, e) {
   const [D, F, A, M] = await Promise.all([acces.json("/data/delais-communes.json"), acces.json("/data/fiche-communes.json"), acces.json("/data/assistant.json"), acces.json("/data/communes-plafonds.json")]);
   const t = trouverCommune(lireTexte(e.commune, 80), D, A.communes, M);
   if (t.refus) return refus(t.refus);
+  if (t.ailleurs) {
+    const r = delaiHorsIdf(t.ailleurs, await acces.json("/data/delais-departements.json"));
+    if (!r) return refus(`Le site n'a pas de délai pour ${nomCommune(t.ailleurs)}.`);
+    return { texte: [`Logement social, ${nomCommune(t.ailleurs)} :`, ...r.lignes.map((l) => "- " + l), ...ligneAutres(t.autres), `Source : ${r.source}. ${SITE}${r.url}`, `Déposer une demande : ${SITE}/guides/demande-logement-social/`].join("\n") };
+  }
   const c = t.commune;
   const L = [`Logement social, ${nomCommune(c)} :`, ...verdictCommune(c, D).map((l) => "- " + l), ...ligneAutres(t.autres)];
   L.push(`Source : DRIHL, demandes et attributions ${D.mil}, premier choix des demandeurs. ${SITE}/logement-social/delais/`);

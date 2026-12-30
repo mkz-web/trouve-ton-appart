@@ -1,0 +1,369 @@
+{
+ "13": {
+  "ville": "Marseille",
+  "villeCode": "13055",
+  "exemples": [
+   "Aix-en-Provence"
+  ],
+  "du": "des Bouches-du-Rhône",
+  "logement": [
+   {
+    "fait": "La demande se crée en ligne sur le portail national, ou auprès d'un guichet enregistreur : la préfecture indique où trouver celui de votre commune.",
+    "page": "https://www.bouches-du-rhone.gouv.fr/Demarches/Logement/Je-veux-des-informations-sur-l-enregistrement-de-ma-Demande-de-Logement-Social-DLS"
+   },
+   {
+    "fait": "La Métropole Aix-Marseille-Provence a adopté le 3 décembre 2026 une même grille de points pour toutes ses communes (la « cotation »).",
+    "page": "https://ampmetropole.fr/cohesion-sociale-insertion/politique-de-la-ville/logement-social/logement-social-la-metropole-adopte-des-regles-communes-pour-les-attributions-et-linformation-des-demandeurs/"
+   },
+   {
+    "fait": "Recours DALO, pour une demande restée sans proposition : possible après 30 mois d'attente.",
+    "page": "https://www.formulaires.service-public.gouv.fr/cerfas/15036/notice/51754"
+   },
+   {
+    "fait": "Conseil gratuit : l'ADIL (agence d'information sur le logement) des Bouches-du-Rhône, 15 avenue Robert Schuman à Marseille, 04 96 11 12 00.",
+    "page": "https://anil.org/adil-13"
+   }
+  ],
+  "fjt": [
+   {
+    "fait": "Au 30 décembre 2026, l'AAJT ne prend plus de dossier à Marseille : trop de demandes. À Vitrolles, le dossier se dépose au 100 avenue de Marseille.",
+    "page": "https://aajt.fr/AAJT/?p=demande_habitat"
+   },
+   {
+    "fait": "À Salon-de-Provence, contactez directement la résidence ADAMAL.",
+    "page": "https://www.salondeprovence.fr/services-au-quotidien/logement/logement-etudiant/foyer-jeunes-travailleurs-adamal/"
+   }
+  ],
+  "avec": "les Bouches-du-Rhône"
+ },
+ "31": {
+  "ville": "Toulouse",
+  "villeCode": "31555",
+  "exemples": [
+   "Colomiers",
+   "Blagnac"
+  ],
+  "du": "de la Haute-Garonne",
+  "logement": [
+   {
+    "fait": "La demande se fait en ligne sur demandelogement31.fr, ou en déposant un dossier complet dans un lieu d'accueil, dont Toulouse Métropole publie la liste.",
+    "page": "https://metropole.toulouse.fr/demarches/faire-une-demande-de-logement-social"
+   },
+   {
+    "fait": "Toulouse Métropole note chaque dossier (la « cotation ») : le mieux noté n'est pas forcément retenu.",
+    "page": "https://metropole.toulouse.fr/demarches/faire-une-demande-de-logement-social"
+   },
+   {
+    "fait": "Recours DALO, pour une demande restée sans proposition : possible après 36 mois d'attente.",
+    "page": "https://www.formulaires.service-public.gouv.fr/cerfas/15036/notice/51754"
+   },
+   {
+    "fait": "Conseil gratuit : l'ADIL (agence d'information sur le logement) de la Haute-Garonne, 4 rue Furgole à Toulouse, 05 61 22 46 22.",
+    "page": "https://anil.org/adil-31/horaires-et-permanences"
+   }
+  ],
+  "fjt": [
+   {
+    "fait": "Habitat Jeunes Ô Toulouse propose une demande de logement en ligne sur la page de chaque résidence.",
+    "page": "https://www.otoulouse.org/logement/residence-jolimont-2/"
+   },
+   {
+    "fait": "Sur le site d'Habitat Jeunes Occitanie, la demande en ligne part vers la résidence choisie. Pour la suivre, contactez directement cette résidence.",
+    "page": "https://www.habitatjeunesoccitanie.org/logement/residence-demoiselles/"
+   },
+   {
+    "fait": "À l'UCRM, une seule demande vaut pour toutes les résidences de l'association.",
+    "page": "https://habitatjeunes.ucrm.fr/demande-de-logement/"
+   }
+  ],
+  "avec": "la Haute-Garonne"
+ },
+ "33": {
+  "ville": "Bordeaux",
+  "villeCode": "33063",
+  "exemples": [
+   "Mérignac",
+   "Libourne"
+  ],
+  "du": "de la Gironde",
+  "logement": [
+   {
+    "fait": "La demande se dépose en ligne sur le portail national, ou dans un lieu d'accueil : Bordeaux Métropole les présente sur une carte.",
+    "page": "https://www.bordeaux-metropole.fr/a-votre-service/services-aux-particuliers/me-loger/je-veux-acceder-a-logement-social"
+   },
+   {
+    "fait": "Depuis janvier 2024, Bordeaux Métropole attribue des points à chaque demande (la « cotation »).",
+    "page": "https://www.bordeaux-metropole.fr/a-votre-service/services-aux-particuliers/me-loger/je-veux-acceder-a-logement-social"
+   },
+   {
+    "fait": "Recours DALO, pour une demande restée sans proposition : possible après 36 mois d'attente.",
+    "page": "https://www.formulaires.service-public.gouv.fr/cerfas/15036/notice/51754"
+   },
+   {
+    "fait": "Conseil gratuit : l'ADIL (agence d'information sur le logement) de la Gironde, 4 rue Gustave Hertz à Pessac, 05 57 10 09 10.",
+    "page": "https://anil.org/adil-33"
+   }
+  ],
+  "fjt": [
+   {
+    "fait": "Habitats Jeunes Le Levain reçoit les demandes en ligne à tout moment ; un entretien précède la commission.",
+    "page": "https://www.habitatsjeuneslelevain.org/processus-de-demande-de-logement/"
+   },
+   {
+    "fait": "Technowest Logement Jeunes prend les demandes en ligne, pour les 16 à 30 ans.",
+    "page": "https://www.technowest-logement-jeunes.com/residences.html"
+   },
+   {
+    "fait": "Jeunesse Habitat Solidaire prend les demandes sur son site, puis vous recontacte.",
+    "page": "https://jhas.fr/contact"
+   },
+   {
+    "fait": "Sur le bassin d'Arcachon, la demande se fait en ligne ; sans logement libre, elle est à actualiser au trimestre suivant.",
+    "page": "https://habitat-jeunes-bassin-arcachon.fr/demande-de-logement"
+   },
+   {
+    "fait": "À Libourne, Habitat Jeunes en Pays Libournais a sa propre demande en ligne.",
+    "page": "https://www.hajpl.net/"
+   }
+  ],
+  "avec": "la Gironde"
+ },
+ "34": {
+  "ville": "Montpellier",
+  "villeCode": "34172",
+  "exemples": [
+   "Béziers",
+   "Sète"
+  ],
+  "du": "de l'Hérault",
+  "logement": [
+   {
+    "fait": "La demande se dépose en ligne sur le portail national, ou à un point d'accueil : le portail indique les adresses.",
+    "page": "https://www.demande-logement-social.gouv.fr/"
+   },
+   {
+    "fait": "Recours DALO, pour une demande restée sans proposition : possible après 36 mois d'attente.",
+    "page": "https://www.formulaires.service-public.gouv.fr/cerfas/15036/notice/51754"
+   },
+   {
+    "fait": "Conseil gratuit : l'ADIL (agence d'information sur le logement) de l'Hérault, 4 bis rue Rondelet à Montpellier, 04 67 55 55 55.",
+    "page": "https://anil.org/adil-34"
+   }
+  ],
+  "fjt": [
+   {
+    "fait": "Habitat Jeunes Montpellier prend les demandes en ligne : 16 à 29 ans, en emploi, en études ou en formation, avec la garantie Visale et au moins 600 € de ressources par mois. La demande se renouvelle tous les deux mois.",
+    "page": "https://www.habitat-jeunes-montpellier.org/nos-residences/faire-ma-demande-de-logement/"
+   },
+   {
+    "fait": "À Sète, la demande se fait en ligne, avec pièce d'identité, justificatif d'activité et justificatif de ressources.",
+    "page": "https://habitatjeunessete.fr/nos-residences/demande-sihaj/"
+   },
+   {
+    "fait": "À Béziers, Béziers Habitat Jeunes a sa propre demande, pour les 16 à 30 ans en formation, en études, en stage ou en emploi.",
+    "page": "https://bhaj.fr/infos-pratiques"
+   }
+  ],
+  "avec": "l'Hérault"
+ },
+ "35": {
+  "ville": "Rennes",
+  "villeCode": "35238",
+  "exemples": [
+   "Saint-Malo",
+   "Vitré"
+  ],
+  "du": "de l'Ille-et-Vilaine",
+  "logement": [
+   {
+    "fait": "La demande se fait en ligne sur Demande logement 35, qui indique aussi le nombre de logements et les délais par commune.",
+    "page": "https://logement.metropole.rennes.fr/demander-un-logement-social"
+   },
+   {
+    "fait": "Sans internet, passez par un guichet du département ; à Rennes, prenez rendez-vous au 02 23 62 16 30.",
+    "page": "https://logement.metropole.rennes.fr/demander-un-logement-social"
+   },
+   {
+    "fait": "Recours DALO, pour une demande restée sans proposition : possible après 36 mois d'attente sur Rennes Métropole, et 30 mois ailleurs (39 et 36 mois si vous êtes déjà locataire du parc social).",
+    "page": "https://www.formulaires.service-public.gouv.fr/cerfas/15036/notice/51754"
+   },
+   {
+    "fait": "Conseil gratuit : l'ADIL (agence d'information sur le logement) d'Ille-et-Vilaine, 22 rue Poullain-Duparc à Rennes, 02 99 78 27 27.",
+    "page": "https://anil.org/adil-35/horaires-et-permanences"
+   }
+  ],
+  "fjt": [
+   {
+    "fait": "Dans Rennes Métropole, demandez d'abord un logement social et la garantie Visale. Une seule demande en ligne vaut ensuite pour les résidences des Amitiés Sociales et de l'ASJP.",
+    "page": "https://logement-jeunes-rm.fr/residences-habitat-jeunes"
+   },
+   {
+    "fait": "Jeunes Infos Logement, à Rennes (02 99 53 00 00), aide à constituer le dossier.",
+    "page": "https://logement-jeunes-rm.fr/residences-habitat-jeunes"
+   },
+   {
+    "fait": "À Saint-Malo, Dinard et Pleurtuit, le Point Logement Jeunes de Ty al Levenez est le contact unique.",
+    "page": "https://habitatjeunes.ty-al-levenez.fr/nos-logements.html"
+   },
+   {
+    "fait": "À Redon et Bain-de-Bretagne, la demande se dépose en ligne auprès de la MAPAR.",
+    "page": "https://mapar.fr/hebergements-jeunes/residences/redon/"
+   },
+   {
+    "fait": "À Fougères, contactez Posabitat, par téléphone, sur place ou en ligne.",
+    "page": "https://posabitat.com/habitat-jeune/"
+   }
+  ],
+  "avec": "l'Ille-et-Vilaine"
+ },
+ "44": {
+  "ville": "Nantes",
+  "villeCode": "44109",
+  "exemples": [
+   "Saint-Nazaire",
+   "Rezé"
+  ],
+  "du": "de la Loire-Atlantique",
+  "logement": [
+   {
+    "fait": "La demande se fait en ligne sur demandelogement44.fr, la plateforme du département.",
+    "page": "https://metropole.nantes.fr/mes-services-mon-quotidien/faire-une-demande-de-logement-social"
+   },
+   {
+    "fait": "À Nantes, la Maison de l'Habitant (12 rue du Président-Herriot) renseigne sur place ; l'ADIL (agence d'information sur le logement) y donne un conseil gratuit, 02 40 89 30 15.",
+    "page": "https://anil.org/adil-44"
+   },
+   {
+    "fait": "Recours DALO, pour une demande restée sans proposition : possible après 36 mois d'attente sur Nantes Métropole, et 32 mois ailleurs dans le département.",
+    "page": "https://www.formulaires.service-public.gouv.fr/cerfas/15036/notice/51754"
+   },
+   {
+    "fait": "Chaque demande est classée par points (la « cotation »), selon des critères fixés par l'intercommunalité.",
+    "page": "https://www.demandelogement44.fr/imhowebGP44/pages/44/conditions-dattribution-et-priorites.html"
+   }
+  ],
+  "fjt": [
+   {
+    "fait": "Pour les résidences Adelis, un dossier unique en ligne suffit : vous choisissez ensuite vos résidences.",
+    "page": "https://www.mademande-habitatjeunes.fr/notre-association/"
+   },
+   {
+    "fait": "Edit de Nantes Habitat Jeunes a son propre formulaire en ligne.",
+    "page": "https://www.edit-nantes.fr/"
+   },
+   {
+    "fait": "À Nantes, le CLLAJ Passerelle (9 rue de Bréa, 02 40 69 61 72) conseille gratuitement les 18 à 30 ans.",
+    "page": "https://www.edit-nantes.fr/comment-sinscrire/"
+   },
+   {
+    "fait": "En presqu'île guérandaise, l'APHJ fait remplir un formulaire à télécharger.",
+    "page": "https://aphj-logement.fr/contact/"
+   },
+   {
+    "fait": "Autour de Machecoul et de Grand Lieu, appelez d'abord l'association ; une commission examine ensuite le dossier.",
+    "page": "https://www.habitatjeunes-gml.com/procedure-entree/"
+   }
+  ],
+  "avec": "la Loire-Atlantique"
+ },
+ "59": {
+  "ville": "Lille",
+  "villeCode": "59350",
+  "exemples": [
+   "Roubaix",
+   "Dunkerque"
+  ],
+  "du": "du Nord",
+  "logement": [
+   {
+    "fait": "La demande s'enregistre en ligne sur le portail national. Dans la métropole de Lille, chaque commune a un point d'accueil pour vous renseigner, mais certains seulement enregistrent la demande.",
+    "page": "https://logementsocial.lillemetropole.fr/sinformer/je-minforme-sur-le-logement-social"
+   },
+   {
+    "fait": "La métropole répond aussi au téléphone, 03 20 21 66 00.",
+    "page": "https://logementsocial.lillemetropole.fr/sinformer/je-minforme-sur-le-logement-social"
+   },
+   {
+    "fait": "Recours DALO, pour une demande restée sans proposition : possible après 24 mois d'attente, 21 mois dans l'arrondissement de Dunkerque et 18 mois en Sambre-Avesnois (24 mois partout si vous êtes déjà locataire du parc social).",
+    "page": "https://www.formulaires.service-public.gouv.fr/cerfas/15036/notice/51754"
+   },
+   {
+    "fait": "Conseil gratuit : l'ADIL (agence d'information sur le logement) du Nord et du Pas-de-Calais, 7 bis rue Racine à Lille, 03 59 61 62 59.",
+    "page": "https://adilnord.fr"
+   }
+  ],
+  "fjt": [
+   {
+    "fait": "À Lille, la MAJT prend les demandes par téléphone ou par un formulaire en ligne.",
+    "page": "https://www.majt-lille.org/V2/fjt-thumesnil/"
+   },
+   {
+    "fait": "Arcadis (Roubaix, Tourcoing, Halluin) reçoit les demandes en ligne toute l'année : précisez le foyer visé.",
+    "page": "https://arcadis-hif.org/processus-demande-logement/"
+   },
+   {
+    "fait": "Chez Prim'Toit (Douai, Cambrai, Valenciennes), une commission d'orientation décide des admissions.",
+    "page": "https://primtoit.fr/nos-territoires-et-hebergements/loffre-sur-le-territoire-du-douaisis/"
+   },
+   {
+    "fait": "En Flandre, la demande se fait auprès de l'équipe de la résidence choisie.",
+    "page": "https://accueilfjt.wixsite.com/rhjflandre/hazebrouck"
+   }
+  ],
+  "avec": "le Nord"
+ },
+ "69": {
+  "ville": "Lyon",
+  "villeCode": "69123",
+  "exemples": [
+   "Villeurbanne",
+   "Vénissieux"
+  ],
+  "du": "du Rhône",
+  "perimetre": "Dans tout le Rhône, métropole de Lyon comprise",
+  "ensemble": "dans tout le Rhône",
+  "logement": [
+   {
+    "fait": "En ligne, la demande se dépose et se suit sur la plateforme de la Métropole, logementsocial.grandlyon.com.",
+    "page": "https://www.grandlyon.com/mes-services-au-quotidien/se-loger-ameliorer-ou-louer-son-logement/demander-un-logement-social"
+   },
+   {
+    "fait": "Un guichet de proximité peut aussi l'enregistrer : la page de la Métropole donne la liste.",
+    "page": "https://www.grandlyon.com/mes-services-au-quotidien/se-loger-ameliorer-ou-louer-son-logement/demander-un-logement-social"
+   },
+   {
+    "fait": "Recours DALO, pour une demande restée sans proposition : possible après 42 mois d'attente, ou 48 mois si vous êtes déjà locataire du parc social.",
+    "page": "https://www.formulaires.service-public.gouv.fr/cerfas/15036/notice/51754"
+   },
+   {
+    "fait": "Conseil gratuit : l'ADIL (agence d'information sur le logement) du Rhône et de la Métropole de Lyon, 9 rue Vauban à Lyon, 04 78 52 84 84.",
+    "page": "https://anil.org/adil-69/horaires-et-permanences"
+   }
+  ],
+  "fjt": [
+   {
+    "fait": "Popinns, qui gère plusieurs résidences à Lyon et Villeurbanne, reçoit les demandes par sa centrale de réservation, au 04 72 78 03 04, ou par son formulaire de contact.",
+    "page": "https://popinns.org/contact"
+   },
+   {
+    "fait": "La YMCA de Villeurbanne demande une pré-inscription en ligne et la garantie Visale, puis étudie le dossier en commission.",
+    "page": "https://www.ymca-villeurbanne.com/demande-logement-lyon"
+   },
+   {
+    "fait": "Relais Jeunes, à Villeurbanne, n'étudie que les dossiers complets ; un entretien précède la commission.",
+    "page": "https://www.relais-jeunes.com/"
+   },
+   {
+    "fait": "Habitat et Humanisme Rhône utilise un seul dossier à télécharger pour ses foyers.",
+    "page": "https://www.habitat-humanisme.org/wp-content/uploads/2023/06/dossier-de-candidature-etudiantsjeunesactifs-fjt.pdf"
+   }
+  ],
+  "avec": "le Rhône"
+ },
+ "_meta": {
+  "role": "Démarches locales des départements ouverts hors Île-de-France, lues une à une sur les pages citées. Le build refuse un département ouvert sans elles.",
+  "verifieLe": "2026-12-30",
+  "dalo": "Délais au-delà desquels un recours DALO est possible : annexe de la notice officielle du formulaire, relue le 30 décembre 2026.",
+  "unionFjt": "https://www.habitatjeunes.org/carte-des-logements/"
+ }
+}

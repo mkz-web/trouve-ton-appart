@@ -12,8 +12,8 @@ export const OUTILS = [
   {
     name: "delai_logement_social",
     title: "Délai d'un logement social par commune",
-    description: "Donne, pour une commune d'Île-de-France ou un arrondissement de Paris, le délai d'attente médian d'un logement social (HLM), le nombre de demandes pour une attribution, le parc social et les résidences CROUS, foyers de jeunes travailleurs et résidences autonomie à moins de 5 km. Données officielles datées. Social housing waiting time by town, Paris region, in French.",
-    inputSchema: objet({ commune: { type: "string", description: "Nom de la commune, ou arrondissement de Paris. Exemples : Meaux, Saint-Denis, Paris 11e." } }, ["commune"]),
+    description: "Donne le délai d'attente médian d'un logement social (HLM) et le nombre de demandes pour une attribution : par commune en Île-de-France et dans huit départements (Lyon, Marseille, Toulouse, Lille...), par département ailleurs en métropole. En Île-de-France, ajoute le parc social et les résidences à moins de 5 km. Données officielles datées. Social housing waiting time by town, mainland France, in French.",
+    inputSchema: objet({ commune: { type: "string", description: "Commune ou arrondissement de Paris, avec le numéro du département si le nom est courant. Exemples : Meaux, Lyon, Valence (26), Paris 11e." } }, ["commune"]),
     annotations: LECTURE,
   },
   {

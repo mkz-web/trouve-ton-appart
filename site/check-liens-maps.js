@@ -41,6 +41,9 @@ const DIST = path.join(__dirname, 'dist');
 const PLACE_IDS = path.join(__dirname, 'data', 'place-ids.json');
 const ARGS = process.argv.slice(2);
 const opt = (n) => { const a = ARGS.find((x) => x.startsWith(`--${n}=`)); return a ? a.slice(n.length + 3) : null; };
+/* Une option inconnue s'arrête ici : « --help » lançait les 900 liens (30/12/2026). */
+const INCONNUE = ARGS.find((x) => x !== '--verbeux' && !/^--(jeu|ids|limite|concurrence)=/.test(x));
+if (INCONNUE) { console.error(`option inconnue : ${INCONNUE}`); process.exit(2); }
 const VERBEUX = ARGS.includes('--verbeux');
 const JEU = opt('jeu');
 const IDS = opt('ids') ? new Set(opt('ids').split(',').map((x) => x.trim()).filter(Boolean)) : null; // --ids=1268,750064826 : rejouer des résidences précises

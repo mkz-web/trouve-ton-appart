@@ -8,7 +8,7 @@
     "demande-logement-social": {
       "publie": "2026-06-10",
       "modifie": "2026-12-30",
-      "empreinte": "3967dfef70f6c696"
+      "empreinte": "f8e108b80f0509af"
     },
     "bail-mobilite": {
       "publie": "2026-06-10",
@@ -38,7 +38,7 @@
     "recours-dalo": {
       "publie": "2026-06-10",
       "modifie": "2026-12-30",
-      "empreinte": "8e85f59e230c817d"
+      "empreinte": "cf00b50377e564ed"
     },
     "aide-mobili-jeune": {
       "publie": "2026-06-10",
@@ -58,7 +58,7 @@
     "foyer-jeune-travailleur": {
       "publie": "2026-06-10",
       "modifie": "2026-12-30",
-      "empreinte": "7160fe44125073ea"
+      "empreinte": "5a1e0f79966805ad"
     },
     "encadrement-des-loyers-paris": {
       "publie": "2026-06-10",
@@ -77,8 +77,8 @@
     },
     "residence-sociale": {
       "publie": "2026-07-13",
-      "modifie": "2026-09-29",
-      "empreinte": "005c7fc72e7be69a"
+      "modifie": "2026-12-30",
+      "empreinte": "b1910425fb482065"
     },
     "logement-fonctionnaire": {
       "publie": "2026-07-13",
@@ -88,7 +88,7 @@
     "plafond-ressources-logement-social": {
       "publie": "2026-07-19",
       "modifie": "2026-12-30",
-      "empreinte": "5aa046d23ed270fb"
+      "empreinte": "a3ce25678af37ae0"
     },
     "bail-reel-solidaire": {
       "publie": "2026-07-19",

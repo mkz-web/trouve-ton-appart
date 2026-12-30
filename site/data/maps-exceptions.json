@@ -14,6 +14,22 @@
    "mode": "coordonnees",
    "motif": "Google Maps rend une liste de résultats (le parc de Villeroy) pour « 14 avenue du Parc de Villeroy, 91540 Mennecy », avec ou sans la commune ; la Base Adresse Nationale ne connaît que « Parc de Villeroy » à 510 m du point FINESS ; aucune fiche Google à moins de 300 m (le plus proche est un collège).",
    "mesure": "2026-09-10"
+  },
+  {
+   "jeu": "fjt",
+   "id": "350051058",
+   "nom": "Résidence Le Patio Saint-Martin",
+   "mode": "coordonnees",
+   "motif": "Google Maps ouvre la fiche de la résidence voisine, Triskell, pour « 11 bis avenue Gros Malhon, 35000 Rennes » ; la Base Adresse Nationale situe l'adresse au point publié.",
+   "mesure": "2026-12-30"
+  },
+  {
+   "jeu": "fjt",
+   "id": "590058202",
+   "nom": "Résidence Habitat Jeunes Le Houtland, Merville",
+   "mode": "coordonnees",
+   "motif": "Google Maps ouvre une salle d'animation de la même place pour « 17 place François Mitterrand, 59660 Merville » ; la Base Adresse Nationale situe l'adresse au point publié.",
+   "mesure": "2026-12-30"
   }
  ]
 }

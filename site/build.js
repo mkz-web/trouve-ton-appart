@@ -188,6 +188,8 @@ const statsMax = delaisTries.length ? Math.round(delaisTries[delaisTries.length 
 const SUITES_HORS_GUIDES = {
   '/logement-social/delais/': { titre: "L'Observatoire des délais, commune par commune", resume: "Combien de mois d'attente et combien de demandes pour une attribution, dans chaque commune classable.", icone: 'delais', theme: 'logement-social', dispo: () => !!TENSION },
   '/logement-social/chiffres/': { titre: 'Le logement social en chiffres', resume: 'Parc, loyer médian au m², vacance et taux SRU, commune par commune.', icone: 'logement-social', theme: 'logement-social', dispo: () => !!LS_COMMUNES },
+  '/logement-social/delais/france/': { titre: 'Les délais, département par département', resume: "L'attente et le nombre de demandes dans toute la métropole, avec la carte.", icone: 'delais', theme: 'logement-social', dispo: () => read('departements.json').publication.delais.length > 0 },
+  '/foyers-jeunes-travailleurs/france/': { titre: 'Les foyers de jeunes travailleurs par ville', resume: 'Lyon, Marseille, Toulouse, Lille… : adresses vérifiées, contacts et candidature.', icone: 'foyer-jeune-travailleur', theme: 'etudiant', dispo: () => read('departements.json').publication.fjt.length > 8 },
   '/diagnostic/': { titre: 'Le diagnostic logement en 2 minutes', resume: 'Sept questions, et votre feuille de route : urgences, démarches, aides et pistes.', icone: 'diagnostic', theme: null, dispo: () => !!DIAG },
   '/outils/': { titre: 'Les trois outils gratuits du site', resume: 'Diagnostic, simulateur de plafonds et vérificateur de loyer, sans inscription.', icone: 'diagnostic', theme: null, dispo: () => true },
   '/residences-crous/': { titre: "L'annuaire des résidences CROUS", resume: 'Adresses, services et lien de candidature des résidences universitaires publiques.', icone: 'etudiant', theme: 'etudiant', dispo: () => !!CROUS },
@@ -264,6 +266,8 @@ const PUBLICATION = (() => {
   for (const f of Object.keys(p)) {
     for (const c of p[f]) if (!DEP_NOMS[c]) throw new Error(`departements.json : ${f} publie le département « ${c} », absent de la liste`);
     if (new Set(p[f]).size !== p[f].length) throw new Error(`departements.json : doublon dans la publication de ${f}`);
+    /* Famille « delais » : jamais l'Île-de-France, qui a son Observatoire et les chiffres de la DRIHL. */
+    if (f === 'delais') { const idf = p[f].filter(c => DEPS_IDF.includes(c)); if (idf.length) throw new Error(`departements.json : delais publie ${idf.join(', ')}, département francilien.`); continue; }
     const manque = DEPS_IDF.filter(c => !p[f].includes(c));
     if (manque.length) throw new Error(`departements.json : ${f} ne publie plus ${manque.join(', ')}. Une page francilienne ne se retire pas par cette liste.`);
   }
@@ -283,6 +287,31 @@ function jeuFrance(famille, fichier) {
 }
 const CROUS_FRANCE = jeuFrance('crous', 'crous-residences');
 const FJT_FRANCE = jeuFrance('fjt', 'fjt');
+/* Hors Île-de-France, un foyer n'est publié que s'il a été vérifié sur le site de son gestionnaire
+ * (data/foyers-verifies.json) : une fiche « ouverte » dans FINESS ne prouve pas qu'on peut y loger.
+ * Une fiche du département sans vérification arrête le build ; une fiche écartée porte son motif. */
+const FOYERS_ECARTES = [];
+let FOYERS_VERIFIES_LE = '';
+if (FJT_FRANCE) {
+  const { _meta: mV, foyers: V } = read('foyers-verifies.json');
+  FOYERS_VERIFIES_LE = mV.moisFr;
+  FJT_FRANCE.records = FJT_FRANCE.records.filter(r => horsIdf('fjt').includes(r.dep)).map(r => {
+    const v = V[r.finess];
+    if (!v) throw new Error(`foyers-verifies.json : ${r.nom} (${r.finess}, ${r.dep}) n'a pas été vérifié. Une page ne sort pas avec un foyer sans preuve.`);
+    if (v.ecarte) { FOYERS_ECARTES.push(r.finess); return null; }
+    if (!v.nom || !v.gestionnaire || !/^https?:\/\//.test(v.page || '')) throw new Error(`foyers-verifies.json : ${r.finess} sans nom, gestionnaire ou page`);
+    return { ...r, nom: v.nom, adresse: v.adresse || r.adresse, cp: v.cp || r.cp, commune: v.commune || r.commune, tel: v.tel !== undefined ? v.tel : r.tel, gestionnaire: v.gestionnaire, page: v.page, reserve: v.public || null };
+  }).filter(Boolean);
+}
+if (!FOYERS_VERIFIES_LE) throw new Error('foyers-verifies.json : _meta.moisFr absent, la date de vérification serait fausse');
+const FICHES_DEP = read('departements-fiches.json');
+/** Faits locaux d'un département : chacun porte la page officielle où il a été lu. */
+function liensFiche(faits) {
+  return `<ul>${faits.map(x => {
+    if (!x.fait || !/^https:\/\//.test(x.page || '')) throw new Error(`departements-fiches.json : fait sans page officielle (${String(x.fait).slice(0, 50)})`);
+    return `<li>${telLien(x.fait)} <a href="${esc(x.page)}" rel="noopener" target="_blank">${esc(new URL(x.page).hostname.replace(/^www\./, ''))}</a></li>`;
+  }).join('')}</ul>`;
+}
 /* Tables servies au navigateur : l'Île-de-France seule, que lisent l'Observatoire, la fenêtre d'aide et les outils. */
 const DEP_SLUGS_IDF = parDep('slug', DEPS_IDF);
 const DEP_PREP_IDF = parDep('prep', DEPS_IDF);
@@ -1020,9 +1049,11 @@ function layout({ title, metaDescription, urlPath, h1: _h1, content, jsonLd = []
   const footData = [
     CROUS && '<li><a href="/residences-crous/">Résidences CROUS</a></li>',
     FJT && '<li><a href="/foyers-jeunes-travailleurs/">Foyers de jeunes travailleurs</a></li>',
+    FJT_FRANCE && '<li><a href="/foyers-jeunes-travailleurs/france/">Foyers de jeunes travailleurs par ville</a></li>',
     RES_AUTONOMIE && '<li><a href="/residences-autonomie/">Résidences autonomie (seniors)</a></li>',
     LS_COMMUNES && '<li><a href="/logement-social/chiffres/">Le logement social en chiffres</a></li>',
     TENSION && '<li><a href="/logement-social/delais/">Observatoire des délais du logement social</a></li>',
+    PUBLICATION.delais.length && '<li><a href="/logement-social/delais/france/">Délais du logement social par département</a></li>',
     '<li><a href="/outils/">Nos outils gratuits</a></li>',
     '<li><a href="/diagnostic/">Diagnostic logement (2 min)</a></li>',
     '<li><a href="/recherche/">Rechercher sur le site</a></li>',
@@ -1373,7 +1404,7 @@ ${TENSION && TENSION._meta.region ? `
   <div class="stats-head">
     <p class="kicker">Observatoire · données officielles</p>
     <h2>Combien de temps attend-on un logement social&nbsp;?</h2>
-    <p>La question que tout le monde pose, et à laquelle presque personne ne répond avec des chiffres. Nous les publions pour l'Île-de-France, commune par commune.</p>
+    <p>La question que tout le monde pose, et à laquelle presque personne ne répond avec des chiffres. Nous les publions pour chaque commune d'Île-de-France, et <a href="/logement-social/delais/france/">pour tous les départements de métropole</a>.</p>
   </div>
   <div class="stats">
     <div class="stat"><strong class="stat-n">${compteur(TENSION._meta.region.delaiMois)}</strong><span class="stat-u">mois</span><span class="stat-l">de délai médian en Île-de-France</span></div>
@@ -1394,7 +1425,7 @@ ${TENSION && TENSION._meta.region ? `
 <section class="notice">
   <h2>Pourquoi ce site&nbsp;?</h2>
   <p>En France, le logement est éclaté entre des dizaines de plateformes, de guichets et de dispositifs. Résultat&nbsp;: des droits non utilisés (Visale, Loca-Pass, logement intermédiaire…) et des parcours subis. Nous remettons de l'ordre&nbsp;: pas d'annonces dupliquées, pas de fausses promesses, mais des parcours clairs et des liens directs vers les sources qui font foi.</p>
-  <p>Le diagnostic, le simulateur de plafonds et la plupart des guides valent pour toute la France métropolitaine. Trois guides sont locaux&nbsp;: l'encadrement des loyers à Paris, les aides de la Ville de Paris et Solibail, en Île-de-France. Les annuaires de résidences, les délais et les chiffres commune par commune couvrent l'Île-de-France.</p>
+  <p>Le diagnostic, le simulateur de plafonds et la plupart des guides valent pour toute la France métropolitaine. Trois guides sont locaux&nbsp;: l'encadrement des loyers à Paris, les aides de la Ville de Paris et Solibail, en Île-de-France. Les <a href="/logement-social/delais/france/">délais du logement social</a> couvrent toute la métropole par département, et chaque commune en Île-de-France et dans huit autres départements. Les <a href="/foyers-jeunes-travailleurs/france/">foyers de jeunes travailleurs</a> couvrent ces mêmes territoires. Les résidences CROUS, les résidences autonomie et les chiffres du parc social restent limités à l'Île-de-France.</p>
   <p>Par où commencer&nbsp;? <a href="/diagnostic/">Le diagnostic logement</a> vous répond en 2&nbsp;minutes, gratuitement et sans inscription.</p>
 </section>`;
   pushIndex(`${SITE.name}, accueil`, '/', SITE.description, 'Page');
@@ -1437,14 +1468,17 @@ for (const p of PARCOURS) {
   /* Liens vers nos annuaires issus de l'open data (Phase 2) */
   const dataLinksOf = {
     etudiant: [
-      CROUS && { u: '/residences-crous/', t: `Les ${CROUS.records.length} résidences CROUS` },
-      FJT && { u: '/foyers-jeunes-travailleurs/', t: 'Les foyers de jeunes travailleurs' },
+      CROUS && { u: '/residences-crous/', t: `Les ${CROUS.records.length} résidences CROUS d'Île-de-France` },
+      FJT && { u: '/foyers-jeunes-travailleurs/', t: "Les foyers de jeunes travailleurs d'Île-de-France" },
+      FJT_FRANCE && { u: '/foyers-jeunes-travailleurs/france/', t: 'Les foyers de jeunes travailleurs dans les autres villes' },
     ],
     'logement-social': [
-      TENSION && { u: '/logement-social/delais/', t: "Observatoire des délais : où l'attente est la plus courte" },
-      LS_COMMUNES && { u: '/logement-social/chiffres/', t: 'Le logement social commune par commune : parc, loyers, vacance' },
-      RES_AUTONOMIE && { u: '/residences-autonomie/', t: `Les ${RES_AUTONOMIE.records.length} résidences autonomie (seniors)` },
-      FJT && { u: '/foyers-jeunes-travailleurs/', t: 'Les foyers de jeunes travailleurs' },
+      TENSION && { u: '/logement-social/delais/', t: "Observatoire des délais en Île-de-France" },
+      PUBLICATION.delais.length && { u: '/logement-social/delais/france/', t: 'Les délais partout ailleurs, par département' },
+      LS_COMMUNES && { u: '/logement-social/chiffres/', t: "Parc, loyers et vacance par commune en Île-de-France" },
+      RES_AUTONOMIE && { u: '/residences-autonomie/', t: `Les ${RES_AUTONOMIE.records.length} résidences autonomie d'Île-de-France (seniors)` },
+      FJT && { u: '/foyers-jeunes-travailleurs/', t: "Les foyers de jeunes travailleurs d'Île-de-France" },
+      FJT_FRANCE && { u: '/foyers-jeunes-travailleurs/france/', t: 'Les foyers de jeunes travailleurs dans les autres villes' },
     ],
     mobilite: [],
   };
@@ -1472,7 +1506,7 @@ ${p.slug === 'logement-social' && TENSION && TENSION._meta.region ? `
   <div class="stats-head">
     <p class="kicker">Observatoire · données officielles</p>
     <h2>Combien de temps attend-on&nbsp;? Les chiffres réels</h2>
-    <p>En Île-de-France, regardez où l'attente est la plus courte avant de choisir les communes de votre demande&nbsp;: l'écart est considérable d'une ville à l'autre. Pour les autres régions, <a href="/guides/demande-logement-social/">le guide de la demande</a> donne les ordres de grandeur par département.</p>
+    <p>En Île-de-France, regardez où l'attente est la plus courte avant de choisir les communes de votre demande&nbsp;: l'écart est considérable d'une ville à l'autre. Pour les autres régions, <a href="/logement-social/delais/france/">le tableau par département</a> donne l'attente partout en métropole.</p>
   </div>
   <div class="stats">
     <div class="stat"><strong class="stat-n">${compteur(TENSION._meta.region.delaiMois)}</strong><span class="stat-u">mois</span><span class="stat-l">de délai médian en Île-de-France</span></div>
@@ -1490,7 +1524,7 @@ ${p.slug === 'etudiant' ? `
 <section class="notice">
   <h2>Où chercher&nbsp;: les sources fiables pour ce profil</h2>
   ${annuaireBlock}
-  ${dataLinks ? `<h3>Nos données en Île-de-France (sources publiques)</h3><p class="pills">${dataLinks}</p>` : ''}
+  ${dataLinks ? `<h3>Nos données (sources publiques)</h3><p class="pills">${dataLinks}</p>` : ''}
   <p><a href="/annuaire/">Voir l'annuaire complet <span class="cta-arrow" aria-hidden="true">→</span></a></p>
 </section>`;
   pushIndex(p.h1, `/${p.slug}/`, p.metaDescription, 'Parcours');
@@ -2047,7 +2081,9 @@ hp.addEventListener('click',function(){scrollTo(0,0);var h1=document.querySelect
   const notres = [
     CROUS && { u: '/residences-crous/', t: `Résidences CROUS (${CROUS.records.length})`, d: 'Les résidences universitaires publiques d’Île-de-France : adresses, services, contact.' },
     FJT && { u: '/foyers-jeunes-travailleurs/', t: `Foyers de jeunes travailleurs (${FJT.records.length})`, d: 'Les FJT franciliens pour les 16-25 ans (jusqu’à 30 ans) : adresses et téléphones.' },
+    FJT_FRANCE && { u: '/foyers-jeunes-travailleurs/france/', t: `Foyers de jeunes travailleurs hors Île-de-France (${FJT_FRANCE.records.length})`, d: 'Lyon, Marseille, Toulouse, Bordeaux, Lille, Nantes, Rennes, Montpellier et leurs départements : adresses vérifiées et candidature.' },
     RES_AUTONOMIE && { u: '/residences-autonomie/', t: `Résidences autonomie (${RES_AUTONOMIE.records.length})`, d: 'Les résidences pour seniors autonomes, aux loyers modérés.' },
+    PUBLICATION.delais.length && { u: '/logement-social/delais/france/', t: 'Délais du logement social par département', d: "L'attente et la demande dans toute la métropole, avec le détail par commune de huit départements." },
     LS_COMMUNES && { u: '/logement-social/chiffres/', t: 'Le logement social en chiffres', d: 'Parc, loyers moyens, vacance et taux SRU, commune par commune.' },
   ].filter(Boolean);
   const notresBlock = notres.length ? `
@@ -2089,7 +2125,7 @@ ${cats}`;
  * une famille sans adresse dans ce département n'est pas proposée. */
 const FAMILLES_DEP = [
   { base: 'residences-crous', titre: 'Résidences CROUS', theme: 'etudiant', icone: 'etudiant', data: () => CROUS, france: () => CROUS_FRANCE, famille: 'crous', mot: (n) => `${n} résidence${n > 1 ? 's' : ''} universitaire${n > 1 ? 's' : ''}` },
-  { base: 'foyers-jeunes-travailleurs', titre: 'Foyers de jeunes travailleurs', theme: 'etudiant', icone: 'foyer-jeune-travailleur', data: () => FJT, france: () => FJT_FRANCE, famille: 'fjt', mot: (n) => `${n} foyer${n > 1 ? 's' : ''} pour les 16-25 ans` },
+  { base: 'foyers-jeunes-travailleurs', titre: 'Foyers de jeunes travailleurs', theme: 'etudiant', icone: 'foyer-jeune-travailleur', data: () => FJT, france: () => FJT_FRANCE, famille: 'fjt', mot: (n) => `${n} foyer${n > 1 ? "s" : ""} pour les jeunes actifs et alternants` },
   { base: 'residences-autonomie', titre: 'Résidences autonomie', theme: 'logement-social', icone: 'logement-social', data: () => RES_AUTONOMIE, france: () => null, famille: 'autonomie', mot: (n) => `${n} résidence${n > 1 ? 's' : ''} pour seniors autonomes` },
 ];
 
@@ -2107,6 +2143,14 @@ function ressourcesDep(dep, sauf) {
     <span class="card-cta"><span class="cta-label">Voir les adresses</span> <span class="cta-arrow" aria-hidden="true">→</span></span>
   </a>`;
   }).filter(Boolean);
+  if (sauf !== 'logement-social/delais' && PUBLICATION.delais.includes(dep)) {
+    cartes.push(`
+  <a class="card card-parcours" href="/logement-social/delais/${DEP_SLUGS[dep]}/" style="${themeStyle(themeOf('logement-social'))}">
+    <h3>Le logement social${FICHES_DEP[dep] ? ` à ${esc(FICHES_DEP[dep].ville)} et alentour` : ''}</h3>
+    <p>Délai d'attente, demandes et loyers, commune par commune</p>
+    <span class="card-cta"><span class="cta-label">Voir les délais</span> <span class="cta-arrow" aria-hidden="true">→</span></span>
+  </a>`);
+  }
   if (sauf !== 'logement-social/chiffres' && LS_COMMUNES && PUBLICATION.chiffres.includes(dep)) {
     const n = LS_COMMUNES.records.filter(r => r.dep === dep && (dep === '75' ? r.arrondissement : !r.arrondissement)).length;
     if (n) {
@@ -2139,7 +2183,7 @@ const LICENSE_URLS = {
   'Licence Ouverte Etalab 2.0': 'https://www.etalab.gouv.fr/licence-ouverte-open-licence',
   'Open Database License (ODbL)': 'https://opendatacommons.org/licenses/odbl/1-0/',
 };
-function datasetLd(meta, { name, description, urlPath }) {
+function datasetLd(meta, { name, description, urlPath, zone = 'Île-de-France, France' }) {
   /* Google exige une URL (ou un CreativeWork) pour license : un libellé texte
    * déclenche « Type d'objet non valide » dans GSC. Tout libellé d'ingestion
    * doit donc exister dans LICENSE_URLS ; échec de build sinon (fail-closed). */
@@ -2157,7 +2201,7 @@ function datasetLd(meta, { name, description, urlPath }) {
     /* Même fuseau que la date affichée aux lecteurs (dateFrOf, heure de Paris) :
      * sans cela, une extraction de fin de soirée fait diverger machine et humain. */
     dateModified: isoFrOf(meta.collectedAt),
-    spatialCoverage: 'Île-de-France, France',
+    spatialCoverage: zone,
     inLanguage: 'fr-FR',
   };
 }
@@ -2193,7 +2237,7 @@ function buildDirectory(cfg) {
   <span class="page-head-icon">${icon(cfg.iconName, t.c)}</span>
   <div>
     <p class="kicker">Annuaire · données publiques</p>
-    <h1>${esc(cfg.h1)}</h1>
+    ${h1Guide(cfg.h1)}
     <p class="lead">${esc(cfg.intro)}</p>
   </div>
   ${cfg.illu || ''}
@@ -2203,6 +2247,10 @@ ${RAPPEL_HAUT}
   <h2>Choisissez votre département</h2>
   <div class="grid">${depCards}</div>
 </section>
+${cfg.local && horsIdf(cfg.famille).length ? `<section>
+  <h2>Hors Île-de-France</h2>
+  <p class="pills">${horsIdf(cfg.famille).map(d => `<a class="pill" href="/${baseSlug}/${DEP_SLUGS[d]}/">${esc(FICHES_DEP[d].ville)} et ${esc(FICHES_DEP[d].avec)} (${byDep.get(d).length})</a>`).join(' ')} <a class="pill" href="/${baseSlug}/france/">Tous les départements ouverts</a></p>
+</section>` : ''}
 <section class="notice">
   ${cfg.comment}
   ${guidePills ? `<p class="pills"><strong>Guides utiles&nbsp;:</strong> ${guidePills}</p>` : ''}
@@ -2234,8 +2282,10 @@ ${RAPPEL_HAUT}
       return r.commune || 'Commune non précisée';
     };
     const cleTri = (r) => (d === '75' ? String(r.cp || '75999') : (r.commune || 'zzz'));
+    /* Hors Île-de-France, la ville du titre passe en tête : c'est elle qu'on cherche. */
+    const tete = DEPS_IDF.includes(d) || !FICHES_DEP || !FICHES_DEP[d] ? null : FICHES_DEP[d].ville;
     const items = byDep.get(d).slice().sort((a, b) =>
-      cleTri(a).localeCompare(cleTri(b), 'fr', { numeric: true }) || (a.nom || '').localeCompare(b.nom || '', 'fr'));
+      (tete ? (b.commune === tete) - (a.commune === tete) : 0) || cleTri(a).localeCompare(cleTri(b), 'fr', { numeric: true }) || (a.nom || '').localeCompare(b.nom || '', 'fr'));
     if (!items.length) continue;
     /* Regroupement quand la liste est longue : sommaire ancré en tête (une
      * page annuaire montait à 26 200 px à 375 px sans un seul repère),
@@ -2273,39 +2323,41 @@ ${items.map(r => cfg.renderItem(r, jeu)).join('\n')}
 </ul>`;
     }
     const urlPath = `/${baseSlug}/${DEP_SLUGS[d]}/`;
-    const h1 = `${cfg.nomPlurielCap} ${DEP_PREP[d]} (${d})`;
+    /* Hors Île-de-France, la page nomme la ville que les gens cherchent, et ses démarches locales. */
+    const local = DEPS_IDF.includes(d) || !cfg.local ? null : cfg.local(d, items);
+    const h1 = local ? local.h1 : `${cfg.nomPlurielCap} ${DEP_PREP[d]} (${d})`;
     const others = PUBLICATION[cfg.famille].filter(x => x !== d && DEPS_IDF.includes(x) === DEPS_IDF.includes(d) && byDep.get(x).length)
       .map(x => `<a class="pill" href="/${baseSlug}/${DEP_SLUGS[x]}/">${esc(DEP_NOMS[x])} (${x})</a>`).join(' ');
     const content = `
-<nav class="breadcrumb"><a href="/">Accueil</a> › <a href="/${baseSlug}/">${esc(cfg.h1)}</a> › ${esc(DEP_NOMS[d])}</nav>
+<nav class="breadcrumb"><a href="/">Accueil</a> › <a href="/${baseSlug}/${local ? 'france/' : ''}">${esc(local ? local.hub : cfg.h1)}</a> › ${esc(DEP_NOMS[d])}</nav>
 <header class="page-head" style="${themeStyle(t)}">
   <span class="page-head-icon">${icon(cfg.iconName, t.c)}</span>
   <div>
     <p class="kicker">Annuaire · données publiques</p>
-    <h1>${esc(h1)}</h1>
-    <p class="lead">${compteur(items.length)} ${items.length > 1 ? cfg.nomPluriel : cfg.nom} ${DEP_PREP[d]}, d'après ${esc(jeu._meta.source.split('(')[0].trim())}.</p>
+    ${h1Guide(h1)}
+    <p class="lead">${local ? local.lead : `${compteur(items.length)} ${items.length > 1 ? cfg.nomPluriel : cfg.nom} ${DEP_PREP[d]}, d'après ${esc(jeu._meta.source.split('(')[0].trim())}.`}</p>
   </div>
 </header>
 ${RAPPEL_HAUT}
 ${sommaireGroupes}
 ${listeHtml}
 <section class="notice">
-  ${cfg.comment}
+  ${local ? local.comment : cfg.comment}
   ${guidePills ? `<p class="pills"><strong>Guides utiles&nbsp;:</strong> ${guidePills}</p>` : ''}
   ${sourceNotice(jeu._meta)}
 </section>
 ${ressourcesDep(d, baseSlug)}
-${others ? `<p class="pills"><strong>Autres départements&nbsp;:</strong> ${others}</p>` : ''}`;
+${others ? `<p class="pills"><strong>Autres départements&nbsp;:</strong> ${others}${local ? ` <a class="pill" href="/${baseSlug}/france/">Toute la France</a>` : ''}</p>` : ''}`;
     for (const r of items) {
       pushIndex(r.nom, `${urlPath}#r-${r.finess || r.id}`, [r.adresse, r.cp, r.commune].filter(Boolean).join(', '), cfg.searchCat);
     }
     addPage(urlPath, layout({
-      title: `${cfg.titleShort} ${DEP_PREP[d]} (${d}) : ${items.length} adresses`,
+      title: local ? local.title : `${cfg.titleShort} ${DEP_PREP[d]} (${d}) : ${items.length} adresses`,
       /* Un nom de département long (Pyrénées-Atlantiques) ferait dépasser 160 signes : la source saute alors. */
-      metaDescription: ((m) => (`${m} ${cfg.metaSuffix}`.length <= 160 ? `${m} ${cfg.metaSuffix}` : m))(`${items.length} ${cfg.nomPluriel} ${DEP_PREP[d]} : l'annuaire ${anneeData} avec adresses, contacts et démarches de candidature.`),
+      metaDescription: local ? local.meta : ((m) => (`${m} ${cfg.metaSuffix}`.length <= 160 ? `${m} ${cfg.metaSuffix}` : m))(`${items.length} ${cfg.nomPluriel} ${DEP_PREP[d]} : l'annuaire ${anneeData} avec adresses, contacts et démarches de candidature.`),
       urlPath,
       content,
-      breadcrumbs: [{ name: cfg.h1, url: `/${baseSlug}/` }, { name: DEP_NOMS[d], url: urlPath }],
+      breadcrumbs: [local ? { name: local.hub, url: `/${baseSlug}/france/` } : { name: cfg.h1, url: `/${baseSlug}/` }, { name: DEP_NOMS[d], url: urlPath }],
       jsonLd: [{
         '@context': 'https://schema.org',
         '@type': 'ItemList',
@@ -2456,6 +2508,12 @@ if (CROUS) {
   });
 }
 
+/* Une page commune à plusieurs foyers est celle du gestionnaire ; celle d'un réseau ou d'une collectivité est dite comme telle. */
+const libellePage = (() => {
+  const n = new Map();
+  if (FJT_FRANCE) for (const r of FJT_FRANCE.records) n.set(r.page, (n.get(r.page) || 0) + 1);
+  return (p) => (/ij-hdf\.fr|urhaj|cap-atlantique\.fr|aquitanis\.fr/.test(p) ? 'Voir la page qui présente la résidence' : n.get(p) > 1 ? 'Voir le site du gestionnaire' : 'Voir la page de la résidence');
+})();
 if (FJT) {
   buildDirectory({
     data: FJT,
@@ -2478,10 +2536,31 @@ if (FJT) {
   <p>Chaque foyer gère ses admissions&nbsp;: contactez directement ceux qui vous intéressent (téléphone ci-dessus), ou passez par les gestionnaires majeurs (ALJT, CLLAJ locaux, habitat jeunes). Les délais varient de quelques jours à quelques mois selon les secteurs. Notre guide détaille conditions, redevances et pièges&nbsp;à éviter.</p>`,
     guides: ['foyer-jeune-travailleur', 'aide-mobili-jeune', 'visale'],
     searchCat: 'FJT',
+    /* Hors Île-de-France : la ville que les gens cherchent dans le titre, et la candidature locale. */
+    local: (d, items) => {
+      const fi = FICHES_DEP[d];
+      if (!fi || !(fi.fjt || []).length) throw new Error(`departements-fiches.json : ${d} ouvert aux foyers sans démarches locales`);
+      const n = items.length, enVille = items.filter(r => r.commune === fi.ville).length;
+      if (!enVille) throw new Error(`foyers ${d} : aucun foyer à ${fi.ville}, le titre promettrait une ville absente`);
+      const title = [`Foyers de jeunes travailleurs à ${fi.ville} et ${DEP_PREP[d]}`, `Foyers de jeunes travailleurs à ${fi.ville} et alentour (${d})`].find(x => x.length <= 65);
+      const meta = [`Les ${n} foyers de jeunes travailleurs ${DEP_PREP[d]}, dont ${enVille} à ${fi.ville} : adresses, téléphones, lien de chaque résidence et comment candidater.`, `Les ${n} foyers de jeunes travailleurs ${DEP_PREP[d]}, dont ${enVille} à ${fi.ville} : adresses, téléphones et candidature.`].find(x => x.length <= 160);
+      if (!title || !meta) throw new Error(`foyers ${d} : titre ou description trop long`);
+      return {
+        h1: `Foyers de jeunes travailleurs à ${fi.ville} et ${DEP_PREP[d]}`, title, meta, hub: 'Foyers de jeunes travailleurs en France',
+        lead: `${compteur(n)} foyers logent des jeunes actifs, alternants ou stagiaires ${esc(DEP_PREP[d])}, dont ${enVille} à ${esc(fi.ville)}. Nous avons vérifié chaque foyer en ${esc(FOYERS_VERIFIES_LE)}, sur la page de son gestionnaire ou de son réseau.`,
+        comment: `<h2>Comment candidater ${esc(DEP_PREP[d])}&nbsp;?</h2>
+  <p>Chaque association gère ses admissions. Contactez d'abord la résidence qui vous intéresse, puis une ou deux autres&nbsp;: une seule demande suffit rarement.</p>
+  ${liensFiche(fi.fjt)}
+  <p>Conditions d'âge, redevance, garant&nbsp;: <a href="/guides/foyer-jeune-travailleur/">le guide du foyer de jeunes travailleurs</a> détaille tout avant de candidater.</p>`,
+      };
+    },
     renderItem: (r, jeu) => `<li class="dir-item" id="r-${r.finess}">
-  <h3>${titreFiche(r, jeu)}</h3>
+  <h3>${titreFiche(r, jeu)}</h3>${r.gestionnaire && r.gestionnaire !== r.nom ? `
+  <p class="dir-gest">${esc(r.gestionnaire)}</p>` : ''}
   <p class="dir-addr">${esc(adresseLigne(r))}${mapsLink(adresseLigne(r), placeIdDe('fjt', r.finess), coordonneesDe('fjt', r.finess, r))}</p>
-  ${r.tel ? `<p class="dir-meta">${telLien(r.tel)}</p>` : ''}
+  ${r.tel ? `<p class="dir-meta">${telLien(r.tel)}</p>` : ''}${r.reserve ? `
+  <p class="dir-reserve">${esc(r.reserve)}</p>` : ''}${r.page ? `
+  <p class="dir-links"><a href="${esc(safeUrl(r.page))}" rel="noopener" target="_blank" aria-label="${esc(libellePage(r.page))} : ${esc(r.nom)}">${libellePage(r.page)}</a></p>` : ''}
 </li>`,
   });
 }
@@ -2526,6 +2605,70 @@ if (PLACE_IDS_SERVIS.size !== PLACE_IDS.size) {
   const orphelines = [...PLACE_IDS.keys()].filter((k) => !PLACE_IDS_SERVIS.has(k));
   throw new Error(`place-ids.json : ${orphelines.length} fiche(s) acceptée(s) sans résidence dans les annuaires (${orphelines.slice(0, 5).join(', ')}). Relancer node site/ingest/ingest-place-ids.js.`);
 }
+
+/* ---- Foyers de jeunes travailleurs : page nationale ----
+ * Elle relie les départements ouverts hors Île-de-France, ville par ville, et renvoie au reste. */
+if (FJT_FRANCE) {
+  const th = themeOf('etudiant'), deps = horsIdf('fjt'), total = FJT_FRANCE.records.length;
+  const villes = new Map();
+  for (const r of FJT_FRANCE.records) { const k = `${r.dep}|${r.commune}`; villes.set(k, (villes.get(k) || 0) + 1); }
+  const cartes = deps.map(d => {
+    const n = FJT_FRANCE.records.filter(r => r.dep === d).length;
+    const top = [...villes].filter(([k]) => k.startsWith(d + '|')).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'fr')).slice(0, 3).map(([k, v]) => `${k.slice(3)} (${v})`).join(', ');
+    return `
+  <a class="card card-parcours" href="/foyers-jeunes-travailleurs/${DEP_SLUGS[d]}/" style="${themeStyle(th)}">
+    <h3>${esc(FICHES_DEP[d].ville)} et ${esc(FICHES_DEP[d].avec)}</h3>
+    <p>${compteur(n)} foyers&nbsp;: ${esc(top)}${villes.size ? '…' : ''}</p>
+    <span class="card-cta"><span class="cta-label">Voir les adresses</span> <span class="cta-arrow" aria-hidden="true">→</span></span>
+  </a>`;
+  }).join('');
+  const urlPath = '/foyers-jeunes-travailleurs/france/', h1 = 'Foyers de jeunes travailleurs en France : les adresses par ville';
+  const metaDescription = `Trouver un foyer de jeunes travailleurs à ${deps.slice(0, 4).map(d => FICHES_DEP[d].ville).join(', ')}… : ${total} adresses vérifiées hors Île-de-France, avec téléphone et lien.`;
+  if (metaDescription.length > 160) throw new Error(`foyers France : description de ${metaDescription.length} signes`);
+  pushIndex('Foyers de jeunes travailleurs en France', urlPath, metaDescription, 'Annuaire');
+  addPage(urlPath, layout({
+    title: 'Foyers de jeunes travailleurs en France : adresses par ville', metaDescription, urlPath,
+    content: `
+<nav class="breadcrumb"><a href="/">Accueil</a> › <a href="/etudiant/">Étudiant & jeune actif</a> › Foyers de jeunes travailleurs en France</nav>
+<header class="page-head" style="${themeStyle(th)}">
+  <span class="page-head-icon">${icon('foyer-jeune-travailleur', th.c)}</span>
+  <div>
+    <p class="kicker">Annuaire vérifié</p>
+    ${h1Guide(h1)}
+    <p class="lead">${compteur(total)} foyers dans ${deps.length} départements hors Île-de-France, chacun vérifié en ${esc(FOYERS_VERIFIES_LE)} sur la page de son gestionnaire ou de son réseau. Un foyer loge en meublé les jeunes de 16 à 25 ans, parfois jusqu'à 30 ans, qui travaillent, sont en alternance ou en stage.</p>
+  </div>
+</header>
+<section>
+  <h2>Choisissez votre ville</h2>
+  <div class="grid">${cartes}</div>
+</section>
+<section>
+  <h2>En Île-de-France</h2>
+  <p><a href="/foyers-jeunes-travailleurs/">L'annuaire francilien</a> donne les ${FJT.records.length} foyers de Paris et des sept autres départements.</p>
+</section>
+${rappelBloc(`<p>Pas de place avant votre prise de poste&nbsp;? <a href="/diagnostic/">Le diagnostic logement</a> cherche les autres solutions ouvertes à votre situation, en 7 questions.</p>`)}
+<section class="notice">
+  <h2>Votre ville n'est pas dans la liste&nbsp;?</h2>
+  <p>Nous ouvrons les départements un par un, le temps de vérifier chaque adresse&nbsp;: le répertoire public contient des foyers fermés ou jamais ouverts. En attendant, <a href="${esc(FICHES_DEP._meta.unionFjt)}" rel="noopener" target="_blank">l'Union nationale pour l'habitat des jeunes</a> publie la carte de ses résidences dans toute la France.</p>
+  <h2>Avant de candidater</h2>
+  <ul>
+    <li>Écrivez à plusieurs résidences&nbsp;: chacune gère ses admissions, et les places se libèrent sans calendrier.</li>
+    <li>Préparez vos justificatifs d'activité et de revenus, et demandez votre <a href="/guides/visale/">visa Visale</a>&nbsp;: certaines résidences l'exigent.</li>
+    <li>Comptez l'aide au logement&nbsp;: un foyer y ouvre droit. <a href="/guides/foyer-jeune-travailleur/">Le guide du foyer de jeunes travailleurs</a> explique la redevance et ce qu'elle comprend.</li>
+  </ul>
+  ${sourceNotice(FJT_FRANCE._meta)}
+</section>`,
+    breadcrumbs: [{ name: 'Étudiant & jeune actif', url: '/etudiant/' }, { name: 'Foyers de jeunes travailleurs en France', url: urlPath }],
+  }), '0.8');
+}
+
+/* ---- Délais du logement social hors Île-de-France : site/pages-france.js ---- */
+const PAGES_FRANCE = PUBLICATION.delais.length ? require('./pages-france.js')({
+  SITE, REF_DEPS, DEPS_IDF, DEP_NOMS, DEP_SLUGS, DEP_PREP, FICHES: FICHES_DEP, deps: PUBLICATION.delais,
+  delais: readOpen('france/delais-communes'), parc: readOpen('france/logement-social-communes'), contours: readOpen('france/contours-departements'), observatoire: TENSION,
+  fmt, esc, compteur, dateFrOf, themeStyle, theme: themeOf('logement-social'), icone: icon('demande-logement-social', themeOf('logement-social').c),
+  layout, addPage, pushIndex, datasetLd, rappelBloc, ressourcesDep, liensFiche,
+}) : null;
 
 /* ---- Le logement social en chiffres : hub + 1 page par département ---- */
 if (LS_COMMUNES) {
@@ -2753,6 +2896,7 @@ ${ressourcesDep(d, 'logement-social/chiffres')}
   </div>
   <p class="lead">En Île-de-France, la moitié des ménages logés en ${TENSION._meta.millesime} avaient déposé leur demande depuis <strong>${fmt(reg.delaiMois)} mois ou moins</strong>, et l'on compte <strong>${fmt(reg.tension, 1)} demandes en cours pour une attribution</strong>. Mais ce chiffre régional cache tout&nbsp;: ${borneMin != null && borneMax != null ? `d'une commune à l'autre, le délai médian va de ${fmt(borneMin)} à ${fmt(borneMax)} mois` : "l'attente varie fortement d'une commune à l'autre"}.</p>
 </section>
+${PUBLICATION.delais.length ? '<p class="pills"><a class="pill" href="/logement-social/delais/france/">Ailleurs en France : les délais par département</a></p>' : ''}
 <section>
   <h2>Ce que disent les chiffres</h2>
   <ul>
@@ -2908,6 +3052,7 @@ function poserPin(o){
   pin.style.left=o.x+'%';pin.style.top=o.y+'%';pin.hidden=false;
   pin.classList.remove('pop');void pin.offsetWidth;pin.classList.add('pop');
 }
+var uFr='/logement-social/delais/france/';
 function maj(){
   if(!D)return;
   var v=norm(q.value);
@@ -2917,7 +3062,7 @@ function maj(){
     if(c.k.indexOf(v)===0)pre.push(c);else if(c.k.indexOf(v)>0)inc.push(c)}
   var tri=function(a,b){return (b.a||0)-(a.a||0)};pre.sort(tri);inc.sort(tri);
   var res=pre.concat(inc).slice(0,8);
-  if(!res.length){sg.innerHTML='';viderFiche();out.innerHTML='<div class="dl-verdict"><p>Aucune commune d\\'Île-de-France ne correspond à cette saisie. L\\'observatoire couvre les 8 départements franciliens.</p></div>';return}
+  if(!res.length){sg.innerHTML='';viderFiche();out.innerHTML='<div class="dl-verdict"><p>Aucune commune d\\'Île-de-France ne correspond à cette saisie. Hors de la région, <a href="'+uFr+'">voir les délais par département</a>.</p></div>';return}
   if(res.length===1&&res[0].k===v){verdict(res[0]);return}
   sg.innerHTML=res.map(function(c){return '<button type="button" class="pill" data-c="'+c.c+'">'+c.n+' ('+c.d+')</button>'}).join(' ');
 }
@@ -3425,9 +3570,11 @@ rendQ();
 
   const donnees = [
     TENSION ? { url: '/logement-social/delais/', t: "Observatoire des délais du logement social", d: `Délai médian d'attribution et pression de la demande, commune par commune, avec la carte.` } : null,
+    PUBLICATION.delais.length ? { url: '/logement-social/delais/france/', t: 'Délais du logement social par département', d: "L'attente et la demande dans toute la métropole, et commune par commune dans huit départements." } : null,
     LS_COMMUNES ? { url: '/logement-social/chiffres/', t: 'Le logement social en chiffres', d: `Parc, loyers au m², vacance et taux SRU pour ${fmt(LS_COMMUNES.records.filter(r => !r.arrondissement).length)} communes.` } : null,
     CROUS ? { url: '/residences-crous/', t: 'Résidences CROUS', d: `Les ${CROUS.records.length} résidences universitaires publiques d'Île-de-France.` } : null,
     FJT ? { url: '/foyers-jeunes-travailleurs/', t: 'Foyers de jeunes travailleurs', d: `Les ${FJT.records.length} FJT franciliens, adresses et contacts.` } : null,
+    FJT_FRANCE ? { url: '/foyers-jeunes-travailleurs/france/', t: 'Foyers de jeunes travailleurs par ville', d: `${FJT_FRANCE.records.length} FJT vérifiés dans huit départements hors Île-de-France.` } : null,
     RES_AUTONOMIE ? { url: '/residences-autonomie/', t: 'Résidences autonomie', d: `Les ${RES_AUTONOMIE.records.length} résidences pour seniors autonomes.` } : null,
   ].filter(Boolean);
 
@@ -3606,7 +3753,7 @@ ${RAPPEL_HAUT}
 </div>
 <section>
   <h2>Pas encore de logement&nbsp;?</h2>
-  <p>Trois pistes à prix maîtrisé, avec les adresses et contacts pour l'Île-de-France, issus des données publiques&nbsp;: les <a href="/residences-crous/">résidences CROUS</a>, les <a href="/foyers-jeunes-travailleurs/">foyers de jeunes travailleurs</a> (le guide <a href="/guides/foyer-jeune-travailleur/">FJT</a> explique conditions et redevances), et le <a href="/etudiant/">parcours étudiant complet</a> pour comparer toutes les options.</p>
+  <p>Trois pistes à prix maîtrisé, avec les adresses et contacts pour l'Île-de-France, issus des données publiques&nbsp;: les <a href="/residences-crous/">résidences CROUS</a>, les <a href="/foyers-jeunes-travailleurs/">foyers de jeunes travailleurs</a> (<a href="/foyers-jeunes-travailleurs/france/">adresses par ville hors Île-de-France</a>, et le guide <a href="/guides/foyer-jeune-travailleur/">FJT</a> pour les conditions et les redevances), et le <a href="/etudiant/">parcours étudiant complet</a> pour comparer toutes les options.</p>
 </section>
 <section class="notice">
   <h2>Si ça coince</h2>
@@ -3937,7 +4084,7 @@ h1,h2,h3,.faq summary{text-wrap:pretty}
 .kicker{font-size:.8125rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--ttx,#2a6ca8);margin:0 0 .2rem}
 small{font-size:.8125rem}
 /* ---- Header ---- */
-.site-header{background:linear-gradient(135deg,#163a5c,var(--bleu) 60%,#26619a);padding:8px 0 0}
+.site-header{background:linear-gradient(135deg,#163a5c,#1f4e79 60%,#26619a);padding:8px 0 0}
 .site-header .container.header-lang{justify-content:flex-end;margin-bottom:2px}
 .lang-link{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;font-size:.82rem;opacity:.92;padding:0 14px;border:1px solid rgba(255,255,255,.38);border-radius:999px;transition:background .15s}
 /* Lien d'évitement : premier arrêt de la touche Tab, visible seulement au focus. */
@@ -4040,13 +4187,13 @@ main:focus{outline:none}
 .page-head-icon{flex:none;width:46px;height:46px;background:#fff;border-radius:12px;padding:9px;box-shadow:0 1px 2px rgba(22,51,82,.05),0 6px 18px -12px rgba(22,51,82,.10);margin-top:4px}
 .page-head-icon svg{width:100%;height:100%}
 .page-illu{flex:none;width:340px;max-width:38%;align-self:stretch;height:auto;object-fit:cover;border-radius:0 15px 15px 0;margin:-22px -31px -22px 8px;box-shadow:-14px 0 24px -18px rgba(31,78,121,.25)}
-#votre-commune>h2{margin-top:0}
-#delai-lookup{margin:0 0 .8rem}
-#votre-commune .lead{margin:1rem 0 0}
+#votre-commune>h2,#votre-departement>h2{margin-top:0}
+#delai-lookup,.dp-champ{margin:0 0 .8rem}
+#votre-commune .lead,#votre-departement .lead{margin:1rem 0 0}
 @media(max-width:600px){.page-head-compact .page-head-icon{display:none}}
-#delai-lookup label{display:block;font-weight:650;margin-bottom:.35rem}
-#delai-lookup input{width:100%;max-width:430px;min-height:48px;padding:.55rem .9rem;font-size:1.02rem;color:var(--encre);background:var(--surface);border:1.5px solid var(--bord);border-radius:12px}
-#delai-lookup input:focus-visible{outline:2px solid var(--bleu2);outline-offset:1px}
+#delai-lookup label,.dp-champ label{display:block;font-weight:650;margin-bottom:.35rem}
+#delai-lookup input,.dp-champ input{width:100%;max-width:430px;min-height:48px;padding:.55rem .9rem;font-size:1.02rem;color:var(--encre);background:var(--surface);border:1.5px solid var(--bord);border-radius:12px}
+#delai-lookup input:focus-visible,.dp-champ input:focus-visible{outline:2px solid var(--bleu2);outline-offset:1px}
 .dl-aide{font-size:.88rem;color:var(--gris);margin:.45rem 0 .6rem}
 .dl-verdict{background:var(--surface);border:1px solid var(--bord);border-radius:16px;padding:1rem 1.2rem;margin-top:.7rem}
 .dl-verdict p{margin:.35rem 0}
@@ -4067,6 +4214,14 @@ main:focus{outline:none}
 .dl-pin.pop{animation:dl-pop .6s ease-out 2}
 @keyframes dl-pop{50%{transform:scale(1.7)}}
 .carte-delais{margin:1.2rem 0}
+.carte-france img{max-width:640px;margin:0 auto;border:0;background:none}
+.carte-legende{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.4rem;margin:.9rem 0 0;padding:0;font-size:.95rem}
+.carte-legende li{display:flex;align-items:center;gap:.5rem;margin:0}
+.carte-legende span{width:22px;height:16px;border-radius:4px;flex:none}
+.dp-suite{text-align:center;margin:1rem 0}
+.dp-suite .btn{min-height:48px;border:0;font-family:inherit;cursor:pointer}
+.dir-gest{margin:.05rem 0 .3rem;font-size:.95rem;color:var(--gris)}
+.dir-reserve{margin:.3rem 0;font-size:.92rem;font-weight:600}
 .carte-delais img{display:block;width:100%;height:auto;max-height:85vh;object-fit:contain;border:1px solid var(--bord);border-radius:16px;background:#fff}
 .carte-delais figcaption{font-size:.88rem;color:var(--gris);margin-top:.6rem;line-height:1.55}
 .carte-delais figcaption a{display:inline-block;padding:.3rem 0;margin:-.3rem 0}
@@ -4233,7 +4388,7 @@ li a[data-phrase]:not(.pill):not(.btn){display:inline;vertical-align:baseline}
 @media(max-width:767px){.tool .maj,.card p,.tool-form label,html .site-footer,html .consent-txt{font-size:1rem}
 /* Pages de données (24/11/2026) : tableaux, notes de source, pastilles, fiches
  * d'annuaire et légendes faisaient 26 à 58 % des mots sous 16 px. */
-html table.data,html .data small,html .maj,html .pill,html .dir-meta,html .dir-tags span,html .dir-links,html .dir-compte,html .cta-label,html .cta-arrow,html .carte-delais figcaption,html .dl-aide,html .outil-quoi li,html .diag-progress,html .search-inline{font-size:1rem}}
+html table.data,html .data small,html .maj,html .pill,html .dir-meta,html .dir-gest,html .dir-reserve,html .dir-tags span,html .dir-links,html .dir-compte,html .cta-label,html .cta-arrow,html .carte-delais figcaption,html .dl-aide,html .outil-quoi li,html .diag-progress,html .search-inline{font-size:1rem}}
 .rappel-haut{margin:1.1rem 0 0}
 .guide-body .mention-remuneration,.guide-body .rappel,.guide-body .encadre-prive{max-width:none}
 .mention-remuneration{background:var(--fond2);border-left:4px solid var(--bleu2);border-radius:12px;padding:12px max(18px,calc(100% - 64ch)) 12px 18px;margin:0 0 1.4rem}
@@ -4419,6 +4574,17 @@ table[data-fiches=lignes] td[data-colonne]::before{white-space:normal}
 table[data-fiches=blocs] td[data-colonne]::before{display:block}
 table[data-fiches=blocs] td[data-colonne]{padding-top:5px;padding-bottom:5px}
 table[data-fiches=blocs] td:last-child{padding-bottom:12px}
+/* Délais hors Île-de-France : nom et délai sur la première ligne, le reste en trois colonnes légendées. */
+table[data-delais],table[data-delais] tbody{display:block}
+table[data-delais] thead{display:none}
+table[data-delais] tr:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--bord);padding:12px 14px}
+table[data-delais] tbody tr:nth-child(even){background:#f8fbfd}
+table[data-delais] tbody tr td,table[data-delais] tbody tr td.num,table[data-delais] tbody tr:nth-child(even) td,table[data-delais] tbody tr:hover td{border:0;padding:0;text-align:left;background:none}
+table[data-delais] tbody tr td:first-child{grid-column:1/3;font-weight:650;padding-right:10px}
+table[data-delais] tbody tr td.num:nth-child(2),table[data-delais] tbody tr:nth-child(even) td.num:nth-child(2){text-align:right;font-weight:650;white-space:nowrap}
+table[data-delais] tbody tr td:nth-child(n+3){margin-top:8px;padding-right:8px}
+table[data-delais] td:nth-child(n+3)::before{content:attr(data-colonne);display:block;font-size:.8125rem;line-height:1.25;color:var(--gris)}
+table[data-delais] td[data-vide]:nth-child(n+3){display:none}
 table[data-classement],table[data-classement] thead,table[data-classement] tbody{display:block}
 table[data-classement] tr{display:grid;grid-template-columns:2.6rem minmax(4.5rem,.8fr) minmax(0,1.15fr) minmax(0,1.15fr);border-top:1px solid var(--bord)}
 table[data-classement] thead tr{border-top:0}
@@ -4587,6 +4753,7 @@ html .diag-opt{background:var(--surface);border-color:var(--bord)}html .diag-car
 .stat-l,.outil-quoi,.pl-aide,.pl-note{color:var(--gris)}
 .data th{background:linear-gradient(var(--fond2),var(--surface));border-bottom-color:var(--bord)}
 .data tbody tr:nth-child(even) td{background:#19232e}
+table[data-delais] tbody tr:nth-child(even){background:#19232e}
 .data tbody tr:hover td{background:var(--ciel)}
 .tool-form select,.tool-form input{background:var(--surface);color:var(--encre)}
 .tool-result{background:var(--surface)}
@@ -4619,6 +4786,7 @@ fs.mkdirSync(DIST, { recursive: true });
 if (CARTE_DELAIS) {
   fs.writeFileSync(path.join(DIST, CARTE_DELAIS_FICHIER), CARTE_DELAIS.svg);
 }
+if (PAGES_FRANCE) for (const [nom, contenu] of Object.entries(PAGES_FRANCE.fichiers)) fs.writeFileSync(path.join(DIST, nom), contenu);
 
 /* Les commentaires du source documentent le POURQUOI du code : ils n'ont rien à
  * faire dans la sortie servie (même règle que le raisonnement du crédit MKZ).
@@ -4786,6 +4954,8 @@ if (TENSION && TENSION._meta.region) {
     })),
   }));
 }
+/* Délais hors Île-de-France, lus par la fenêtre d'aide et les outils pour agents. */
+if (PAGES_FRANCE) fs.writeFileSync(path.join(DIST, 'data', 'delais-departements.json'), JSON.stringify(PAGES_FRANCE.donnees));
 /* Communes de métropole pour les plafonds de ressources, chargées seulement à
  * la frappe : la zone du logement intermédiaire est celle du ministère, la
  * zone du logement social se déduit du département et de la liste des communes
@@ -4906,7 +5076,7 @@ llms.push(`# ${SITE.name}`);
 llms.push('');
 llms.push(`> ${SITE.tagline}. ${SITE.description}`);
 llms.push('');
-llms.push(`Service d'orientation indépendant et gratuit (éditeur : MKZ SAS) : pas d'annonces, des parcours par profil de vie et des liens vers les guichets officiels où candidater. Périmètre : France métropolitaine pour le diagnostic, le simulateur de plafonds et les guides, sauf trois guides locaux (encadrement des loyers à Paris, aides de la Ville de Paris, Solibail en Île-de-France) ; Île-de-France pour les annuaires, les délais et les chiffres par commune ; Paris pour le vérificateur de loyer. Nos annuaires et chiffres sont construits sur les données publiques (Licence Ouverte Etalab ; encadrement des loyers : arrêté préfectoral). Citez la source et la date en cas de réutilisation. Contenu mis à jour le ${DATE_FR}.`);
+llms.push(`Service d'orientation indépendant et gratuit (éditeur : MKZ SAS) : pas d'annonces, des parcours par profil de vie et des liens vers les guichets officiels où candidater. Périmètre : France métropolitaine pour le diagnostic, le simulateur de plafonds et les guides, sauf trois guides locaux (encadrement des loyers à Paris, aides de la Ville de Paris, Solibail en Île-de-France) ; les délais d'attente couvrent toute la métropole par département, et chaque commune d'Île-de-France et de huit départements (Rhône, Haute-Garonne, Gironde, Hérault, Nord, Bouches-du-Rhône, Loire-Atlantique, Ille-et-Vilaine) ; les foyers de jeunes travailleurs, l'Île-de-France et ces huit départements ; les résidences CROUS, les résidences autonomie et les chiffres du parc social, l'Île-de-France seule ; le vérificateur de loyer, Paris. Nos annuaires et chiffres sont construits sur les données publiques (Licence Ouverte Etalab ; encadrement des loyers : arrêté préfectoral). Citez la source et la date en cas de réutilisation. Contenu mis à jour le ${DATE_FR}.`);
 llms.push('');
 llms.push('## Parcours par profil');
 for (const p of PARCOURS) llms.push(`- [${p.h1}](${B}/${p.slug}/): ${p.metaDescription}`);
@@ -4921,6 +5091,8 @@ llms.push('');
 llms.push('## Annuaires et chiffres (données publiques)');
 if (CROUS) llms.push(`- [Résidences CROUS d'Île-de-France](${B}/residences-crous/): les ${CROUS.records.length} résidences universitaires publiques, adresses et contacts par département (source : CNOUS).`);
 if (FJT) llms.push(`- [Foyers de jeunes travailleurs](${B}/foyers-jeunes-travailleurs/): les ${FJT.records.length} FJT franciliens pour les 16-25 ans, adresses et téléphones (source : FINESS).`);
+if (FJT_FRANCE) llms.push(`- [Foyers de jeunes travailleurs hors Île-de-France](${B}/foyers-jeunes-travailleurs/france/): ${FJT_FRANCE.records.length} foyers vérifiés un par un en ${FOYERS_VERIFIES_LE}, dans ${horsIdf('fjt').map(d => DEP_NOMS[d]).join(', ')} : adresses, téléphones, candidature (sources : FINESS et gestionnaires).`);
+if (PAGES_FRANCE) llms.push(`- [Délais du logement social par département](${B}/logement-social/delais/france/): délai médian et demandes pour une attribution dans ${PAGES_FRANCE.tries.length} départements hors Île-de-France, et par commune dans ${PAGES_FRANCE.fiches.map(p => DEP_NOMS[p.d]).join(', ')}. Calcul du site d'après le portail national de la demande (ministère chargé du Logement). Données en JSON : ${B}/data/delais-departements.json.`);
 if (RES_AUTONOMIE) llms.push(`- [Résidences autonomie (seniors)](${B}/residences-autonomie/): les ${RES_AUTONOMIE.records.length} résidences pour seniors autonomes (source : FINESS).`);
 if (LS_COMMUNES) llms.push(`- [Le logement social en chiffres](${B}/logement-social/chiffres/): parc, loyers au m², vacance et taux SRU, commune par commune (sources : RPLS Insee-SDES 01/01/2024, inventaire SRU, zonage ABC).`);
 if (TENSION && TENSION._meta.region) llms.push(`- [Observatoire des délais du logement social](${B}/logement-social/delais/): délai médian d'attribution et nombre de demandes pour une attribution, par commune et par département, avec carte téléchargeable${CARTE_DELAIS ? ` (${B}/${CARTE_DELAIS_FICHIER})` : ''} et recherche par commune sur la page. Données par commune en JSON : ${B}/data/delais-communes.json. Fiche commune (parc RPLS et SRU, résidences CROUS, FJT et autonomie les plus proches, aides locales) en JSON : ${B}/data/fiche-communes.json. Île-de-France ${TENSION._meta.millesime} : ${fmt(TENSION._meta.region.delaiMois)} mois de délai médian, ${fmt(TENSION._meta.region.tension, 1)} demandes pour une attribution (source : DRIHL, socle demandes et attributions, Infocentre SNE, Licence Ouverte Etalab 2.0). Attention : ce ratio est une pression, pas une durée.`);
@@ -5034,6 +5206,17 @@ if (LS_COMMUNES) {
     }
   }
 }
+if (PAGES_FRANCE) {
+  const P = PAGES_FRANCE;
+  full.push('');
+  full.push(`## DONNÉES : DÉLAIS DU LOGEMENT SOCIAL HORS ÎLE-DE-FRANCE, PAR DÉPARTEMENT (${P.donnees.mil})`);
+  full.push(`Délai médian : calcul de ${SITE.name} d'après le portail national de la demande de logement social (ministère chargé du Logement, ${P.donnees.maj}). Ne pas le comparer au chiffre DRIHL de l'Île-de-France dans un même classement. Détail : ${B}${P.hub}`);
+  full.push(`- France métropolitaine : délai médian ${fmt(P.metro.delaiMois)} mois, ${fmt(P.metro.pression, 1)} demandes en cours pour une attribution.`);
+  for (const x of P.tries) full.push(`- ${x.nom} (${x.code}) : délai médian ${fmt(x.delaiMois)} mois, ${fmt(x.pression, 1)} demandes pour une attribution (${fmt(x.demandes)} demandes en cours, ${fmt(x.attributions)} attributions).`);
+  for (const p of P.fiches) {
+    full.push(`${DEP_NOMS[p.d]} (${p.d}), communes ayant attribué au moins ${P.donnees.seuil} logements, ${B}${p.url} : ${p.classees.map(r => `${r.nom} ${fmt(r.delaiMois)} mois`).join(' ; ')}.`);
+  }
+}
 const fullDir = (data, titre, urlPath) => {
   full.push('');
   full.push(`## DONNÉES : ${titre} (${data.records.length})`);
@@ -5044,6 +5227,7 @@ const fullDir = (data, titre, urlPath) => {
 };
 if (CROUS) fullDir(CROUS, 'RÉSIDENCES CROUS', '/residences-crous/');
 if (FJT) fullDir(FJT, 'FOYERS DE JEUNES TRAVAILLEURS (FJT)', '/foyers-jeunes-travailleurs/');
+if (FJT_FRANCE) fullDir(FJT_FRANCE, 'FOYERS DE JEUNES TRAVAILLEURS HORS ÎLE-DE-FRANCE, VÉRIFIÉS', '/foyers-jeunes-travailleurs/france/');
 if (RES_AUTONOMIE) fullDir(RES_AUTONOMIE, 'RÉSIDENCES AUTONOMIE (SENIORS)', '/residences-autonomie/');
 if (ENCADREMENT) {
   const majores = ENCADREMENT.records.map(r => r.refMajore);

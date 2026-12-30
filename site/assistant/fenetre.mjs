@@ -8,7 +8,7 @@
  * Rien n'est écrit sur l'appareil (ni cookie ni stockage) : la conversation et l'accord s'oublient avec la page. Les
  * liens s'ouvrent donc dans un nouvel onglet, pour ne pas la perdre. data-clarity-mask : Clarity ne voit pas le contenu.
  */
-import { calculerPlafonds, norm, parcCommune, proposerCommunes, proposerMetropole, residencesProches, verdictCommune } from "./regles.mjs";
+import { calculerPlafonds, delaiHorsIdf, norm, parcCommune, proposerCommunes, proposerMetropole, residencesProches, verdictCommune } from "./regles.mjs";
 import { LIGNE_URGENCE, reponseUrgence, urgenceDe } from "./urgences.mjs";
 
 const NB = String.fromCharCode(160);
@@ -80,8 +80,8 @@ let metropole = null; // /data/communes-plafonds.json, chargé à la première f
 const chargerMetropole = async () => metropole || (metropole = await lireJson("/data/communes-plafonds.json"));
 async function chargerCommunes() {
   if (!donneesCommunes) {
-    const [D, F] = await Promise.all([lireJson("/data/delais-communes.json"), lireJson("/data/fiche-communes.json")]);
-    donneesCommunes = { D, F };
+    const [D, F, X, M] = await Promise.all([lireJson("/data/delais-communes.json"), lireJson("/data/fiche-communes.json"), lireJson("/data/delais-departements.json"), chargerMetropole()]);
+    donneesCommunes = { D, F, X, M };
   }
   return donneesCommunes;
 }
@@ -167,7 +167,7 @@ function urgence(type, question, duServeur) {
 }
 
 // ---------- Champ de commune avec propositions (clavier : flèches, Entrée, Échap)
-// garderNom : outil des plafonds, qui couvre toute la métropole ; sinon les délais, connus en Île-de-France seulement.
+// garderNom : outil des plafonds. Sinon les délais : communes d'Île-de-France d'abord, puis le reste de la métropole.
 let serie = 0;
 function champCommune(libelle, choisir, garderNom) {
   const id = "aide-commune-" + (++serie);
@@ -182,19 +182,19 @@ function champCommune(libelle, choisir, garderNom) {
     if (actif >= 0) { saisie.setAttribute("aria-activedescendant", liste.children[actif].id); liste.children[actif].scrollIntoView({ block: "nearest" }); }
   };
   const saisie = el("input", {
-    id, type: "text", role: "combobox", "aria-expanded": "false", "aria-controls": id + "-liste", "aria-autocomplete": "list", autocomplete: "off", placeholder: garderNom ? "Ex. Créteil, Lyon, Rennes" : "Ex. Créteil, Paris 11e",
+    id, type: "text", role: "combobox", "aria-expanded": "false", "aria-controls": id + "-liste", "aria-autocomplete": "list", autocomplete: "off", placeholder: garderNom ? "Ex. Créteil, Lyon, Rennes" : "Ex. Créteil, Paris 11e, Lyon",
     oninput: async () => {
       const tape = saisie.value;
       if (garderNom) choisir(null);
       let d;
       try { d = garderNom ? await chargerMetropole() : await chargerCommunes(); } catch (e) { etat.textContent = "Les données n'ont pas pu se charger. Vérifiez votre connexion, puis réessayez."; return; }
       if (tape !== saisie.value) return;
-      propositions = garderNom ? proposerMetropole(tape, d, 6) : proposerCommunes(tape, d.D, 6);
+      propositions = garderNom ? proposerMetropole(tape, d, 6) : proposerPartout(tape, d);
       actif = -1;
       liste.replaceChildren(...propositions.map((c, i) => el("li", { id: `${id}-o${i}`, role: "option", "aria-selected": "false", onmousedown: (e) => { e.preventDefault(); prendre(c); } }, `${c.n} (${c.d})`)));
       liste.hidden = !propositions.length;
       saisie.setAttribute("aria-expanded", String(!liste.hidden));
-      etat.textContent = norm(tape).length >= 2 && !propositions.length ? typo(garderNom ? "Aucune commune de France métropolitaine à ce nom. Vérifiez l'orthographe." : "Aucune commune d'Île-de-France à ce nom : les délais par commune ne couvrent que cette région.") : "";
+      etat.textContent = norm(tape).length >= 2 && !propositions.length ? typo("Aucune commune de France métropolitaine à ce nom. Vérifiez l'orthographe.") : "";
       if (!liste.hidden) montrerBas(liste);
     },
     onkeydown: (e) => {
@@ -207,6 +207,13 @@ function champCommune(libelle, choisir, garderNom) {
   });
   return { noeud: el("div", { class: "aide-champ" }, el("label", { for: id }, libelle), saisie, liste, etat), saisie };
 }
+// Le nom exact d'abord, puis l'ordre de chaque liste : une homonyme d'ailleurs ne chasse pas la commune francilienne.
+function proposerPartout(tape, { D, M }) {
+  const ailleurs = proposerMetropole(tape, M, 8).filter((c) => !M.idf.includes(c.d));
+  const ici = proposerCommunes(tape, D, ailleurs.length ? 4 : 6);
+  const q = norm(tape), exact = (c) => (norm(c.n) === q ? 0 : 1);
+  return [...ici, ...ailleurs].map((c, i) => [exact(c), i, c]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, 6).map((x) => x[2]);
+}
 function montrerBas(n) {
   const bas = n.getBoundingClientRect().bottom - fil.getBoundingClientRect().bottom;
   if (bas > 0) fil.scrollTop += bas + 12;
@@ -215,9 +222,24 @@ function montrerBas(n) {
 // ---------- Outil : délai dans une commune
 function outilCommune() {
   visiteur("L'attente dans ma commune");
-  const c = champCommune("Quelle commune vous intéresse ?", (x) => { visiteur(x.n); carteCommune(x); });
+  const c = champCommune("Quelle commune vous intéresse ?", (x) => { visiteur(x.n); if (x.c) carteCommune(x); else carteAilleurs(x); });
   bulle("site", [c.noeud, el("p", { class: "aide-note" }, "La recherche se fait dans votre navigateur.")], "aide-large");
   c.saisie.focus({ preventScroll: true });
+}
+function carteAilleurs(c) {
+  const { X } = donneesCommunes, r = delaiHorsIdf(c, X);
+  if (!r) return;
+  const pour = r.mois != null ? "" : " (département)";
+  bulle("site", [
+    el("p", { class: "aide-carte-titre" }, `${c.n} (${c.d})`),
+    el("div", { class: "aide-chiffres" },
+      el("p", null, el("strong", null, `${r.mois != null ? r.mois : r.dep.m} mois`), `délai médian en ${X.mil}${pour}`),
+      el("p", null, el("strong", null, (r.mois != null ? r.pression : r.dep.t).toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })), `demandes pour une attribution${pour}`)),
+    r.lignes.filter((l) => !/demandes en cours pour une attribution/.test(l)).map((l) => el("p", { class: /^Attention/.test(l) ? "aide-garde" : null }, l)),
+    el("p", { class: "aide-source" }, lien(r.url, r.dep.u ? "Voir les communes du département" : "Voir tous les départements")),
+    el("p", { class: "aide-note" }, `Source : ${r.source}. Un délai observé n'est pas une promesse.`),
+    avis("commune"),
+  ], "aide-large");
 }
 function carteCommune(c, sousReponse) {
   const { D, F } = donneesCommunes;

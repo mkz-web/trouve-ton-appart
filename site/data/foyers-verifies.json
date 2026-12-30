@@ -1,0 +1,1337 @@
+{
+ "_meta": {
+  "role": "Foyers de jeunes travailleurs hors Île-de-France, vérifiés un par un avant publication. Le build refuse un foyer absent de cette liste.",
+  "methode": "Page du gestionnaire lue pour chaque foyer, sinon page de l'union régionale Habitat Jeunes ou d'une collectivité ; adresse contrôlée à la Base Adresse Nationale. « ecarte » : fermé, jamais ouvert, déménagé ou sans preuve, avec le motif.",
+  "verifieLe": "2026-12-30",
+  "moisFr": "décembre 2026"
+ },
+ "foyers": {
+  "130031719": {
+   "nom": "Résidence Habitat Jeunes Saint-Mitre",
+   "gestionnaire": "Apprentis d'Auteuil",
+   "adresse": "56 chemin de Saint-Mitre à Four de Buze",
+   "tel": "04 91 61 30 07",
+   "page": "http://habitatjeunes-pacac.org/trouver-votre-logement/les-residences-habitat-jeunes/foyer-des-jeunes-travailleurs-saint-mitre-a-marseille/"
+  },
+  "130040843": {
+   "nom": "Résidence Blancarde",
+   "gestionnaire": "AAJT",
+   "adresse": "41 boulevard Françoise Duparc",
+   "tel": "04 91 07 80 00",
+   "page": "https://aajt.fr/AAJT/?p=demande_habitat",
+   "lat": 43.302525,
+   "lon": 5.400457,
+   "public": "Au 30 décembre 2026, l'AAJT ne prend plus de dossier à Marseille."
+  },
+  "130040876": {
+   "ecarte": "L'ACPM annonce à cette adresse une résidence sociale, sans mention de jeunes travailleurs ni de public jeune.",
+   "nomFiness": "FJT Acpm",
+   "commune": "Marseille",
+   "page": "https://acpm.eu/site-acpm/formation-marseille-delprat/"
+  },
+  "130043193": {
+   "nom": "Résidence Jouven",
+   "gestionnaire": "AAJT",
+   "adresse": "7 rue Jouven",
+   "tel": "04 91 07 80 00",
+   "page": "https://aajt.fr/AAJT/?p=demande_habitat",
+   "public": "Au 30 décembre 2026, l'AAJT ne prend plus de dossier à Marseille."
+  },
+  "130047152": {
+   "nom": "Maison des Compagnons du Devoir de Marseille",
+   "gestionnaire": "Les Compagnons du Devoir et du Tour de France",
+   "adresse": "184 rue du Docteur Cauvin",
+   "tel": "04 91 36 50 80",
+   "page": "https://compagnons-du-devoir.com/les-maisons/la-maison-de-marseille-siege-regional/",
+   "public": "Pour les jeunes en formation chez les Compagnons du Devoir (apprentis et itinérants)."
+  },
+  "130050800": {
+   "nom": "Résidence Habitat Jeunes Mercadier",
+   "gestionnaire": "AAJT",
+   "adresse": "100 avenue de Marseille",
+   "tel": "04 42 34 67 76",
+   "page": "https://aajt.fr/AAJT/?p=demande_habitat"
+  },
+  "130780703": {
+   "ecarte": "Le gestionnaire la présente comme une résidence étudiante, avec son propre dossier de demande.",
+   "nomFiness": "Résidence Beaujour",
+   "commune": "Marseille",
+   "page": "https://aajt.fr/AAJT/?p=demande_habitat"
+  },
+  "130786759": {
+   "nom": "Résidence ALJEPA",
+   "gestionnaire": "ALJEPA",
+   "adresse": "135 rue Albert Einstein",
+   "tel": "04 42 97 67 07",
+   "page": "https://aljepa.fr/"
+  },
+  "130787138": {
+   "nom": "Résidence Habitat Jeunes ADAMAL",
+   "gestionnaire": "ADAMAL",
+   "adresse": "89 boulevard Aristide Briand",
+   "tel": "04 90 56 09 65",
+   "page": "https://www.salondeprovence.fr/services-au-quotidien/logement/logement-etudiant/foyer-jeunes-travailleurs-adamal/"
+  },
+  "130807878": {
+   "nom": "L'Étape Saint Thomas",
+   "gestionnaire": "L'Étape Saint Thomas",
+   "adresse": "5 rue Cité",
+   "tel": "04 42 03 97 60",
+   "page": "https://www.etape-saint-thomas.com/"
+  },
+  "310026869": {
+   "nom": "Résidence L'Escale",
+   "gestionnaire": "Habitat Jeunes Ô Toulouse",
+   "adresse": "3 rue Carlos et Smith",
+   "tel": "05 61 43 85 25",
+   "page": "https://www.otoulouse.org/logement/residence-lescale-2/",
+   "lat": 43.473436,
+   "lon": 1.329459
+  },
+  "310026877": {
+   "nom": "Résidence Constellation",
+   "gestionnaire": "ANRAS",
+   "adresse": "10 rue Louis Blériot",
+   "tel": "06 40 72 07 87",
+   "page": "https://www.habitatjeunesoccitanie.org/logement/residence-constellation/"
+  },
+  "310031794": {
+   "nom": "Foyer Soleil",
+   "gestionnaire": "UCRM Habitat Jeunes",
+   "adresse": "44 boulevard Victor Hugo",
+   "tel": "05 61 43 46 30",
+   "page": "https://habitatjeunes.ucrm.fr/nos-logements/foyer-soleil/"
+  },
+  "310031802": {
+   "nom": "Villa Bernadette",
+   "gestionnaire": "UCRM Habitat Jeunes",
+   "adresse": "9 rue Bernadette",
+   "tel": "05 61 43 46 30",
+   "page": "https://habitatjeunes.ucrm.fr/nos-logements/villa-bernadette/"
+  },
+  "310031810": {
+   "nom": "Résidence 108",
+   "gestionnaire": "UCRM Habitat Jeunes",
+   "adresse": "108 route d'Espagne",
+   "tel": "05 61 43 46 30",
+   "page": "https://habitatjeunes.ucrm.fr/nos-logements/residence-108/"
+  },
+  "310031828": {
+   "nom": "Résidence Espérance",
+   "gestionnaire": "Habitat Jeunes Ô Toulouse",
+   "adresse": "20 Grande-Rue Nazareth",
+   "tel": "05 61 52 41 34",
+   "page": "https://www.otoulouse.org/logement/residence-esperance-2/"
+  },
+  "310031836": {
+   "nom": "Logements La Maourine",
+   "gestionnaire": "Habitat Jeunes Ô Toulouse",
+   "adresse": "50 avenue Bourges-Maunoury",
+   "tel": null,
+   "page": "https://www.otoulouse.org/logement/residence-la-maourine/",
+   "lat": 43.63927,
+   "lon": 1.452837
+  },
+  "310031844": {
+   "nom": "Logements Fraternité",
+   "gestionnaire": "Habitat Jeunes Ô Toulouse",
+   "adresse": "8 rue Sophie Germain",
+   "tel": null,
+   "page": "https://www.otoulouse.org/logement/residence-fraternite/",
+   "public": "Accessible après un séjour en résidence collective."
+  },
+  "310033394": {
+   "nom": "Résidence @Home",
+   "gestionnaire": "Habitat Jeunes Ô Toulouse",
+   "adresse": "172 rue Charles Bourseul",
+   "tel": "05 36 09 13 35",
+   "page": "https://www.otoulouse.org/logement/residence-home-2/"
+  },
+  "310034012": {
+   "nom": "Résidence Demoiselles",
+   "gestionnaire": "Habitat Jeunes Ô Toulouse",
+   "adresse": "70 allées des Demoiselles",
+   "tel": "05 36 09 13 35",
+   "page": "https://www.otoulouse.org/logement/residence-demoiselles-2/"
+  },
+  "310035399": {
+   "nom": "Résidence Saint-Exupéry",
+   "gestionnaire": "ANRAS",
+   "adresse": "2 allées de Gramont",
+   "tel": "07 88 83 47 98",
+   "page": "https://www.habitatjeunesoccitanie.org/logement/residence-st-exupery/"
+  },
+  "310037775": {
+   "nom": "Résidence Concorde",
+   "gestionnaire": "ANRAS",
+   "adresse": "30 avenue Hector Berlioz",
+   "tel": "06 40 72 07 87",
+   "page": "https://www.habitatjeunesoccitanie.org/logement/residence-concorde/"
+  },
+  "310781596": {
+   "nom": "Résidence Anatole France",
+   "gestionnaire": "Habitat Jeunes Ô Toulouse",
+   "adresse": "42 place Anatole France",
+   "tel": "05 61 52 41 34",
+   "page": "https://www.otoulouse.org/logement/residence-anatole-france-2/"
+  },
+  "310784681": {
+   "nom": "Résidence San Francisco",
+   "gestionnaire": "UCRM Habitat Jeunes",
+   "adresse": "92 route d'Espagne",
+   "tel": "05 61 43 46 30",
+   "page": "https://habitatjeunes.ucrm.fr/nos-logements/residence-san-francisco/"
+  },
+  "310785175": {
+   "nom": "Résidence Jolimont",
+   "gestionnaire": "Habitat Jeunes Ô Toulouse",
+   "adresse": "2 avenue Yves Brunaud",
+   "tel": "05 34 30 42 80",
+   "page": "https://www.otoulouse.org/logement/residence-jolimont-2/"
+  },
+  "310785183": {
+   "nom": "Résidence le Vénasque",
+   "gestionnaire": "ANRAS",
+   "adresse": "3 avenue de la Résidence",
+   "tel": "05 61 94 72 72",
+   "page": "https://www.habitatjeunesoccitanie.org/logement/residence-le-venasque/",
+   "cp": "31800"
+  },
+  "310785191": {
+   "nom": "Maison des Compagnons du Devoir de Colomiers",
+   "gestionnaire": "Les Compagnons du Devoir et du Tour de France",
+   "adresse": "5 rue Hyacinthe Dubreuil",
+   "tel": "05 61 16 20 70",
+   "page": "https://compagnons-du-devoir.com/les-maisons/la-maison-de-colomiers",
+   "public": "Pour les jeunes en formation chez les Compagnons du Devoir (apprentis et itinérants)."
+  },
+  "310785209": {
+   "nom": "Résidence des Compagnons du Devoir de Toulouse",
+   "gestionnaire": "Les Compagnons du Devoir et du Tour de France",
+   "adresse": "28 rue des Pyrénées",
+   "tel": "05 61 14 63 10",
+   "page": "https://www.habitatjeunesoccitanie.org/logement/residence-des-compagnons-du-devoir/",
+   "public": "Pour les jeunes en formation chez les Compagnons du Devoir (apprentis et itinérants)."
+  },
+  "310785217": {
+   "nom": "Résidence l'Éco-Campus",
+   "gestionnaire": "Fédération compagnonnique Occitanie",
+   "adresse": "10 rue Agricol Perdiguier",
+   "tel": "05 62 47 41 77",
+   "page": "https://habitatjeunesoccitanie.org/logement/residence-leco-campus",
+   "lat": 43.584708,
+   "lon": 1.285279
+  },
+  "310990635": {
+   "nom": "Résidence Traits d'Union",
+   "gestionnaire": "ANRAS",
+   "adresse": "19 chemin de la Grive",
+   "tel": "07 88 83 47 98",
+   "page": "https://www.habitatjeunesoccitanie.org/logement/residence-traits-dunion/"
+  },
+  "330037409": {
+   "nom": "Résidence Pierre Bérégovoy",
+   "gestionnaire": "Habitat Jeunes en Pays Libournais",
+   "adresse": "53 rue Victor Hugo",
+   "tel": "05 57 25 98 15",
+   "page": "https://www.hajpl.net/"
+  },
+  "330058850": {
+   "nom": "Résidence Gisèle de Failly",
+   "gestionnaire": "Technowest Logement Jeunes",
+   "adresse": "3 place Gambetta",
+   "tel": "05 56 15 45 03",
+   "page": "https://www.technowest-logement-jeunes.com/residence-gisele-defailly.html"
+  },
+  "330058868": {
+   "nom": "Résidence Suzanne Lacore",
+   "gestionnaire": "Technowest Logement Jeunes",
+   "adresse": "62 rue du Maurian",
+   "tel": "05 56 45 60 33",
+   "page": "https://www.technowest-logement-jeunes.com/residence-lacore.html"
+  },
+  "330058876": {
+   "nom": "Résidence Jean Ferrat",
+   "gestionnaire": "Technowest Logement Jeunes",
+   "adresse": "7 rue Léo Lagrange",
+   "tel": "05 56 34 24 77",
+   "page": "https://www.technowest-logement-jeunes.com/residence-jferrat.html"
+  },
+  "330059478": {
+   "nom": "Résidence Santé Navale",
+   "gestionnaire": "Jeunesse Habitat Solidaire",
+   "adresse": "32 rue Ferbos",
+   "tel": "05 47 74 37 70",
+   "page": "https://jhas.fr/les-residences/residence-sante-navale"
+  },
+  "330059486": {
+   "nom": "Résidence Jean Zay",
+   "gestionnaire": "Jeunesse Habitat Solidaire",
+   "adresse": "97 avenue Prévost",
+   "tel": "05 47 74 37 90",
+   "page": "https://jhas.fr/les-residences/residence-jean-zay"
+  },
+  "330059676": {
+   "nom": "Résidence Cité des Métiers",
+   "gestionnaire": "Jeunesse Habitat Solidaire",
+   "adresse": "114 avenue de Canéjan",
+   "tel": "05 47 74 37 75",
+   "page": "https://jhas.fr/les-residences/residences-cite-des-metiers/"
+  },
+  "330061672": {
+   "nom": "Résidence Les Galops",
+   "gestionnaire": "Habitat Jeunes Bassin d'Arcachon",
+   "adresse": "2 rue Helleniqua",
+   "tel": "05 56 66 85 42",
+   "page": "https://habitat-jeunes-bassin-arcachon.fr/nos-logements/",
+   "lat": 44.601658,
+   "lon": -1.128585
+  },
+  "330062969": {
+   "nom": "Résidence des Bassins à Flot",
+   "gestionnaire": "Habitats Jeunes Le Levain",
+   "adresse": "12 quai du Sénégal",
+   "tel": "05 56 33 66 66",
+   "page": "https://www.habitatsjeuneslelevain.org/nos-residences/bassins-a-flot/"
+  },
+  "330065798": {
+   "nom": "Résidence La Graveta",
+   "gestionnaire": "Habitat Jeunes Bassin d'Arcachon",
+   "adresse": "50 boulevard de la Côte d'Argent",
+   "tel": "05 56 66 85 42",
+   "page": "https://habitat-jeunes-bassin-arcachon.fr/qui-sommes-nous/"
+  },
+  "330065822": {
+   "nom": "Foyer des Compagnons du Tour de France, Floirac",
+   "gestionnaire": "Fédération Compagnonnique Régionale de Bordeaux",
+   "adresse": "6 avenue Jean Alfonséa",
+   "tel": "05 57 54 23 80",
+   "page": "https://www.aquitanis.fr/actualites/loger-les-jeunes-en-formation.html",
+   "public": "Foyer de la fédération compagnonnique : jeunes en formation et jeunes travailleurs.",
+   "cp": "33270"
+  },
+  "330065830": {
+   "nom": "Maison des Compagnons de Bordeaux",
+   "gestionnaire": "Les Compagnons du Devoir et du Tour de France",
+   "adresse": "56 avenue de la Jallère",
+   "tel": "05 56 52 69 19",
+   "page": "https://compagnons-du-devoir.com/les-maisons/la-maison-de-bordeaux-siege-regional/",
+   "public": "Pour les jeunes en formation chez les Compagnons du Devoir (apprentis et itinérants)."
+  },
+  "330067315": {
+   "ecarte": "Aucune page lue ne cite cette adresse ; une autre résidence de la ville est peut-être ce foyer, lien non établi.",
+   "nomFiness": "FJT Merignac",
+   "commune": "Mérignac",
+   "page": null
+  },
+  "330067323": {
+   "ecarte": "Pas encore construit : livraison annoncée au deuxième trimestre 2028.",
+   "nomFiness": "FJT Hippodrome 2",
+   "commune": "La Teste-de-Buch",
+   "page": "https://www.ladepechedubassin.fr/bassin-arcachon/30-ans-de-solutions-logement-pour-la-jeunesse-du-bassin-30745777.php"
+  },
+  "330783655": {
+   "nom": "Résidence Rosa Parks",
+   "gestionnaire": "Jeunesse Habitat Solidaire",
+   "adresse": "19 rue des Étuves",
+   "tel": "05 47 74 37 80",
+   "page": "https://jhas.fr/les-residences/residence-rosa-parks"
+  },
+  "330789645": {
+   "nom": "Résidence Jacques Ellul",
+   "gestionnaire": "Jeunesse Habitat Solidaire",
+   "adresse": "3 rue Jean Descas",
+   "commune": "Bordeaux",
+   "tel": "05 47 74 37 60",
+   "page": "https://jhas.fr/les-residences/residence-jacques-ellul",
+   "lat": 44.829881,
+   "lon": -0.558451,
+   "cp": "33800"
+  },
+  "330789652": {
+   "nom": "Résidence Génilor",
+   "gestionnaire": "Habitat Jeunes des Hauts de Garonne",
+   "adresse": "avenue de la Libération",
+   "tel": "05 56 38 22 00",
+   "page": "https://hjhdg.com/notre-residence-2/"
+  },
+  "330789678": {
+   "ecarte": "Le foyer a quitté la rue Malbec pour le campus de Floirac.",
+   "nomFiness": "FJT Fcr Bordeaux",
+   "commune": "Bordeaux",
+   "page": "https://www.sudouest.fr/gironde/floirac/gironde-a-floirac-les-compagnons-du-tour-de-france-inaugurent-leur-foyer-des-jeunes-travailleurs-30688782.php"
+  },
+  "330791351": {
+   "nom": "Résidence Paul Louis Lande",
+   "gestionnaire": "Habitats Jeunes Le Levain",
+   "adresse": "33 rue Paul-Louis Lande",
+   "tel": "05 56 33 66 66",
+   "page": "https://www.habitatsjeuneslelevain.org/"
+  },
+  "330802760": {
+   "nom": "Maison des Compagnons de Lamothe-Landerron",
+   "gestionnaire": "Les Compagnons du Devoir et du Tour de France",
+   "adresse": "274 route du Stade",
+   "tel": "05 56 52 69 19",
+   "page": "https://compagnons-du-devoir.com/les-maisons/la-maison-de-lamothe-landerron",
+   "public": "Pour les jeunes en formation chez les Compagnons du Devoir (apprentis et itinérants)."
+  },
+  "340016633": {
+   "nom": "Maison des Compagnons du Devoir de Baillargues",
+   "gestionnaire": "Les Compagnons du Devoir et du Tour de France",
+   "adresse": "31 avenue Georges Bizet",
+   "tel": "04 67 16 08 99",
+   "page": "https://compagnons-du-devoir.com/nos-maisons-et-cfa",
+   "public": "Pour les jeunes en formation chez les Compagnons du Devoir (apprentis et itinérants)."
+  },
+  "340019785": {
+   "ecarte": "Le gestionnaire ne la cite que dans son historique (acquisition en 2022, travaux en 2023), sans page ni demande de logement.",
+   "nomFiness": "Résidence Emile Aïn",
+   "commune": "Béziers",
+   "page": "https://bhaj.fr/association-emilie-claparede"
+  },
+  "340020452": {
+   "nom": "Résidence Occitanie",
+   "gestionnaire": "Habitat Jeunes Montpellier",
+   "adresse": "140 rue Claude Nougaro",
+   "tel": "04 99 61 46 61",
+   "page": "https://www.habitat-jeunes-montpellier.org/residence/residence-occitanie/"
+  },
+  "340028489": {
+   "nom": "Résidence Ode à la Jeunesse",
+   "gestionnaire": "Habitat Jeunes Montpellier",
+   "adresse": "2735 avenue Georges Frêche",
+   "tel": "04 99 61 46 61",
+   "page": "https://www.habitat-jeunes-montpellier.org/residence/residence-ode-a-la-jeunesse-perols-2/"
+  },
+  "340784644": {
+   "nom": "Résidence Habitat Jeunes Émile Claparède",
+   "gestionnaire": "Béziers Habitat Jeunes",
+   "adresse": "24 boulevard de Lattre de Tassigny",
+   "tel": "04 67 35 84 30",
+   "page": "https://bhaj.fr/residence"
+  },
+  "340784677": {
+   "nom": "Résidence L'Alliance",
+   "gestionnaire": "Habitat Jeunes Sète Bassin de Thau",
+   "adresse": "14 rue Louis Blanc",
+   "tel": "04 67 74 35 05",
+   "page": "https://habitatjeunessete.fr/residence-louis-blanc"
+  },
+  "340784685": {
+   "nom": "Résidence Fontcarrade",
+   "gestionnaire": "Habitat Jeunes Montpellier",
+   "adresse": "543 rue de Fontcarrade",
+   "tel": "04 99 61 46 61",
+   "page": "https://www.habitat-jeunes-montpellier.org/residence/residence-fontcarrade/"
+  },
+  "340784693": {
+   "nom": "Résidence Castellane",
+   "gestionnaire": "Habitat Jeunes Montpellier",
+   "adresse": "3 bis rue de la Vieille",
+   "tel": "04 99 61 46 61",
+   "page": "https://www.habitat-jeunes-montpellier.org/residence/residence-castellane/"
+  },
+  "350002051": {
+   "nom": "Résidence Les Gantelles",
+   "gestionnaire": "Les Amitiés Sociales",
+   "adresse": "21 rue Franz Heller",
+   "tel": "02 99 67 56 00",
+   "page": "https://www.fjt-rennes.fr/logement/residence-les-gantelles/"
+  },
+  "350002275": {
+   "nom": "Résidence Chantebel",
+   "gestionnaire": "MAPAR",
+   "adresse": "2 rue Claude Chantebel",
+   "tel": "02 99 72 14 39",
+   "page": "https://mapar.fr/hebergements-jeunes/residences/redon/",
+   "cp": "35600"
+  },
+  "350006458": {
+   "nom": "Résidence Habitat Jeunes Patrick Varangot",
+   "gestionnaire": "Association Ty al Levenez",
+   "adresse": "37 avenue du Révérend Père Umbricht",
+   "tel": "02 23 18 28 86",
+   "page": "https://habitatjeunes.ty-al-levenez.fr/patrick-varangot.html"
+  },
+  "350006474": {
+   "nom": "Résidences Préville et Richelieu",
+   "gestionnaire": "Association Saint Joseph de Préville",
+   "adresse": "22 boulevard Marbeuf",
+   "tel": "02 99 14 21 00",
+   "page": "https://www.asjp.fr/residence-habitat-jeunes-rennes/"
+  },
+  "350006490": {
+   "nom": "Résidence Habitat Jeunes du Gué Maheu",
+   "gestionnaire": "Posabitat",
+   "adresse": "7 promenade du Gué Maheu",
+   "tel": "02 99 94 39 50",
+   "page": "https://posabitat.com/habitat-jeune/"
+  },
+  "350006607": {
+   "nom": "Résidence Habitat Jeunes Marie La Chambre",
+   "gestionnaire": "Association Ty al Levenez",
+   "adresse": "3 avenue de la Fontaine au Bonhomme",
+   "tel": "02 23 18 28 86",
+   "page": "https://habitatjeunes.ty-al-levenez.fr/marie-la-chambre.html"
+  },
+  "350007068": {
+   "nom": "Résidence Robert Rème",
+   "gestionnaire": "Les Amitiés Sociales",
+   "adresse": "8 avenue Gros Malhon",
+   "tel": "02 99 67 56 00",
+   "page": "https://www.fjt-rennes.fr/logement/residence-robert-reme/"
+  },
+  "350007100": {
+   "nom": "Résidence Bourg l'Évêque",
+   "gestionnaire": "Les Amitiés Sociales",
+   "adresse": "30 rue de Brest",
+   "tel": "02 99 67 56 00",
+   "page": "https://www.fjt-rennes.fr/logement/residence-bourg-leveque/"
+  },
+  "350008629": {
+   "nom": "Résidence Le Colibri",
+   "gestionnaire": "Les Amitiés Sociales",
+   "adresse": "14 avenue Jorge Semprún",
+   "tel": "02 99 67 56 00",
+   "page": "https://www.fjt-rennes.fr/logement/residence-le-colibri/"
+  },
+  "350013595": {
+   "nom": "Résidence Habitat Jeunes Tremplin",
+   "gestionnaire": "Association Tremplin",
+   "adresse": "13 rue Pasteur",
+   "tel": "02 99 74 61 73",
+   "page": "https://www.tremplin-portesdebretagne.org/"
+  },
+  "350040689": {
+   "nom": "Résidence La Ferme du Rocher",
+   "gestionnaire": "Les Amitiés Sociales",
+   "adresse": "1 rue du Rocher",
+   "tel": "02 99 67 56 00",
+   "page": "https://www.fjt-rennes.fr/logement/residence-la-ferme-du-rocher/"
+  },
+  "350045829": {
+   "nom": "Résidence Mille Visages",
+   "gestionnaire": "Les Amitiés Sociales",
+   "adresse": "4 boulevard de Verdun",
+   "tel": "02 99 67 56 00",
+   "page": "https://www.fjt-rennes.fr/logement/residence-mille-visages/"
+  },
+  "350045837": {
+   "nom": "Résidence Mabilais",
+   "gestionnaire": "Les Amitiés Sociales",
+   "adresse": "4 rue Herminie Prod'homme",
+   "tel": "02 99 67 56 00",
+   "page": "https://www.fjt-rennes.fr/logement/residence-mabilais/"
+  },
+  "350049748": {
+   "nom": "Résidence Le Zéphir",
+   "gestionnaire": "MAPAR",
+   "adresse": "13 rue la Croix de Pierre",
+   "tel": "02 99 72 14 39",
+   "page": "https://mapar.fr/hebergements-jeunes/residences/bain-de-bretagne/"
+  },
+  "350050977": {
+   "nom": "Résidence Habitat Jeunes Le Grand Jardin",
+   "gestionnaire": "Association Ty al Levenez",
+   "adresse": "4 rue Faraday",
+   "tel": "02 23 18 28 86",
+   "page": "https://habitatjeunes.ty-al-levenez.fr/les-foyers-soleil.html"
+  },
+  "350051025": {
+   "nom": "Résidence Franz Heller",
+   "gestionnaire": "Les Amitiés Sociales",
+   "adresse": "16 rue Franz Heller",
+   "tel": "02 99 67 56 00",
+   "page": "https://www.fjt-rennes.fr/logement/residence-franz-heller/"
+  },
+  "350051033": {
+   "nom": "Résidence Patton",
+   "gestionnaire": "Les Amitiés Sociales",
+   "adresse": "1 ter rue du Houx",
+   "tel": "02 99 67 56 00",
+   "page": "https://www.fjt-rennes.fr/logement/residence-patton/"
+  },
+  "350051041": {
+   "nom": "Résidence Les Clavières",
+   "gestionnaire": "Les Amitiés Sociales",
+   "adresse": "10 allée des Clavières",
+   "tel": "02 99 67 56 00",
+   "page": "https://www.fjt-rennes.fr/logement/residence-les-clavieres/"
+  },
+  "350051058": {
+   "nom": "Résidence Le Patio Saint-Martin",
+   "gestionnaire": "Les Amitiés Sociales",
+   "adresse": "11 bis avenue Gros Malhon",
+   "tel": "02 99 67 56 00",
+   "page": "https://www.fjt-rennes.fr/"
+  },
+  "350051066": {
+   "nom": "Résidence Coëtlogon",
+   "gestionnaire": "Les Amitiés Sociales",
+   "adresse": "193 rue de Saint-Malo",
+   "tel": "02 99 67 56 00",
+   "page": "https://www.fjt-rennes.fr/logement/residence-coetlogon/"
+  },
+  "350051074": {
+   "nom": "Résidence Triskell",
+   "gestionnaire": "Les Amitiés Sociales",
+   "adresse": "11 avenue Gros Malhon",
+   "tel": "02 99 67 56 00",
+   "page": "https://www.fjt-rennes.fr/logement/residence-triskell/"
+  },
+  "350051082": {
+   "nom": "Résidence Les Bouvreuils",
+   "gestionnaire": "Les Amitiés Sociales",
+   "adresse": "9 allée des Bouvreuils",
+   "tel": "02 99 67 56 00",
+   "page": "https://www.fjt-rennes.fr/logement/residence-les-bouvreuils/"
+  },
+  "350051793": {
+   "nom": "Résidence Château du Mail",
+   "gestionnaire": "MAPAR",
+   "adresse": "1 rue du Plessis",
+   "tel": "02 99 72 14 39",
+   "page": "https://mapar.fr/hebergements-jeunes/residences/redon/"
+  },
+  "350051801": {
+   "nom": "Résidence Les Châtaigniers",
+   "gestionnaire": "MAPAR",
+   "adresse": "1 rue du Plessis",
+   "tel": "02 99 72 14 39",
+   "page": "https://mapar.fr/hebergements-jeunes/residences/redon/"
+  },
+  "350051819": {
+   "nom": "Résidence Le Liberté",
+   "gestionnaire": "MAPAR",
+   "adresse": "60 rue Notre-Dame",
+   "tel": "02 99 72 14 39",
+   "page": "https://mapar.fr/hebergements-jeunes/residences/redon/"
+  },
+  "350052353": {
+   "nom": "Résidence La Barre",
+   "gestionnaire": "MAPAR",
+   "adresse": "2 rue de la Barre",
+   "tel": "02 99 72 14 39",
+   "page": "https://mapar.fr/hebergements-jeunes/residences/redon/"
+  },
+  "350052759": {
+   "nom": "Résidence Habitat Jeunes Le Clos Émeraude",
+   "gestionnaire": "Association Ty al Levenez",
+   "adresse": "1 rue des Terres-Neuvas",
+   "tel": "02 23 18 28 86",
+   "page": "https://habitatjeunes.ty-al-levenez.fr/les-foyers-soleil.html"
+  },
+  "350055745": {
+   "nom": "Résidence Habitat Jeunes HEOL",
+   "gestionnaire": "Association Saint Joseph de Préville",
+   "adresse": "5 boulevard Emmanuel Mounier",
+   "tel": "02 99 14 21 00",
+   "page": "https://www.asjp.fr/residence-habitat-jeunes-rennes/"
+  },
+  "350055752": {
+   "nom": "Résidence Habitat Jeunes L'Estriade",
+   "gestionnaire": "Association Saint Joseph de Préville",
+   "adresse": "77 boulevard Louis Volclair",
+   "tel": "02 99 14 21 00",
+   "page": "https://www.asjp.fr/la-nouvelle-residence-lestriade/"
+  },
+  "350055760": {
+   "nom": "Maison des Compagnons du Devoir de Rennes, à Bruz",
+   "gestionnaire": "Les Compagnons du Devoir et du Tour de France",
+   "adresse": "25 contour Antoine de Saint-Exupéry",
+   "tel": "02 99 65 14 00",
+   "page": "https://compagnons-du-devoir.com/les-maisons/la-maison-de-rennes-siege-regional/",
+   "public": "Pour les jeunes en formation chez les Compagnons du Devoir (apprentis et itinérants)."
+  },
+  "350055836": {
+   "nom": "Résidence Gaston Tardif",
+   "gestionnaire": "Les Amitiés Sociales",
+   "adresse": "10 rue Gaston Tardif",
+   "tel": "02 99 67 56 00",
+   "page": "https://www.fjt-rennes.fr/"
+  },
+  "350055844": {
+   "nom": "Résidence Ti Yaouank",
+   "gestionnaire": "Les Amitiés Sociales",
+   "adresse": "7 boulevard Pierre Mendès-France",
+   "tel": "02 99 67 56 00",
+   "page": "https://www.fjt-rennes.fr/logement/residence-ti-yaouank/"
+  },
+  "350055851": {
+   "ecarte": "La résidence est devenue un service d'accueil spécialisé et ne figure plus parmi les logements proposés.",
+   "nomFiness": "Résidence la Hubaudière",
+   "commune": "La Chapelle-des-Fougeretz",
+   "page": "https://www.ille-et-vilaine.fr/sites/iev/files/rapports/annexe_fusionne_51513.pdf"
+  },
+  "350055869": {
+   "nom": "Résidence Les Glières",
+   "gestionnaire": "Les Amitiés Sociales",
+   "adresse": "2 allée des Glières",
+   "tel": "02 99 67 56 00",
+   "page": "https://www.fjt-rennes.fr/logement/residence-les-glieres/"
+  },
+  "350055877": {
+   "nom": "Résidence Le Relais",
+   "gestionnaire": "Les Amitiés Sociales",
+   "adresse": "11 rue du Calvaire",
+   "tel": "02 99 67 56 00",
+   "page": "https://www.fjt-rennes.fr/logement/residence-le-relais/"
+  },
+  "350056131": {
+   "nom": "Résidence Habitat Jeunes L'Ermitage",
+   "gestionnaire": "Association Ty al Levenez",
+   "adresse": "21 rue des Buttes",
+   "tel": "02 23 18 28 86",
+   "page": "https://habitatjeunes.ty-al-levenez.fr/les-foyers-soleil.html"
+  },
+  "350056149": {
+   "ecarte": "Absent de la page actuelle des foyers du gestionnaire ; seul le rapport d'activité 2025 le cite.",
+   "nomFiness": "Résidence le Cerisier",
+   "commune": "Dinard",
+   "page": "https://habitatjeunes.ty-al-levenez.fr/les-foyers-soleil.html"
+  },
+  "440003879": {
+   "nom": "Résidence Port Beaulieu",
+   "gestionnaire": "Adelis",
+   "adresse": "9 boulevard Vincent Gâche",
+   "tel": "02 51 86 73 00",
+   "page": "https://www.mademande-habitatjeunes.fr/residence/residence-port-beaulieu-151-studios-meubles-a-nantes/"
+  },
+  "440008290": {
+   "nom": "Résidences Belem et Embarcadère",
+   "gestionnaire": "Edit de Nantes Habitat Jeunes",
+   "adresse": "9 rue de Bréa",
+   "tel": "02 40 73 41 46",
+   "page": "https://www.edit-nantes.fr/residence/residence-belem-nantes/"
+  },
+  "440011385": {
+   "nom": "Maison des Compagnons du Devoir de Nantes",
+   "gestionnaire": "Les Compagnons du Devoir et du Tour de France",
+   "adresse": "48 quai de Malakoff",
+   "tel": "02 40 47 04 18",
+   "page": "https://compagnons-du-devoir.com/les-maisons/la-maison-de-nantes/",
+   "public": "Pour les jeunes en formation chez les Compagnons du Devoir (apprentis et itinérants)."
+  },
+  "440017663": {
+   "ecarte": "Page du gestionnaire introuvable, et une autre association occupe l'adresse.",
+   "nomFiness": "Foyer Jeunes Travailleurs",
+   "commune": "Nantes",
+   "page": "https://www.urhajpaysdelaloire.fr/logements/federation-compagnonnique-des-metiers-du-batiment/"
+  },
+  "440024438": {
+   "nom": "Résidence Barbusse",
+   "gestionnaire": "Adelis",
+   "adresse": "61 rue Jean Émile Laboureur",
+   "tel": "02 51 86 73 00",
+   "page": "https://www.mademande-habitatjeunes.fr/residence/residence-barbusse-21-logements-dans-le-quartier-saint-mihiel/"
+  },
+  "440024859": {
+   "nom": "Résidence Chanteclerc",
+   "gestionnaire": "Adelis",
+   "adresse": "42 rue Chanteclerc",
+   "tel": "02 51 86 73 00",
+   "page": "https://www.mademande-habitatjeunes.fr/residence/residence-chanteclerc-93-studios-meubles-quartier-sainte-therese-2/"
+  },
+  "440025088": {
+   "nom": "Résidence des Jeunes",
+   "gestionnaire": "Association Habitat Jeunes de la Région Nazairienne",
+   "adresse": "4 rue Martin Luther King",
+   "tel": "02 51 76 05 00",
+   "page": "https://www.habitatjeunes-saintnazaire.fr/"
+  },
+  "440029718": {
+   "nom": "Résidence Océane et son annexe Héol",
+   "gestionnaire": "Edit de Nantes Habitat Jeunes",
+   "adresse": "1 rue Vasco de Gama",
+   "tel": "02 51 80 58 59",
+   "page": "https://www.edit-nantes.fr/residence/residence-oceane/"
+  },
+  "440042752": {
+   "nom": "Résidence Les Hauts de Saint-Aignan",
+   "gestionnaire": "Adelis",
+   "adresse": "1 rue de Pilleux",
+   "tel": "02 51 86 73 00",
+   "page": "https://www.mademande-habitatjeunes.fr/residence/residence-les-hauts-de-saint-aignan-a-nantes-51-studios-meubles/"
+  },
+  "440048056": {
+   "nom": "Résidence Habitat Jeunes de Châteaubriant",
+   "gestionnaire": "ALJC",
+   "adresse": "30 rue de la Libération",
+   "tel": "02 40 81 46 95",
+   "page": "https://haj-chateaubriantnozay.fr/association-pour-le-logement-des-jeunes-au-pays-de-chateaubriant/"
+  },
+  "440048130": {
+   "nom": "Résidence l'Odyssée",
+   "gestionnaire": "Habitat Jeunes l'Odyssée",
+   "adresse": "4 allée du Sophora",
+   "tel": "02 28 05 01 15",
+   "page": "https://haj-chateaubriantnozay.fr/odyssee/"
+  },
+  "440048155": {
+   "nom": "Résidence La Maisonneuve",
+   "gestionnaire": "Association Presqu'île Habitat Jeunes",
+   "adresse": "2 rue Louis Éon",
+   "tel": "02 40 11 16 11",
+   "page": "https://aphj-logement.fr/residences/"
+  },
+  "440048171": {
+   "nom": "Résidence de Machecoul",
+   "gestionnaire": "Association Habitat Jeunes en Pays de Grand Lieu, Machecoul et Logne",
+   "adresse": "191 boulevard Alain de la Garanderie",
+   "tel": "02 51 78 63 30",
+   "page": "https://www.habitatjeunes-gml.com/hebergements/residence-machecoul/"
+  },
+  "440048197": {
+   "nom": "Résidence Habitat Jeunes d'Ancenis",
+   "gestionnaire": "Association Habitat Jeunes du Pays d'Ancenis",
+   "adresse": "85 boulevard Huchon",
+   "tel": "02 40 83 23 48",
+   "page": "https://habitatjeunes-paysancenis.com/logement-social-ancenis"
+  },
+  "440048205": {
+   "nom": "Résidence Grand Voile et son annexe Quai 37",
+   "gestionnaire": "Edit de Nantes Habitat Jeunes",
+   "adresse": "2 rue Marion Cahour",
+   "tel": "02 51 86 09 00",
+   "page": "https://www.edit-nantes.fr/residence/residence-grand-voile/"
+  },
+  "440051233": {
+   "nom": "Résidence Chénaie",
+   "gestionnaire": "Adelis",
+   "adresse": "3 place du Commandant Cousteau",
+   "tel": "02 51 86 73 00",
+   "page": "https://www.mademande-habitatjeunes.fr/residence/residence-chenaie-114-studios-meubles-dans-un-eco-quartier-a-nantes/"
+  },
+  "440051266": {
+   "nom": "Résidence Les Liards",
+   "gestionnaire": "Adelis",
+   "adresse": "7 allée des Liards",
+   "tel": "02 40 18 57 10",
+   "page": "https://www.mademande-habitatjeunes.fr/residence/residence-les-liards-100-studios-meubles-a-sainte-luce-sur-loire/"
+  },
+  "440053668": {
+   "nom": "Résidence Porte Neuve",
+   "gestionnaire": "Adelis",
+   "adresse": "1 rue Porte Neuve",
+   "tel": "02 51 86 73 00",
+   "page": "https://www.mademande-habitatjeunes.fr/residence/residence-porte-neuve-39-studios-meubles-a-louer-dans-le-centre-de-nantes-2/"
+  },
+  "440054054": {
+   "nom": "Résidence Jules Verne",
+   "gestionnaire": "Edit de Nantes Habitat Jeunes",
+   "adresse": "2 rue Azucena Villaflor",
+   "tel": "02 52 20 06 69",
+   "page": "https://www.edit-nantes.fr/residence/residence-jules-verne-reze/"
+  },
+  "440056067": {
+   "nom": "Résidence Tour d'Auvergne",
+   "gestionnaire": "Adelis",
+   "adresse": "21 rue de la Tour d'Auvergne",
+   "tel": "02 51 86 73 00",
+   "page": "https://www.mademande-habitatjeunes.fr/residence/residence-tour-dauvergne-28-studios-meubles-a-louer/"
+  },
+  "440056687": {
+   "nom": "Résidence La Marseillaise",
+   "gestionnaire": "Adelis",
+   "adresse": "34 rue de la Marseillaise",
+   "tel": "02 51 86 73 00",
+   "page": "https://www.mademande-habitatjeunes.fr/residence/residence-la-marseillaise-39-studios-meubles-et-equipes-a-louer/"
+  },
+  "440056695": {
+   "nom": "Maison des Compagnons de Montoir-de-Bretagne",
+   "gestionnaire": "Les Compagnons du Devoir et du Tour de France",
+   "adresse": "15 rue de Bourgogne",
+   "tel": "02 41 27 21 70",
+   "page": "https://www.urhajpaysdelaloire.fr/logements/maison-des-compagnons/",
+   "public": "Pour les jeunes en formation chez les Compagnons du Devoir (apprentis et itinérants)."
+  },
+  "440059251": {
+   "nom": "Résidence de La Chevrolière",
+   "gestionnaire": "Association Habitat Jeunes en Pays de Grand Lieu, Machecoul et Logne",
+   "adresse": "24 rue du Stade",
+   "tel": "02 51 78 63 30",
+   "page": "https://www.habitatjeunes-gml.com/hebergements/residence-la-chevroliere/"
+  },
+  "440060341": {
+   "nom": "Résidence Pré Saint-Laurent",
+   "gestionnaire": "Adelis",
+   "adresse": "2 rue Wootton Basset",
+   "tel": "02 51 86 73 00",
+   "page": "https://www.mademande-habitatjeunes.fr/residence/residence-pre-saint-laurent-20-studios-meubles-a-louer/"
+  },
+  "440060358": {
+   "nom": "Résidence François Dupas",
+   "gestionnaire": "Adelis",
+   "adresse": "1 ter place du Champ de Foire",
+   "tel": "02 51 86 73 00",
+   "page": "https://www.mademande-habitatjeunes.fr/residence/r/"
+  },
+  "440060366": {
+   "nom": "Résidence Galliane Albertini-Sebert",
+   "gestionnaire": "Adelis",
+   "adresse": "21 rue Étienne Sébert",
+   "tel": "02 51 86 73 00",
+   "page": "https://www.mademande-habitatjeunes.fr/residence/residence-galliane-albertini-sebert-20-studios-meubles-a-louer-a-treillieres-commune-limitrophe-de-nantes-en-loire-atlantique/"
+  },
+  "440060374": {
+   "nom": "Résidence Moitessier",
+   "gestionnaire": "Adelis",
+   "adresse": "6 rue Bernard Moitessier",
+   "tel": "02 51 86 73 00",
+   "page": "https://www.mademande-habitatjeunes.fr/residence/residence-la-ria-30-studios-meubles/"
+  },
+  "440060382": {
+   "nom": "Résidence Le Chauchy",
+   "gestionnaire": "Adelis",
+   "adresse": "1 impasse du Chauchy",
+   "tel": "02 51 86 73 00",
+   "page": "https://www.mademande-habitatjeunes.fr/residence/residence-le-chauchy-20-studios-meubles-a-louer/"
+  },
+  "440061034": {
+   "nom": "Résidence André Desourteaux",
+   "gestionnaire": "Adelis",
+   "adresse": "11 rue de la Jeannière",
+   "tel": "02 51 86 73 00",
+   "page": "https://www.mademande-habitatjeunes.fr/residence/residence-andre-desourteaux-6-studios-meubles-a-louer-a-saint-viaud-commune-dynamique-proche-de-nantes-et-de-saint-nazaire-en-loire-atlantique/"
+  },
+  "440061042": {
+   "nom": "Résidence du Bodon",
+   "gestionnaire": "Adelis",
+   "adresse": "11 route de la Gendarmerie",
+   "tel": "02 51 86 73 00",
+   "page": "https://www.mademande-habitatjeunes.fr/residence/residence-du-bodon-20-studios-meubles-a-louer-a-saint-brevin-les-pins-station-balneaire-dynamique-ete-comme-hiver-proche-de-saint-nazaire-une-ville-jardin-au-bord-de-locean/"
+  },
+  "440061059": {
+   "nom": "Résidence Madame Jan",
+   "gestionnaire": "Adelis",
+   "adresse": "19 rue Madame Jan",
+   "tel": "02 51 86 73 00",
+   "page": "https://www.mademande-habitatjeunes.fr/residence/residence-madame-jan-21-studios-meubles-a-louer-a-savenay/"
+  },
+  "440061141": {
+   "nom": "Résidence Les Glénans",
+   "gestionnaire": "Association Presqu'île Habitat Jeunes",
+   "adresse": "14 rue de la Fontaine Saint-Jean",
+   "tel": "02 40 11 16 11",
+   "page": "https://aphj-logement.fr/residences/"
+  },
+  "440061158": {
+   "nom": "Résidence La Torre",
+   "gestionnaire": "Association Presqu'île Habitat Jeunes",
+   "adresse": "8 avenue des Noëlles",
+   "tel": "02 40 11 16 11",
+   "page": "https://aphj-logement.fr/residences/"
+  },
+  "440061166": {
+   "nom": "Résidence Mesemena",
+   "gestionnaire": "Association Presqu'île Habitat Jeunes",
+   "adresse": "1 allée du Parc de Mesemena",
+   "tel": "02 40 11 16 11",
+   "page": "https://cap-atlantique.fr/mon-quotidien/habitat-et-logement/les-solutions-de-logements-pour-jeunes-actifs-et-saisonniers"
+  },
+  "440061174": {
+   "nom": "Résidence Pré du Pas",
+   "gestionnaire": "Association Presqu'île Habitat Jeunes",
+   "adresse": "1 A chemin du Pré du Pas",
+   "tel": "02 40 11 16 11",
+   "page": "https://aphj-logement.fr/residences/",
+   "lat": 47.290223,
+   "lon": -2.506357
+  },
+  "440061182": {
+   "nom": "Résidence des jeunes actifs de Saint-Lyphard",
+   "gestionnaire": "Association Presqu'île Habitat Jeunes",
+   "adresse": "rue de la Côte d'Amour",
+   "tel": "02 40 11 16 11",
+   "page": "https://cap-atlantique.fr/mon-quotidien/habitat-et-logement/les-solutions-de-logements-pour-jeunes-actifs-et-saisonniers"
+  },
+  "440061190": {
+   "ecarte": "Pas encore construite : projet de 21 logements, cession du terrain votée en décembre 2025.",
+   "nomFiness": "Résidence Rue de la Gare",
+   "commune": "Le Pouliguen",
+   "page": "https://actu.fr/pays-de-la-loire/le-pouliguen_44135/face-a-la-penurie-cette-station-balneaire-porte-un-projet-de-21-logements-pour-les-saisonniers-dans-le-44_63652115.html"
+  },
+  "440061877": {
+   "nom": "Résidence Paul Tampreau-Plessis Cellier",
+   "gestionnaire": "Adelis",
+   "adresse": "32 bis rue Jean Baptiste Georget",
+   "tel": "02 51 86 73 00",
+   "page": "https://www.mademande-habitatjeunes.fr/residence/residence-paul-tampreau-plessis-cellier-96-studios-meubles-a-louer/"
+  },
+  "440061885": {
+   "nom": "Résidence Cœur de Bourg",
+   "gestionnaire": "Adelis",
+   "adresse": "7 rue de Basse Rivière",
+   "tel": "02 51 86 73 00",
+   "page": "https://www.mademande-habitatjeunes.fr/residence/residence-coeur-de-bourg-a-saint-julien-de-concelles-studios-meubles-et-equipes-a-louer/"
+  },
+  "440061893": {
+   "nom": "Résidence Chais de Luxembourg",
+   "gestionnaire": "Adelis",
+   "adresse": "13 route de la Loire",
+   "tel": "02 51 86 73 00",
+   "page": "https://www.mademande-habitatjeunes.fr/residence/residence-chais-de-luxembourg-a-vallet-20-studios-meubles-et-equipes-a-louer/"
+  },
+  "440062248": {
+   "nom": "Résidence Le Bignon",
+   "gestionnaire": "Association Habitat Jeunes en Pays de Grand Lieu, Machecoul et Logne",
+   "adresse": "7 avenue du Pré du Bourg",
+   "tel": "02 51 78 63 30",
+   "page": "https://www.habitatjeunes-gml.com/hebergements/residence-le-bignon/"
+  },
+  "440063063": {
+   "nom": "Résidence Jeunes Travailleurs de Pont-Saint-Martin",
+   "gestionnaire": "Association Habitat Jeunes en Pays de Grand Lieu, Machecoul et Logne",
+   "adresse": "35 rue du Vignoble",
+   "tel": "02 51 78 63 30",
+   "page": "https://www.habitatjeunes-gml.com/hebergements/residence-pont-saint-martin/"
+  },
+  "590044152": {
+   "nom": "Résidence Habitat Jeunes Le Houtland",
+   "gestionnaire": "AAES",
+   "adresse": "12 rue du Vieux Berquin",
+   "tel": "03 28 40 62 35",
+   "page": "https://accueilfjt.wixsite.com/rhjflandre/hazebrouck"
+  },
+  "590047635": {
+   "ecarte": "Le gestionnaire ne cite plus Auberchicourt que pour l'hébergement d'urgence, pas pour ses résidences jeunes (Douai, Guesnain, Cuincy).",
+   "nomFiness": "Rs FJT  Prim'Toit les Acacias",
+   "commune": "Auberchicourt",
+   "page": "https://primtoit.fr/nos-territoires-et-hebergements/loffre-sur-le-territoire-du-douaisis/"
+  },
+  "590047668": {
+   "ecarte": "Le foyer de Quiévrechain a été regroupé avec celui de Condé dans la nouvelle résidence Jean-Marie Blas, rue Claude Chappe.",
+   "nomFiness": "Rs FJT Cour du Midi",
+   "commune": "Quiévrechain",
+   "page": "https://actu.fr/hauts-de-france/conde-sur-l-escaut_59153/dans-le-nord-une-residence-habitat-jeunes-actifs-inaugure-avec-48-studios_62659452.html"
+  },
+  "590047676": {
+   "nom": "Habitat Jeunes Béthanie",
+   "gestionnaire": "Habitat Jeunes Béthanie",
+   "adresse": "15 rue Saint-Génois",
+   "tel": "03 20 06 72 86",
+   "page": "https://www.habitatjeunesbethanie.fr/"
+  },
+  "590047684": {
+   "nom": "Résidence Étape",
+   "gestionnaire": "Prim'Toit",
+   "adresse": "47 rue François Lemaire",
+   "tel": "03 27 98 86 63",
+   "page": "https://primtoit.fr/nos-territoires-et-hebergements/loffre-sur-le-territoire-du-douaisis/"
+  },
+  "590047692": {
+   "nom": "Résidence Cap Canaveral",
+   "gestionnaire": "Prim'Toit",
+   "adresse": "42 rue Jean Mermoz",
+   "tel": "03 27 37 62 85",
+   "page": "https://www.ij-hdf.fr/actualite/880/guide-du-logement-2024-les-residences-habitat-jeunes"
+  },
+  "590052684": {
+   "nom": "Résidence Müller",
+   "gestionnaire": "Prim'Toit",
+   "adresse": "229 rue François Anicot",
+   "tel": "03 27 98 86 63",
+   "page": "https://www.ij-hdf.fr/actualite/880/guide-du-logement-2024-les-residences-habitat-jeunes"
+  },
+  "590058202": {
+   "nom": "Résidence Habitat Jeunes Le Houtland, Merville",
+   "gestionnaire": "AAES",
+   "adresse": "17 place François Mitterrand",
+   "tel": "03 61 45 64 32",
+   "page": "https://accueilfjt.wixsite.com/rhjflandre/rhj-merville"
+  },
+  "590058210": {
+   "nom": "Résidence Habitat Jeunes Jean-Baptiste Godin",
+   "gestionnaire": "AAES",
+   "adresse": "42 bis chemin du Pont Bayart",
+   "tel": "03 20 57 85 96",
+   "page": "https://accueilfjt.wixsite.com/rhjflandre/rhj-armentieres"
+  },
+  "590058244": {
+   "nom": "Résidence Fabien Gilot",
+   "gestionnaire": "Prim'Toit",
+   "adresse": "rue du Crinquet",
+   "tel": "03 27 42 01 59",
+   "page": "https://primtoit.fr/nos-territoires-et-hebergements/loffre-sur-le-territoire-du-valenciennois/",
+   "public": "Les demandes passent par le CLLAJ du Valenciennois, à ce numéro."
+  },
+  "590063871": {
+   "nom": "Résidence Habitat Jeunes Jean-Marie Blas",
+   "gestionnaire": "Prim'Toit",
+   "adresse": "rue Claude Chappe",
+   "tel": "03 27 42 01 59",
+   "page": "https://primtoit.fr/lassociation-primtoit/historique/",
+   "lat": 50.457948,
+   "lon": 3.589494
+  },
+  "590063889": {
+   "nom": "Résidence Maillard",
+   "gestionnaire": "Prim'Toit",
+   "adresse": "198 rue Morel",
+   "tel": "03 27 98 86 63",
+   "page": "https://www.ij-hdf.fr/actualite/880/guide-du-logement-2024-les-residences-habitat-jeunes"
+  },
+  "590063897": {
+   "nom": "Résidence Foch",
+   "gestionnaire": "Prim'Toit",
+   "adresse": "1 avenue du Maréchal Foch",
+   "tel": "03 27 74 46 22",
+   "page": "https://www.ij-hdf.fr/actualite/880/guide-du-logement-2024-les-residences-habitat-jeunes"
+  },
+  "590063905": {
+   "nom": "Résidence Saint Georges",
+   "gestionnaire": "Prim'Toit",
+   "adresse": "65 rue Saint Georges",
+   "tel": "03 27 74 46 22",
+   "page": "https://www.ij-hdf.fr/actualite/880/guide-du-logement-2024-les-residences-habitat-jeunes"
+  },
+  "590063913": {
+   "nom": "Résidence Henri Barbusse",
+   "gestionnaire": "Prim'Toit",
+   "adresse": "94 bis rue Henri Barbusse",
+   "tel": "03 27 74 46 22",
+   "page": "https://www.ij-hdf.fr/actualite/880/guide-du-logement-2024-les-residences-habitat-jeunes"
+  },
+  "590063921": {
+   "nom": "Résidence Luc Demeestere",
+   "gestionnaire": "Arcadis",
+   "adresse": "19 rue Gabriel Pagnerre",
+   "tel": "03 20 66 29 29",
+   "page": "https://arcadis-hif.org/project/residence-luc-demeestere/"
+  },
+  "590063939": {
+   "nom": "Résidence Raymond Thiollier",
+   "gestionnaire": "Arcadis",
+   "adresse": "156 rue de Roubaix",
+   "tel": "03 20 66 29 29",
+   "page": "https://arcadis-hif.org/project/residence-raymond-thiollier/"
+  },
+  "590063947": {
+   "nom": "Résidence Jules Guesde",
+   "gestionnaire": "Arcadis",
+   "adresse": "1 rue Jules Guesde",
+   "tel": "03 20 66 29 29",
+   "page": "https://arcadis-hif.org/project/residence-jules-guesde/"
+  },
+  "590063954": {
+   "nom": "Résidence Goujon",
+   "gestionnaire": "Arcadis",
+   "adresse": "24 rue Jean Goujon",
+   "tel": "03 20 66 29 29",
+   "page": "https://arcadis-hif.org/project/residence-goujon/"
+  },
+  "590063962": {
+   "nom": "Résidence Gambetta",
+   "gestionnaire": "Arcadis",
+   "adresse": "53 boulevard Gambetta",
+   "tel": "03 20 66 29 29",
+   "page": "https://arcadis-hif.org/project/residence-gambetta-roubaix/"
+  },
+  "590064010": {
+   "nom": "Résidence Atrihome",
+   "gestionnaire": "MAJT",
+   "adresse": "11-13 rue Abélard",
+   "tel": "03 66 72 91 33",
+   "page": "https://www.majt-lille.org/V2/fjt-atrihome/"
+  },
+  "590064044": {
+   "nom": "Résidence Dieudonné Coste",
+   "gestionnaire": "Prim'Toit",
+   "adresse": "rue Dieudonné Coste",
+   "tel": "03 27 74 46 22",
+   "page": "https://www.ij-hdf.fr/actualite/880/guide-du-logement-2024-les-residences-habitat-jeunes"
+  },
+  "590072609": {
+   "nom": "Résidence Les Virtuoses",
+   "gestionnaire": "Arcadis",
+   "adresse": "39 rue de Lille",
+   "tel": "03 20 66 29 29",
+   "page": "https://arcadis-hif.org/project/residence-rue-de-lille-roubaix/"
+  },
+  "590799540": {
+   "nom": "Résidence de jeunes travailleurs Arouet",
+   "gestionnaire": "Aréli",
+   "adresse": "81 rue de Jemmapes",
+   "tel": null,
+   "page": "https://areli.fr/logement/residence-jeunes-travailleurs-arouet"
+  },
+  "590799557": {
+   "nom": "Résidence Paul Constans",
+   "gestionnaire": "Arcadis",
+   "adresse": "9 place Chaptal",
+   "tel": "03 20 66 29 29",
+   "page": "https://arcadis-hif.org/project/residence-paul-constans/"
+  },
+  "590799565": {
+   "nom": "Résidence MAJT Thumesnil",
+   "gestionnaire": "MAJT",
+   "adresse": "17 rue de Thumesnil",
+   "tel": "03 20 52 69 75",
+   "page": "https://www.majt-lille.org/V2/fjt-thumesnil/"
+  },
+  "590799599": {
+   "nom": "Résidence Géo André",
+   "gestionnaire": "Accueil et Promotion",
+   "adresse": "1 bis allée Géo André",
+   "tel": "03 27 64 79 44",
+   "page": "https://www.ij-hdf.fr/actualite/880/guide-du-logement-2024-les-residences-habitat-jeunes"
+  },
+  "590799615": {
+   "nom": "Résidence Nazareth",
+   "gestionnaire": "Temps de Vie",
+   "adresse": "17 place Cormontaigne",
+   "tel": "03 20 17 07 17",
+   "page": "https://tempsdevie.fr/etablissements/residence-sociale-jeunes-travailleurs-nazareth-lille/"
+  },
+  "590807681": {
+   "nom": "Résidence du Pont Neuf",
+   "gestionnaire": "Prim'Toit",
+   "adresse": "3 rue du Pont-Neuf",
+   "tel": "03 27 29 49 81",
+   "page": "https://www.ij-hdf.fr/actualite/880/guide-du-logement-2024-les-residences-habitat-jeunes"
+  },
+  "590812814": {
+   "nom": "Résidence Leleu",
+   "gestionnaire": "Prim'Toit",
+   "adresse": "2 avenue des Flandres",
+   "tel": "03 27 29 49 81",
+   "page": "https://www.ij-hdf.fr/actualite/880/guide-du-logement-2024-les-residences-habitat-jeunes"
+  },
+  "590815593": {
+   "nom": "Résidence Habitat Jeunes Le Blootland",
+   "gestionnaire": "AAES",
+   "adresse": "2 avenue des Maréchaux de France",
+   "tel": "03 28 66 71 66",
+   "page": "https://accueilfjt.wixsite.com/rhjflandre/rhj-dunkerque"
+  },
+  "690003900": {
+   "nom": "Résidence Totem",
+   "gestionnaire": "Association Popinns",
+   "adresse": "90 cours Tolstoï",
+   "tel": "04 72 65 19 86",
+   "page": "https://popinns.org/nos-residences/residence-totem"
+  },
+  "690024518": {
+   "nom": "Maison Christophe Mérieux",
+   "gestionnaire": "Habitat et Humanisme Rhône",
+   "adresse": "35 rue Cavenne",
+   "tel": null,
+   "page": "https://www.habitat-humanisme.org/projets/maison-christophe-merieux-rhone/"
+  },
+  "690028469": {
+   "nom": "Maison Saint Michel",
+   "gestionnaire": "Habitat et Humanisme Rhône",
+   "adresse": "62 rue Saint Michel",
+   "tel": null,
+   "page": "https://www.habitat-humanisme.org/projets/maison-saint-michel-rhone/"
+  },
+  "690032735": {
+   "nom": "Résidence sociale Saint-Bruno",
+   "gestionnaire": "Apprentis d'Auteuil",
+   "adresse": "8 rue Louis Duclos",
+   "tel": "04 72 97 04 38",
+   "page": "https://aura.apprentis-auteuil.org/nous-connaitre/nos-activites/formation-et-insertion"
+  },
+  "690033972": {
+   "nom": "Résidence Presqu'île",
+   "gestionnaire": "Association Popinns",
+   "adresse": "5 rue de Condé",
+   "tel": "04 81 09 09 02",
+   "page": "https://popinns.org/nos-residences/residence-presqui%CC%82le"
+  },
+  "690033980": {
+   "nom": "Résidence Carré de Soie",
+   "gestionnaire": "Association Popinns",
+   "adresse": "25 avenue Roger Salengro",
+   "tel": "04 37 24 22 06",
+   "page": "https://popinns.org/nos-residences/residence-carre-de-soie"
+  },
+  "690033998": {
+   "nom": "FJT Relais Jacques Monod",
+   "gestionnaire": "Association de Gestion Relais",
+   "adresse": "85 rue du Docteur Frappaz",
+   "tel": "04 72 82 33 40",
+   "page": "https://www.relais-jeunes.com/association-de-gestion-relais/foyer-jeunes-travailleurs-relais-jacques-monod/"
+  },
+  "690034004": {
+   "nom": "Résidence Part-Dieu",
+   "gestionnaire": "Association Popinns",
+   "adresse": "36 rue Maurice Flandin",
+   "tel": "04 72 13 18 78",
+   "page": "https://popinns.org/nos-residences/residence-part-dieu"
+  },
+  "690034608": {
+   "nom": "MAJO Parilly",
+   "gestionnaire": "Fondation AJD Maurice Gounon",
+   "adresse": "35 avenue Jules Guesde",
+   "tel": "04 72 78 81 00",
+   "page": "https://www.fondation-ajd.com/majo-parilly"
+  },
+  "690039490": {
+   "nom": "Foyer de jeunes travailleurs Sèze",
+   "gestionnaire": "Habitat et Humanisme Rhône",
+   "adresse": "39 rue de Sèze",
+   "tel": null,
+   "page": "https://www.habitat-humanisme.org/projets/la-residence-seze-rhone/"
+  },
+  "690786900": {
+   "nom": "Foyer Les Remparts",
+   "gestionnaire": "Association Remparts Toi",
+   "adresse": "9 rue Docteur Duplant",
+   "tel": "04 74 66 07 78",
+   "page": "https://rempartstoit.fr/foyer-de-belleville/"
+  },
+  "690786942": {
+   "nom": "Foyer des Compagnons du Tour de France",
+   "gestionnaire": "Fédération Compagnonnique Régionale de Lyon",
+   "adresse": "11 rue Charles Richard",
+   "tel": "04 78 54 20 23",
+   "page": "https://lyon.compagnonsdutourdefrance.org/foyer-de-jeunes-travailleurs-des-compagnons-du-tour-de-france-de-lyon/",
+   "public": "D'abord pour les jeunes en formation au centre, et de jeunes actifs jusqu'à 30 ans, surtout du bâtiment."
+  },
+  "690786991": {
+   "nom": "Résidence Moulin à Vent",
+   "gestionnaire": "Association Popinns",
+   "adresse": "164 rue Challemel Lacour",
+   "tel": "04 72 78 03 02",
+   "page": "https://popinns.org/nos-residences/residence-moulin-a-vent"
+  },
+  "690787023": {
+   "nom": "Maison des Compagnons du Devoir de Brignais",
+   "gestionnaire": "Les Compagnons du Devoir et du Tour de France",
+   "adresse": "1 bis chemin des Tards-Venus",
+   "tel": "04 72 19 85 10",
+   "page": "https://compagnons-du-devoir.com/les-maisons/le-centre-de-formation-de-brignais/",
+   "public": "Pour les jeunes en formation chez les Compagnons du Devoir (apprentis et itinérants)."
+  },
+  "690787064": {
+   "nom": "Résidence L'Accueil",
+   "gestionnaire": "Association L'Accueil",
+   "adresse": "24 place Roger-Rousset",
+   "tel": "04 74 65 88 00",
+   "page": "https://www.residence-accueil.fr/Les_logements_proposes.htm"
+  },
+  "690787080": {
+   "nom": "Résidence Yves Chauvin",
+   "gestionnaire": "Association de Gestion Relais",
+   "adresse": "1 rue Maria Casarès",
+   "tel": "04 78 94 03 58",
+   "page": "https://www.relais-jeunes.com/association-de-gestion-relais/foyer-jeunes-travauilleurs-yves-chauvin/"
+  },
+  "690787098": {
+   "nom": "Résidence F. Béguier",
+   "gestionnaire": "YMCA Villeurbanne",
+   "adresse": "1 rue Charny",
+   "tel": "04 81 76 13 60",
+   "page": "https://www.ymca-villeurbanne.com/demande-logement-lyon"
+  },
+  "690790712": {
+   "nom": "L'Escale Lyonnaise",
+   "gestionnaire": "Alfa3a",
+   "adresse": "100 rue de Créqui",
+   "tel": "04 72 83 06 60",
+   "page": "https://alfa3a.org/wp-content/uploads/2026/02/ANNUAIRE-2026_CL_WEB.pdf"
+  }
+ }
+}

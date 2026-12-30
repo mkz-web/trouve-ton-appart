@@ -2,6 +2,7 @@
 /*
  * Sabotages du banc des outils WebMCP : chaque défaut planté sur une copie doit faire rougir le cas qui le vise.
  * Exécution : node site/agents/saboter.mjs   (après node site/build.js)
+ * Option --part=1/4 : ne joue que ce quart, pour en lancer quatre à la fois.
  * Runtime : Node >= 18. Dépendances : aucune. Les copies vivent dans le dossier temporaire du système, supprimées à la
  * fin. Code 0 = tous vus, 1 = au moins un défaut passé inaperçu.
  */
@@ -25,6 +26,11 @@ const SABOTAGES = [
   ["échéance de la grille ignorée", "agents/outils.mjs", "> A.encadrement.finIso ?", "> \"9999\" ?", "avertissement"],
   ["échéance jugée en heure UTC", "agents/outils.mjs", 'timeZone: "Europe/Paris"', 'timeZone: "UTC"', "lendemain, heure de Paris"],
   ["seuil de 50 attributions ignoré", "assistant/regles.mjs", "c.a != null && c.a < D.seuil", "false", "aucun délai en dessous"],
+  ["seuil ignoré hors Île-de-France", "assistant/regles.mjs", "if (v && v[2]) L.push(`À ${c.n} :", "if (false) L.push(`À ${c.n} :", "départements détaillés"],
+  ["chiffre du département donné pour la commune", "assistant/regles.mjs", "Le site ne détaille pas encore ce département commune par commune.", "Voici le délai.", "dit comme tel"],
+  ["code postal accolé au nom, refusé", "agents/outils.mjs", "if (accole && accole[2]", "if (false && accole[2]", "code postal accolé"],
+  ["petite commune prise pour la ville du même nom", "agents/outils.mjs", "if (mince && entieres.length", "if (false && entieres.length", "« Valence »"],
+  ["mauvaise colonne hors Île-de-France", "assistant/regles.mjs", "nombre(v[0])} mois ou moins", "nombre(v[1])} mois ou moins", "départements détaillés"],
   ["homonymes tus", "agents/outils.mjs", "autres: l.omises.concat(l.homonymes)", "autres: []", "lecture double"],
   ["code postal deviné", "agents/outils.mjs", 'if (code && !code[1].startsWith("75"))', "if (false)", "77100"],
   ["jeune ménage ignoré", "agents/outils.mjs", "jeuneMenage: !!jeune", "jeuneMenage: false", "trois montants"],
@@ -32,7 +38,7 @@ const SABOTAGES = [
   ["zone toujours hors Paris", "agents/outils.mjs", "zoneHlm: c.zh,", 'zoneHlm: "idf",', "trois montants"],
   ["autres régions prises pour l'Île-de-France", "assistant/regles.mjs", 'M.idf.includes(d) ? "idf" : "autres"', '"idf"', "trois montants"],
   ["département donné ignoré", "agents/outils.mjs", "(dep && dep !== String(c.d))", "false", "ne répond pas pour l'Île-de-France"],
-  ["homonyme choisi au hasard", "agents/outils.mjs", "if (exactes.length === 1) return", "if (exactes.length) return", "le département est demandé"],
+  ["homonyme choisi au hasard", "agents/outils.mjs", "if (exactes.length === 1) return { commune", "if (exactes.length) return { commune", "le département est demandé"],
   ["revenu négatif accepté", "agents/outils.mjs", "rfr === null || rfr < 0", "rfr === null", "refusé avec son motif"],
   ["détresse cherchée comme un guide", "agents/outils.mjs", "const type = urgenceDe(question);", "const type = null;", "rend d'abord le 115"],
   ["trace technique rendue", "agents/outils.mjs", "return refus(`Données illisibles pour le moment.", "return refus(e.message + ` Données illisibles pour le moment.", "quelle page ouvrir"],
@@ -65,6 +71,9 @@ SABOTAGES.push(
   ["recherche complète oubliée", "agents/pied.mjs", '"/recherche/?q=" +', '"/recherche/#" +', "recherche complète"],
 );
 
+const [part, parts] = ((process.argv.find((a) => a.startsWith("--part=")) || "--part=1/1").slice(7)).split("/").map(Number);
+if (!(part >= 1 && part <= parts)) { console.error("--part=1/4 attendu"); process.exit(1); }
+const A_JOUER = SABOTAGES.filter((_, i) => i % parts === part - 1);
 const copie = fs.mkdtempSync(path.join(os.tmpdir(), "saboter-agents-"));
 const site = path.join(copie, "site");
 const jouer = () => spawnSync(process.execPath, [path.join(ICI, "banc.mjs"), "--questions", "--racine=" + site], { encoding: "utf8" });
@@ -74,7 +83,7 @@ try {
   fs.cpSync(path.join(SITE, "..", "functions", "mcp"), path.join(copie, "functions", "mcp"), { recursive: true });
   const temoin = jouer();
   if (temoin.status !== 0) { console.error("Témoin rouge, aucun sabotage ne prouverait rien :\n" + temoin.stdout + temoin.stderr); process.exitCode = 1; }
-  else for (const [nom, fichier, ancre, neuf, attendu] of SABOTAGES) {
+  else for (const [nom, fichier, ancre, neuf, attendu] of A_JOUER) {
     const f = path.join(site, fichier), sain = fs.readFileSync(f, "utf8");
     const n = sain.split(ancre).length - 1;
     if (n !== 1) { console.log(`ANCRE vue ${n} fois : ${nom}`); passes++; continue; }
@@ -84,6 +93,6 @@ try {
     const vu = r.status === 1 && r.stdout.split("\n").some((l) => l.startsWith("ROUGE") && l.includes(attendu));
     if (!vu) { passes++; console.log(`PASSÉ INAPERÇU : ${nom}\n${(r.stdout + r.stderr).slice(0, 600)}`); }
   }
-  console.log(`${SABOTAGES.length - passes} défauts vus sur ${SABOTAGES.length}.`);
+  if (temoin.status === 0) console.log(`${A_JOUER.length - passes} défauts vus sur ${A_JOUER.length}${parts > 1 ? ` (part ${part}/${parts}, ${SABOTAGES.length} en tout)` : ""}.`);
   if (passes) process.exitCode = 1;
 } finally { fs.rmSync(copie, { recursive: true, force: true, maxRetries: 5 }); }

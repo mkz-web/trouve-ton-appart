@@ -118,9 +118,9 @@
       "id": "d-delais-fr",
       "bloc": "demarches",
       "titre": "Choisissez vos départements avant de déposer",
-      "texte": "Hors Île-de-France, la moitié des ménages logés en 2025 attendaient depuis 7 à 22 mois ou moins selon le département, contre 26 à 35 mois dans les départements franciliens. Chaque département demande son propre dossier, avec sa propre ancienneté.",
-      "lien": "/guides/demande-logement-social/",
-      "lienLabel": "Combien de dossiers, et combien de temps",
+      "texte": "Hors Île-de-France, la moitié des ménages logés en 2025 attendaient depuis 7 à 22 mois ou moins selon le département, contre 25 à 35 mois dans les départements franciliens. Chaque département demande son propre dossier, avec sa propre ancienneté.",
+      "lien": "/logement-social/delais/france/",
+      "lienLabel": "Les délais, département par département",
       "regles": [
         { "si": { "zone": ["fr", "nsp"], "revenus": ["r1", "r2", "r3"], "duree": ["durable"] }, "pourquoi": "Si vous pouvez vivre dans plusieurs départements, l'écart d'attente peut dépasser un an." }
       ]
@@ -303,9 +303,9 @@
       "id": "p-fjt-fr",
       "bloc": "pistes",
       "titre": "Foyer de jeunes travailleurs : le meublé tout compris pour démarrer",
-      "texte": "Chambre ou studio meublé, redevance toutes charges comprises, APL possible, pas de garant exigé dans la plupart des résidences. On candidate directement auprès de chaque foyer ; le réseau Habitat Jeunes les recense par ville.",
-      "lien": "/guides/foyer-jeune-travailleur/",
-      "lienLabel": "Conditions, prix et où candidater",
+      "texte": "Chambre ou studio meublé, redevance toutes charges comprises, APL possible, pas de garant exigé dans la plupart des résidences. On candidate directement auprès de chaque foyer. Nous donnons les adresses autour de huit grandes villes ; le réseau Habitat Jeunes recense les autres.",
+      "lien": "/foyers-jeunes-travailleurs/france/",
+      "lienLabel": "Les adresses par ville",
       "regles": [
         { "si": { "zone": ["fr", "nsp"], "age": ["a1"], "statut": ["alternant", "salarie", "agent", "autre", "etudiant"] }, "pourquoi": "16-25 ans en activité, alternance ou insertion : le cœur de cible des FJT (les étudiants y sont admis en minorité)." },
         { "si": { "zone": ["fr", "nsp"], "age": ["a2"], "statut": ["alternant", "salarie", "agent", "autre"] }, "pourquoi": "Jusqu'à 30 ans dans de nombreuses résidences : candidatez large." }

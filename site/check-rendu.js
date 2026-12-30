@@ -60,7 +60,8 @@ const GABARITS = [
   '/guides/encadrement-des-loyers-paris/', '/outils/', '/diagnostic/', '/recherche/',
   '/annuaire/', '/residences-crous/', '/residences-crous/paris-75/',
   '/logement-social/chiffres/', '/logement-social/chiffres/seine-et-marne-77/',
-  '/logement-social/delais/', '/mentions-legales/', '/presse/', '/rentree/', '/404.html',
+  '/logement-social/delais/', '/logement-social/delais/france/', '/logement-social/delais/rhone-69/',
+  '/foyers-jeunes-travailleurs/', '/foyers-jeunes-travailleurs/france/', '/foyers-jeunes-travailleurs/rhone-69/', '/mentions-legales/', '/presse/', '/rentree/', '/404.html',
   '/en/', '/en/guides/', '/en/guides/visale-guarantee/',
 ];
 

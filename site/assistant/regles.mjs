@@ -177,6 +177,28 @@ export function verdictCommune(c, D) {
   return L;
 }
 
+// Hors Île-de-France : X vient de /data/delais-departements.json, c d'une recherche dans les communes de métropole.
+// Le délai y est un calcul du site ; dans les départements sans détail, seul le chiffre du département existe.
+export function delaiHorsIdf(c, X) {
+  const d = X.deps[c.d];
+  if (!d) return null;
+  const v = (X.communes[c.d] || {})[norm(c.n)], L = [];
+  const compare = (m, ref, quoi) => (m === ref ? `comme ${quoi} (${nombre(ref)} mois)` : `${nombre(Math.abs(m - ref))} mois de ${m < ref ? "moins" : "plus"} ${quoi.replace(/^dans/, "que dans").replace(/^en /, "qu'en ")} (${nombre(ref)} mois)`);
+  if (v && v[0] != null) {
+    L.push(`La moitié des ménages logés en ${X.mil} avaient déposé leur demande depuis ${nombre(v[0])} mois ou moins : ${compare(v[0], d.m, "dans le département")}.`);
+    L.push(`${nombre(v[1], 1)} demandes en cours pour une attribution (${pluriel(v[2], "attribution")} dans l'année ; département : ${nombre(d.t, 1)}).`);
+    if (v[0] < d.m && v[1] > d.t) L.push("Attention à la lecture : un délai court avec beaucoup de demandes vient souvent d'un programme neuf livré dans l'année, pas d'un accès plus facile.");
+  } else {
+    if (v && v[2]) L.push(`À ${c.n} : ${pluriel(v[2], "attribution")} en ${X.mil}, trop peu (moins de ${X.seuil}) pour afficher un délai fiable.`);
+    else if (d.u) L.push(`Pas de chiffre publié pour ${c.n} : la commune est trop petite dans la source.`);
+    else L.push(`Le site ne détaille pas encore ce département commune par commune.`);
+    L.push(`${d.dans.charAt(0).toUpperCase() + d.dans.slice(1)}, la moitié des ménages logés en ${X.mil} avaient déposé leur demande depuis ${nombre(d.m)} mois ou moins : ${compare(d.m, X.metro.m, "en France métropolitaine")}.`);
+    L.push(`${nombre(d.t, 1)} demandes en cours pour une attribution dans le département (France métropolitaine : ${nombre(X.metro.t, 1)}).`);
+  }
+  return { nom: c.n, dep: d, mois: v && v[0] != null ? v[0] : null, pression: v && v[0] != null ? v[1] : null, lignes: L, url: d.u || "/logement-social/delais/france/",
+    source: `calcul du site d'après le portail national de la demande (ministère chargé du Logement, ${X.maj}), année ${X.mil}` };
+}
+
 function km(a, b) {
   const p = Math.PI / 180;
   const h = Math.sin((b.la - a.la) * p / 2) ** 2 + Math.cos(a.la * p) * Math.cos(b.la * p) * Math.sin((b.lo - a.lo) * p / 2) ** 2;
